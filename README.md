@@ -1,73 +1,36 @@
-# 日本Go! — Japanese Learning App for Indian Learners
+# MayaBazaar 🛒
 
-Learn Japanese from absolute zero to JLPT N3 in 6 months. Built for Hindi & English speakers with pronunciation audio on everything.
+**Sab kuch order karo. Kuch nahi aayega.**
 
-## Features
-- 🔊 **Audio pronunciation** on every character, word, and sentence (Web Speech API)
-- 🇮🇳 **Hindi + English** explanations throughout
-- あ **Hiragana & Katakana** — learn row by row with Hindi equivalents
-- ✍️ **Interactive quizzes** — test your kana knowledge
-- 🎯 **First 10 survival words** with pronunciation tips
-- 🙋 **Self-introduction builder** — type your name, get a full Japanese intro
-- 🔢 **Numbers 1-10** with kanji
-- 📐 **First grammar patterns** with Hindi comparisons
-- 🗺️ **6-month study plan** — week by week, with daily time commitments
+India's first "dopamine site" — a parody shopping super-app where you get the
+complete online-ordering experience (browse → cart → pay → track) but no real
+product ever arrives and no real money is ever charged. Every fake order counts
+as money **saved**.
 
-## Quick Deploy (5 minutes)
+> MayaBazaar is a parody. No real products, payments, or deliveries.
+> Not affiliated with any brand.
 
-### Option A: GitHub Browser + Vercel (No coding needed)
+## Status — Phase 1 of 3 ✅
 
-1. Go to [github.com/new](https://github.com/new) and create a repo called `nihongo-app`
-2. Upload ALL files from this folder to the repo (drag & drop)
-3. Go to [vercel.com](https://vercel.com), sign in with GitHub
-4. Click "Add New Project" → Import `nihongo-app`
-5. Click "Deploy" — done! Your app is live.
+**Phase 1 (this build): Skeleton + Catalog**
+- Next.js 14 Pages Router, React 18, Tailwind via CDN, zero backend, zero API keys
+- Procedural catalog engine (`lib/catalog.js`) with deterministic seeded RNG:
+  - 🛍️ Maya Mall — 4,000 SKUs across 10 categories
+  - 🍽️ Maya Eats — 150 restaurants, ~3,300 dishes
+  - ⚡ Maya Instant — 1,080 SKUs across 12 aisles
+- Real product photos: keyword + seed-locked images (no API keys, deterministic
+  per product) with emoji-gradient tiles as instant placeholder + offline fallback
+- Browsable home pages, category/aisle/restaurant pages, working carts with
+  localStorage persistence (`maya_v1`, versioned + migration-safe)
 
-### Option B: Command Line
+**Phase 2 (next):** product pages, search, checkout, MayaPay UPI parody,
+order creation, live rider tracking.
 
-```bash
-# 1. Clone/create the repo
-git init nihongo-app
-cd nihongo-app
+**Phase 3:** savings dashboard, wishlist page, share card, PWA manifest,
+first-visit modal, full GitHub-web-UI + Vercel deploy guide in this README.
 
-# 2. Copy all project files here, then:
-npm install
+## Deploy (quick version)
 
-# 3. Test locally
-npm run dev
-# Open http://localhost:3000
-
-# 4. Push to GitHub
-git add .
-git commit -m "Initial commit - NihonGo app"
-git remote add origin https://github.com/YOUR_USERNAME/nihongo-app.git
-git push -u origin main
-
-# 5. Deploy on Vercel
-# Go to vercel.com → Import from GitHub → Deploy
-```
-
-## Tech Stack
-- Next.js 14 (App Router)
-- React 18
-- TypeScript
-- Web Speech API (pronunciation)
-- Vercel (deployment)
-
-## Project Structure
-```
-nihongo-app/
-├── app/
-│   ├── globals.css      # Global styles
-│   ├── layout.tsx        # Root layout with metadata
-│   └── page.tsx          # Complete app (all modules)
-├── public/               # Static assets
-├── .gitignore
-├── next.config.js
-├── package.json
-├── tsconfig.json
-└── README.md
-```
-
-## License
-MIT
+Upload all files to GitHub via the web UI (use the filename field with `/` for
+nested paths, e.g. `pages/mall/index.js`), then import the repo on Vercel Hobby.
+No environment variables, no build settings needed — defaults work.
