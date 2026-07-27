@@ -73,11 +73,35 @@ body {
   animation: maya-float 3s ease-in-out infinite;
 }
 
+/* Confetti fall */
+@keyframes maya-confetti {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0.9; }
+}
+
+/* Tracking route: marching dashes */
+@keyframes maya-route-dash {
+  to { stroke-dashoffset: -32; }
+}
+.maya-route {
+  animation: maya-route-dash 1.2s linear infinite;
+}
+
+/* MayaPay processing spinner */
+@keyframes maya-spin {
+  to { transform: rotate(360deg); }
+}
+.maya-spin {
+  animation: maya-spin 0.9s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .maya-pop,
   .maya-slide-up,
   .maya-shimmer,
-  .maya-float {
+  .maya-float,
+  .maya-route,
+  .maya-spin {
     animation: none;
   }
   html {

@@ -19,7 +19,8 @@ export default function Document() {
         <script
           dangerouslySetInnerHTML={{
             __html: `
-              tailwind.config = {
+              window.tailwind = window.tailwind || {};
+              window.tailwind.config = {
                 theme: {
                   extend: {
                     fontFamily: {

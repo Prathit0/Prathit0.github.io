@@ -35,7 +35,16 @@ export default function MallHome() {
         name={MODES.mall.name}
         emoji={MODES.mall.emoji}
         tagline={MODES.mall.tagline}
-      />
+        right={
+          <Link href="/search" className="rounded-xl bg-white/15 px-3 py-2 text-lg" aria-label="Search">
+            🔍
+          </Link>
+        }
+      >
+        <Link href="/search" className="mt-3 block rounded-xl bg-white/15 px-3 py-2.5 text-sm text-white/70">
+          🔍 Smartphone? Kurti? Sapne?
+        </Link>
+      </ModeHeader>
 
       {/* Big Billion banner */}
       <div className="maya-shimmer mx-3 mt-3 rounded-2xl bg-gradient-to-r from-mall-deep via-mall to-mall-deep p-4 text-white">

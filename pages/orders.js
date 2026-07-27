@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useMaya } from '../lib/store';
+import { statusFor, fmtRemaining } from '../lib/orders';
 import { inr } from '../lib/catalog';
 import { ORDERS } from '../lib/copy';
 
@@ -11,11 +12,19 @@ const FILTERS = [
   { key: 'instant', label: '⚡ Instant' },
 ];
 
-// Unified order history. Order placement (checkout → MayaPay → tracking)
-// ships in Phase 2; this page already reads live from the store.
+const MODE_EMOJI = { mall: '🛍️', eats: '🍽️', instant: '⚡' };
+
+// Unified order history with live status (derived from timestamps every second).
 export default function Orders() {
   const data = useMaya();
   const [filter, setFilter] = useState('all');
+  const [now, setNow] = useState(null);
+
+  useEffect(function () {
+    setNow(Date.now());
+    const t = setInterval(function () { setNow(Date.now()); }, 1000);
+    return function () { clearInterval(t); };
+  }, []);
 
   const orders = data.orders.filter(function (o) {
     return filter === 'all' || o.mode === filter;
@@ -57,16 +66,32 @@ export default function Orders() {
       ) : (
         <div className="flex flex-col gap-3 p-3">
           {orders.map(function (o) {
+            const st = now !== null ? statusFor(o, now) : null;
+            const first = o.items[0];
             return (
-              <div key={o.id} className="rounded-2xl bg-white p-4 shadow-sm">
+              <Link key={o.id} href={'/tracking/' + o.id} className="rounded-2xl bg-white p-4 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <p className="font-display text-sm font-bold">Order #{o.id}</p>
+                  <p className="font-display text-sm font-bold">
+                    {MODE_EMOJI[o.mode]} Order #{o.id}
+                  </p>
                   <p className="font-display text-sm font-bold">{inr(o.total)}</p>
                 </div>
-                <p className="mt-1 text-xs text-gray-500">
-                  {(o.items || []).length} items · {o.mode}
+                <p className="mt-1 truncate text-xs text-gray-500">
+                  {first ? first.emoji + ' ' + first.name : ''}
+                  {o.items.length > 1 ? ' + ' + (o.items.length - 1) + ' more' : ''}
                 </p>
-              </div>
+                {st && (
+                  st.delivered ? (
+                    <p className="mt-2 inline-block rounded-full bg-green-50 px-2.5 py-1 text-[11px] font-bold text-green-700">
+                      ✅ Delivered to Nowhere · {inr(o.total)} saved
+                    </p>
+                  ) : (
+                    <p className="mt-2 inline-block rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-700">
+                      🛵 {st.stages[st.idx].label} · {fmtRemaining(st.remainingSec)} left* → LIVE tracking
+                    </p>
+                  )
+                )}
+              </Link>
             );
           })}
         </div>

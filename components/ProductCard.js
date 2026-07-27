@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import Link from 'next/link';
 import ProductImg from './ProductImg';
 import RatingStars from './RatingStars';
 import { inr } from '../lib/catalog';
@@ -32,7 +33,7 @@ export default function ProductCard({ p }) {
 
   return (
     <div className="flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
-      <div className="relative">
+      <Link href={'/mall/product/' + p.id} className="relative block">
         <ProductImg
           kw={p.kw}
           imgSeed={p.imgSeed}
@@ -47,7 +48,11 @@ export default function ProductCard({ p }) {
         </span>
         <button
           aria-label="Wishlist"
-          onClick={function () { toggleWishlist(snapshot); }}
+          onClick={function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            toggleWishlist(snapshot);
+          }}
           className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-sm shadow"
         >
           {wished ? '❤️' : '🤍'}
@@ -57,10 +62,12 @@ export default function ProductCard({ p }) {
             {p.tag}
           </span>
         )}
-      </div>
+      </Link>
       <div className="flex flex-1 flex-col gap-1 p-2.5">
-        <p className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">{p.brand}</p>
-        <p className="clamp-2 text-xs font-medium leading-snug">{p.name}</p>
+        <Link href={'/mall/product/' + p.id} className="block">
+          <p className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">{p.brand}</p>
+          <p className="clamp-2 text-xs font-medium leading-snug">{p.name}</p>
+        </Link>
         <RatingStars rating={p.rating} count={p.ratings} />
         <div className="mt-auto flex items-baseline gap-1.5 pt-1">
           <span className="font-display text-sm font-bold">{inr(p.price)}</span>

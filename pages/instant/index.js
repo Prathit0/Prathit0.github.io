@@ -30,6 +30,9 @@ export default function InstantHome() {
         <p className="mt-3 rounded-xl bg-white/15 px-3 py-2 text-[11px] text-white/85">
           {INSTANT_LINES.strip}
         </p>
+        <Link href="/search" className="mt-2 block rounded-xl bg-white/15 px-3 py-2.5 text-sm text-white/70">
+          🔍 Doodh? Chips? Zindagi ke jawab?
+        </Link>
       </ModeHeader>
 
       <p className="mx-3 mt-3 rounded-xl bg-instant-acid/40 px-3 py-2 text-center text-[11px] font-semibold text-instant-deep">

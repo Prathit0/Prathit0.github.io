@@ -28,9 +28,9 @@ export default function EatsHome() {
         emoji={MODES.eats.emoji}
         tagline={MODES.eats.tagline}
       >
-        <div className="mt-3 rounded-xl bg-white/15 px-3 py-2.5 text-sm text-white/70">
+        <Link href="/search" className="mt-3 block rounded-xl bg-white/15 px-3 py-2.5 text-sm text-white/70">
           🔍 {EATS_LINES.searchHint}
-        </div>
+        </Link>
       </ModeHeader>
 
       <p className="maya-shimmer mx-3 mt-3 rounded-xl bg-gradient-to-r from-eats-deep via-eats to-eats-deep px-3 py-2 text-center text-[11px] font-semibold text-white">
