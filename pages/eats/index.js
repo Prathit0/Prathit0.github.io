@@ -29,7 +29,7 @@ export default function EatsHome() {
         tagline={MODES.eats.tagline}
       >
         <Link href="/search" className="mt-3 block rounded-xl bg-white/15 px-3 py-2.5 text-sm text-white/70">
-          🔍 {EATS_LINES.searchHint}
+          🔍 {MODES.eats.searchHint}
         </Link>
       </ModeHeader>
 
@@ -67,7 +67,7 @@ export default function EatsHome() {
       {/* Restaurant list */}
       <section className="mt-4 px-3">
         <h2 className="font-display text-base font-extrabold">
-          {restaurants.length} restaurants deliver to Kalpana Nagar
+          {restaurants.length} restaurants delivering to you
         </h2>
         <div className="mt-3 flex flex-col gap-4 pb-4">
           {restaurants.slice(0, visible).map(function (r) {
@@ -79,7 +79,7 @@ export default function EatsHome() {
               >
                 <div className="relative">
                   <ProductImg
-                    kw={r.kw}
+                    subj={r.subj}
                     imgSeed={r.imgSeed}
                     emoji={r.emoji}
                     grad={r.grad}
@@ -108,7 +108,7 @@ export default function EatsHome() {
                     {r.cuisine2 ? ', ' + r.cuisine2.name : ''} · ₹{r.costForTwo} for two
                   </p>
                   <p className="mt-0.5 text-xs text-gray-400">
-                    ⏱ {r.time} min* <span className="text-[10px]">(*kabhi nahi)</span>
+                    ⏱ {r.time} min* <span className="text-[10px]">(*never)</span>
                   </p>
                 </div>
               </Link>
@@ -120,7 +120,7 @@ export default function EatsHome() {
             onClick={function () { setVisible(visible + 15); }}
             className="mb-4 w-full rounded-xl border border-eats py-2.5 text-sm font-bold text-eats"
           >
-            Aur dikhao ({restaurants.length - visible} baaki)
+            Show more ({restaurants.length - visible} left)
           </button>
         )}
       </section>

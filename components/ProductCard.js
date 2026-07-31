@@ -18,7 +18,7 @@ export default function ProductCard({ p }) {
     price: p.price,
     mrp: p.mrp,
     emoji: p.emoji,
-    kw: p.kw,
+    subj: p.subj,
     imgSeed: p.imgSeed,
     grad: p.grad,
     mode: 'mall',
@@ -35,7 +35,7 @@ export default function ProductCard({ p }) {
     <div className="flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
       <Link href={'/mall/product/' + p.id} className="relative block">
         <ProductImg
-          kw={p.kw}
+          subj={p.subj}
           imgSeed={p.imgSeed}
           emoji={p.emoji}
           grad={p.grad}

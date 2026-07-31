@@ -11,16 +11,16 @@ export default function RestaurantPage() {
   const [vegOnly, setVegOnly] = useState(false);
   const id = parseInt(router.query.id, 10);
 
-  if (!router.isReady) return <div className="p-8 text-center text-sm text-gray-400">Menu la rahe hain…</div>;
+  if (!router.isReady) return <div className="p-8 text-center text-sm text-gray-400">Loading menu…</div>;
 
   const rest = id >= 1 && id <= EATS_TOTAL ? restaurant(id) : null;
   if (!rest) {
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center px-8 text-center">
         <span className="text-5xl">🌫️</span>
-        <p className="font-display mt-3 text-lg font-bold">Yeh restaurant maya ho gaya</p>
+        <p className="font-display mt-3 text-lg font-bold">This restaurant vanished into thin air</p>
         <Link href="/eats" className="mt-4 rounded-xl bg-eats px-4 py-2 text-sm font-bold text-white">
-          Wapas Eats chalo
+          Back to Eats
         </Link>
       </div>
     );
@@ -70,7 +70,7 @@ export default function RestaurantPage() {
           </button>
           Veg Only
         </label>
-        <p className="text-[11px] text-gray-400">*delivery kabhi nahi hogi</p>
+        <p className="text-[11px] text-gray-400">*delivery will never happen</p>
       </div>
 
       <div className="px-4">
@@ -89,7 +89,7 @@ export default function RestaurantPage() {
           })}
         </section>
         <p className="py-6 text-center text-[11px] text-gray-400">
-          FSSAI Lic. No. MAYA-000-NAHI-HAI · Menu prices kaalpanik hain
+          FSSAI Lic. No. MAYA-000-NOT-REAL · All menu prices are imaginary
         </p>
       </div>
 

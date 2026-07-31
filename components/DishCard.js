@@ -18,7 +18,7 @@ export default function DishCard({ dish, restaurantName }) {
     price: dish.price,
     mrp: dish.price,
     emoji: dish.emoji,
-    kw: dish.kw,
+    subj: dish.subj,
     imgSeed: dish.imgSeed,
     grad: dish.grad,
     mode: 'eats',
@@ -55,7 +55,7 @@ export default function DishCard({ dish, restaurantName }) {
       </div>
       <div className="relative w-28 flex-shrink-0">
         <ProductImg
-          kw={dish.kw}
+          subj={dish.subj}
           imgSeed={dish.imgSeed}
           emoji={dish.emoji}
           grad={dish.grad}

@@ -5,6 +5,7 @@ import TrackingMap from '../../components/TrackingMap';
 import Confetti from '../../components/Confetti';
 import { useMaya } from '../../lib/store';
 import { statusFor, fmtRemaining } from '../../lib/orders';
+import { coordsForAddress } from '../../lib/geo';
 import { inr } from '../../lib/catalog';
 
 const MODE_META = {
@@ -27,7 +28,7 @@ export default function Tracking() {
   }, []);
 
   if (!router.isReady || now === null) {
-    return <div className="p-8 text-center text-sm text-gray-400">Tracking load ho rahi hai…</div>;
+    return <div className="p-8 text-center text-sm text-gray-400">Loading tracking…</div>;
   }
 
   const orderId = router.query.orderId;
@@ -36,7 +37,7 @@ export default function Tracking() {
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center px-8 text-center">
         <span className="text-5xl">🌫️</span>
-        <p className="font-display mt-3 text-lg font-bold">Yeh order maya ho gaya</p>
+        <p className="font-display mt-3 text-lg font-bold">This order vanished into thin air</p>
         <Link href="/orders" className="mt-4 rounded-xl bg-ink px-4 py-2 text-sm font-bold text-white">
           Orders dekho
         </Link>
@@ -46,6 +47,7 @@ export default function Tracking() {
 
   const meta = MODE_META[order.mode] || MODE_META.mall;
   const st = statusFor(order, now);
+  const coords = coordsForAddress(order.address);
   const current = st.stages[st.idx];
 
   return (
@@ -71,14 +73,14 @@ export default function Tracking() {
               </div>
               <div className="text-right">
                 <p className="font-display text-2xl font-extrabold text-instant">{fmtRemaining(st.remainingSec)}</p>
-                <p className="text-[10px] text-gray-400">tak pahunchega*</p>
+                <p className="text-[10px] text-gray-400">until arrival*</p>
               </div>
             </div>
           ) : (
             <div className="text-center">
               <p className="font-display text-2xl font-extrabold text-green-600">Delivered to: Nowhere 🎉</p>
               <p className="mt-1 text-sm font-semibold text-gray-600">
-                You saved {inr(order.total)}. Kuch nahi aaya, sab bach gaya.
+                You saved {inr(order.total)}. Nothing arrived, so everything was saved.
               </p>
             </div>
           )}
@@ -86,11 +88,16 @@ export default function Tracking() {
 
         {/* Map */}
         <div className="mt-3 overflow-hidden rounded-2xl shadow-sm">
-          <TrackingMap progress={st.progress} delivered={st.delivered} />
+          <TrackingMap
+            lat={coords.lat}
+            lng={coords.lng}
+            progress={st.progress}
+            delivered={st.delivered}
+          />
         </div>
         {!st.delivered && (
           <p className="mt-2 text-center text-[11px] text-gray-400">
-            Rider LIVE dikh raha hai. Aana alag baat hai. <span className="font-semibold">*kabhi nahi</span>
+            The rider is live on the map. Arriving is a separate matter. <span className="font-semibold">*never</span>
           </p>
         )}
 
@@ -139,7 +146,7 @@ export default function Tracking() {
           </div>
           {order.address && (
             <p className="mt-3 border-t border-dashed border-gray-200 pt-2 text-[11px] text-gray-500">
-              📍 {order.address.label}: {order.address.line1}, {order.address.landmark}, {order.address.city} — {order.address.pincode}
+              📍 {order.address.label}: {order.address.line1}{order.address.landmark ? ', ' + order.address.landmark : ''}{order.address.area ? ', ' + order.address.area : ''}, {order.address.city} — {order.address.pincode}
             </p>
           )}
         </div>
@@ -165,7 +172,7 @@ export default function Tracking() {
               </div>
             </div>
             <p className="mt-3 text-center text-[10px] text-gray-400">
-              Yeh invoice utna hi asli hai jitna aapka order.
+              This invoice is exactly as real as your order.
             </p>
           </div>
         )}
@@ -174,7 +181,7 @@ export default function Tracking() {
           href={'/' + order.mode}
           className={'mt-4 block rounded-xl py-3 text-center text-sm font-extrabold text-white ' + meta.btn}
         >
-          {st.delivered ? 'Aur "kharido" →' : 'Shopping jaari rakho →'}
+          {st.delivered ? 'Shop more →' : 'Keep shopping →'}
         </Link>
       </div>
     </div>

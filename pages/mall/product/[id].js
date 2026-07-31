@@ -34,7 +34,7 @@ export default function ProductPage() {
   const [popped, setPopped] = useState(false);
 
   if (!router.isReady) {
-    return <div className="p-8 text-center text-sm text-gray-400">Product la rahe hain…</div>;
+    return <div className="p-8 text-center text-sm text-gray-400">Loading product…</div>;
   }
 
   const id = parseInt(router.query.id, 10);
@@ -43,9 +43,9 @@ export default function ProductPage() {
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center px-8 text-center">
         <span className="text-5xl">🌫️</span>
-        <p className="font-display mt-3 text-lg font-bold">Yeh product maya ho gaya</p>
+        <p className="font-display mt-3 text-lg font-bold">This product vanished into thin air</p>
         <Link href="/mall" className="mt-4 rounded-xl bg-mall px-4 py-2 text-sm font-bold text-white">
-          Wapas Mall chalo
+          Back to Mall
         </Link>
       </div>
     );
@@ -57,7 +57,7 @@ export default function ProductPage() {
     price: p.price,
     mrp: p.mrp,
     emoji: p.emoji,
-    kw: p.kw,
+    subj: p.subj,
     imgSeed: p.imgSeed,
     grad: p.grad,
     mode: 'mall',
@@ -95,7 +95,7 @@ export default function ProductPage() {
       </header>
 
       <ProductImg
-        kw={p.kw}
+        subj={p.subj}
         imgSeed={p.imgSeed}
         emoji={p.emoji}
         grad={p.grad}
@@ -120,14 +120,14 @@ export default function ProductPage() {
           <span className="text-sm font-bold text-green-600">{p.off}% off</span>
         </div>
         <p className="mt-1 text-xs text-green-700">
-          Aap {inr(p.mrp - p.price)} bacha rahe hain. Technically {inr(p.mrp)} bacha rahe hain.
+          You save {inr(p.mrp - p.price)} on MRP — and {inr(p.mrp)} in reality.
         </p>
 
         {/* Offers */}
         <div className="mt-4 rounded-2xl bg-amber-50 p-3 text-xs text-amber-800">
           <p className="font-bold">Available offers</p>
           <p className="mt-1">{BANNERS.bankOffer}</p>
-          <p className="mt-1">🏷️ Coupon MAYA100: har code chalta hai, yeh bhi chalega</p>
+          <p className="mt-1">🏷️ Coupon MAYA100: every code works, including this one</p>
           <p className="mt-1">🚚 Delivery: FREE (obviously)</p>
         </div>
 
@@ -151,7 +151,7 @@ export default function ProductPage() {
           </div>
           {pinChecked && (
             <p className="mt-2 text-xs text-green-700">
-              ✅ {pin} pe available! Delivery in 30–120 min*. <span className="text-gray-400">*aayega nahi</span>
+              ✅ Available at {pin}! Delivery in 30–120 min*. <span className="text-gray-400">*it will not arrive</span>
             </p>
           )}
         </div>
@@ -197,7 +197,7 @@ export default function ProductPage() {
 
         {/* Similar products */}
         <section className="mt-6">
-          <h2 className="font-display text-base font-extrabold">Aise aur bhi (jo nahi aayenge)</h2>
+          <h2 className="font-display text-base font-extrabold">More like this (also not arriving)</h2>
           <div className="mt-2 grid grid-cols-2 gap-3">
             {similar.map(function (sp) {
               return <ProductCard key={sp.id} p={sp} />;

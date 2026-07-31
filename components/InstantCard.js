@@ -14,7 +14,7 @@ export default function InstantCard({ item }) {
     price: item.price,
     mrp: item.mrp,
     emoji: item.emoji,
-    kw: item.kw,
+    subj: item.subj,
     imgSeed: item.imgSeed,
     grad: item.grad,
     mode: 'instant',
@@ -31,7 +31,7 @@ export default function InstantCard({ item }) {
   return (
     <div className="flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white p-2 shadow-sm">
       <ProductImg
-        kw={item.kw}
+        subj={item.subj}
         imgSeed={item.imgSeed}
         emoji={item.emoji}
         grad={item.grad}

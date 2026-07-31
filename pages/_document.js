@@ -5,9 +5,28 @@ export default function Document() {
     <Html lang="en">
       <Head>
         <meta name="theme-color" content="#1E1B4B" />
+        <link rel="manifest" href="/manifest.json" />
+        <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/icon.svg" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        <meta name="apple-mobile-web-app-title" content="MayaBazaar" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="MayaBazaar" />
+        <meta property="og:title" content="MayaBazaar — Order everything. Nothing arrives." />
+        <meta
+          property="og:description"
+          content="India's first dopamine site. Browse, cart, pay and track — then save every rupee, because nothing is ever delivered."
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="MayaBazaar — Order everything. Nothing arrives." />
+        <meta
+          name="twitter:description"
+          content="A parody shopping app where every fake order counts as money saved."
+        />
         <meta
           name="description"
-          content="MayaBazaar — India's first dopamine site. Sab kuch order karo. Kuch nahi aayega."
+          content="MayaBazaar — India's first dopamine site. Order everything. Nothing arrives. Every fake order is money saved."
         />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

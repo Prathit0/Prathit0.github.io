@@ -31,7 +31,7 @@ export default function InstantHome() {
           {INSTANT_LINES.strip}
         </p>
         <Link href="/search" className="mt-2 block rounded-xl bg-white/15 px-3 py-2.5 text-sm text-white/70">
-          🔍 Doodh? Chips? Zindagi ke jawab?
+          🔍 Milk, chips, answers to life…
         </Link>
       </ModeHeader>
 
@@ -60,7 +60,7 @@ export default function InstantHome() {
 
       {/* Popular grid */}
       <section className="mt-6 px-3">
-        <h2 className="font-display text-base font-extrabold">Sabse zyada "khareede" gaye</h2>
+        <h2 className="font-display text-base font-extrabold">Most "bought" right now</h2>
         <div className="mt-2 grid grid-cols-3 gap-2">
           {popular.slice(0, visible).map(function (it) {
             return <InstantCard key={it.id} item={it} />;
@@ -71,11 +71,11 @@ export default function InstantHome() {
             onClick={function () { setVisible(visible + 12); }}
             className="mt-4 w-full rounded-xl border border-instant py-2.5 text-sm font-bold text-instant"
           >
-            Aur dikhao
+            Show more
           </button>
         )}
         <p className="mt-4 text-center text-[11px] text-gray-400">
-          1,000+ items · {MODES.instant.delivery} (*kabhi nahi)
+          1,080 items · {MODES.instant.delivery} (*never)
         </p>
       </section>
 

@@ -1,0 +1,26 @@
+{
+  "name": "MayaBazaar — Order everything, nothing arrives",
+  "short_name": "MayaBazaar",
+  "description": "India's first dopamine site. A parody shopping app where every fake order is money saved. No real products, payments or deliveries.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#141024",
+  "theme_color": "#1E1B4B",
+  "categories": ["shopping", "lifestyle", "entertainment"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

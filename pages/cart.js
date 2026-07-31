@@ -87,7 +87,7 @@ export default function Cart() {
             href={'/' + mode}
             className={'mt-6 rounded-xl px-5 py-2.5 text-sm font-bold text-white ' + BTN[mode]}
           >
-            {MODES_META[mode].emoji} Shopping shuru karo
+            {MODES_META[mode].emoji} Start shopping
           </Link>
         </div>
       ) : (
@@ -98,7 +98,7 @@ export default function Cart() {
               return (
                 <div key={it.id} className="flex items-center gap-3 rounded-2xl bg-white p-2.5 shadow-sm">
                   <ProductImg
-                    kw={it.kw}
+                    subj={it.subj}
                     imgSeed={it.imgSeed}
                     emoji={it.emoji}
                     grad={it.grad}
@@ -132,7 +132,7 @@ export default function Cart() {
             {coupon ? (
               <div className="mt-2 flex items-center justify-between rounded-xl bg-green-50 px-3 py-2">
                 <p className="text-xs font-bold text-green-700">
-                  {coupon} applied — {inr(bill.couponOff)} off. Har code chalta hai 😌
+                  {coupon} applied — {inr(bill.couponOff)} off. Every code works 😌
                 </p>
                 <button onClick={removeCoupon} className="text-xs font-bold text-red-400">Remove</button>
               </div>
@@ -142,7 +142,7 @@ export default function Cart() {
                   <input
                     value={code}
                     onChange={function (e) { setCode(e.target.value); }}
-                    placeholder="Koi bhi code daalo, chal jaayega"
+                    placeholder="Enter any code — it will work"
                     className="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm outline-none"
                   />
                   <button onClick={applyCoupon} className={'rounded-xl px-4 py-2 text-xs font-bold text-white ' + BTN[mode]}>
@@ -174,7 +174,7 @@ export default function Cart() {
               </div>
             </div>
             <p className="mt-2 rounded-xl bg-green-50 px-3 py-2 text-[11px] font-semibold text-green-700">
-              💰 Aap {inr(bill.total)} bachaenge — kyunki kuch aayega hi nahi.
+              💰 You will save {inr(bill.total)} — because nothing is coming.
             </p>
           </div>
 

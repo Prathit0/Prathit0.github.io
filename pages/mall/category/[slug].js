@@ -26,9 +26,9 @@ export default function MallCategory() {
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center px-8 text-center">
         <span className="text-5xl">🌫️</span>
-        <p className="font-display mt-3 text-lg font-bold">Yeh category maya ho gayi</p>
+        <p className="font-display mt-3 text-lg font-bold">This category vanished into thin air</p>
         <Link href="/mall" className="mt-4 rounded-xl bg-mall px-4 py-2 text-sm font-bold text-white">
-          Wapas Mall chalo
+          Back to Mall
         </Link>
       </div>
     );
@@ -82,7 +82,7 @@ export default function MallCategory() {
             onClick={function () { setVisible(visible + 24); }}
             className="w-full rounded-xl border border-mall py-2.5 text-sm font-bold text-mall"
           >
-            Aur dikhao ({products.length - visible} baaki)
+            Show more ({products.length - visible} left)
           </button>
         </div>
       )}

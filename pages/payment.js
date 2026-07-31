@@ -11,9 +11,9 @@ import { inr } from '../lib/catalog';
 
 const SPIN_LINES = [
   'Contacting your bank… (there is no bank)',
-  'Verifying PIN… (koi bhi PIN sahi hai)',
-  'Counting your paise… (₹0 mile)',
-  'Payment successful* (*kuch hua hi nahi)',
+  'Verifying PIN… (every PIN is correct)',
+  'Counting your money… (found ₹0)',
+  'Payment successful* (*nothing happened)',
 ];
 
 export default function Payment() {
@@ -26,6 +26,10 @@ export default function Payment() {
   const [lineIdx, setLineIdx] = useState(0);
   const placedRef = useRef(false);
   const frozenTotalRef = useRef(null);
+  // Keep SSR and the first client render identical (see checkout.js).
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(function () { setMounted(true); }, []);
 
   useEffect(function () {
     if (!router.isReady) return;
@@ -67,13 +71,13 @@ export default function Payment() {
     }
   }
 
-  if (router.isReady && cart.length === 0 && phase === 'pin') {
+  if (mounted && cart.length === 0 && phase === 'pin') {
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center px-8 text-center">
         <span className="text-5xl">💸</span>
-        <p className="font-display mt-3 text-lg font-bold">Pay karne ke liye kuch hai hi nahi</p>
+        <p className="font-display mt-3 text-lg font-bold">There is nothing here to pay for</p>
         <Link href={'/' + mode} className="mt-5 rounded-xl bg-ink px-5 py-2.5 text-sm font-bold text-white">
-          Shopping shuru karo
+          Start shopping
         </Link>
       </div>
     );
@@ -138,7 +142,7 @@ export default function Payment() {
               );
             })}
           </div>
-          <p className="mt-4 text-[11px] text-white/40">Sach mein, koi bhi 4 digits. Hum check nahi karte.</p>
+          <p className="mt-4 text-[11px] text-white/40">Truly, any 4 digits. We do not check.</p>
         </div>
       ) : (
         <div className="mt-10 flex flex-1 flex-col items-center px-8">

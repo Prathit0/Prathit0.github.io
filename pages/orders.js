@@ -87,7 +87,7 @@ export default function Orders() {
                     </p>
                   ) : (
                     <p className="mt-2 inline-block rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-700">
-                      🛵 {st.stages[st.idx].label} · {fmtRemaining(st.remainingSec)} left* → LIVE tracking
+                      🛵 {st.stages[st.idx].label} · {fmtRemaining(st.remainingSec)} left* → live tracking
                     </p>
                   )
                 )}

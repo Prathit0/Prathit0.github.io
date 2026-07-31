@@ -3,9 +3,19 @@ import Link from 'next/link';
 import ModeHeader from '../../components/ModeHeader';
 import ProductCard from '../../components/ProductCard';
 import CartBar from '../../components/CartBar';
-import { MALL_CATS, mallPicks } from '../../lib/catalog';
+import { MALL_CATS, mallPicks, MALL_TOTAL } from '../../lib/catalog';
 import { setLastMode } from '../../lib/store';
 import { MODES, BANNERS, ASTERISK } from '../../lib/copy';
+
+// Rails lead with what our audience actually shops for.
+const RAILS = [
+  { key: 'ethnic', title: '🥻 Ethnic Wear', sub: 'Kurtis, sarees, lehengas', cats: ['ethnic'] },
+  { key: 'beauty', title: '💄 Beauty & Makeup', sub: 'Lips, eyes, skin, scent', cats: ['beauty'] },
+  { key: 'western', title: '👗 Dresses & Tops', sub: 'Everyday to occasion', cats: ['womens-fashion'] },
+  { key: 'skincare', title: '🧴 Skincare Edit', sub: 'Serums, sunscreen, self-care', cats: ['skincare'] },
+  { key: 'jewellery', title: '💎 Jewellery', sub: 'Earrings, chains, everyday shine', cats: ['jewellery'] },
+  { key: 'bags', title: '👜 Bags & Footwear', sub: 'Totes, heels, sneakers', cats: ['bags-footwear'] },
+];
 
 export default function MallHome() {
   const [countdown, setCountdown] = useState('');
@@ -13,20 +23,22 @@ export default function MallHome() {
 
   useEffect(function () {
     setLastMode('mall');
-    // Flash sale "ends" at the top of every hour, forever. The drama IS the product.
+    // The flash sale "ends" at the top of every hour, forever.
     const tick = function () {
       const now = new Date();
-      const mins = 59 - now.getMinutes();
-      const secs = 59 - now.getSeconds();
-      setCountdown('00:' + String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0'));
+      setCountdown(
+        '00:' +
+          String(59 - now.getMinutes()).padStart(2, '0') + ':' +
+          String(59 - now.getSeconds()).padStart(2, '0')
+      );
     };
     tick();
     const t = setInterval(tick, 1000);
     return function () { clearInterval(t); };
   }, []);
 
-  const deals = mallPicks('deals', 8);
-  const trending = mallPicks('trending', 24);
+  const heroCats = MALL_CATS.filter(function (c) { return c.hero; });
+  const trending = mallPicks('trending', 24, ['ethnic', 'womens-fashion', 'beauty', 'skincare', 'jewellery', 'bags-footwear']);
 
   return (
     <div>
@@ -42,7 +54,7 @@ export default function MallHome() {
         }
       >
         <Link href="/search" className="mt-3 block rounded-xl bg-white/15 px-3 py-2.5 text-sm text-white/70">
-          🔍 Smartphone? Kurti? Sapne?
+          🔍 {MODES.mall.searchHint}
         </Link>
       </ModeHeader>
 
@@ -61,42 +73,68 @@ export default function MallHome() {
         {BANNERS.bankOffer}
       </p>
 
-      {/* Categories */}
+      {/* Featured categories */}
       <section className="mt-5 px-3">
-        <h2 className="font-display text-base font-extrabold">Categories</h2>
-        <div className="mt-2 grid grid-cols-5 gap-2">
-          {MALL_CATS.map(function (c) {
+        <h2 className="font-display text-base font-extrabold">Shop by category</h2>
+        <div className="mt-2 grid grid-cols-3 gap-2">
+          {heroCats.map(function (c) {
             return (
               <Link
                 key={c.slug}
                 href={'/mall/category/' + c.slug}
-                className="flex flex-col items-center gap-1 rounded-xl bg-white p-2 text-center shadow-sm"
+                className="flex flex-col items-center gap-1 rounded-2xl bg-gradient-to-br from-pink-50 to-purple-50 p-3 text-center shadow-sm"
               >
-                <span className="text-2xl">{c.emoji}</span>
-                <span className="text-[9px] font-semibold leading-tight text-gray-600">{c.name}</span>
+                <span className="text-3xl">{c.emoji}</span>
+                <span className="text-[10px] font-bold leading-tight text-gray-700">{c.name}</span>
+              </Link>
+            );
+          })}
+        </div>
+        <div className="no-scrollbar mt-2 flex gap-2 overflow-x-auto">
+          {MALL_CATS.filter(function (c) { return !c.hero; }).map(function (c) {
+            return (
+              <Link
+                key={c.slug}
+                href={'/mall/category/' + c.slug}
+                className="flex flex-shrink-0 items-center gap-1.5 rounded-full border border-gray-200 bg-white px-3 py-2 text-[11px] font-semibold text-gray-600"
+              >
+                <span>{c.emoji}</span> {c.name}
               </Link>
             );
           })}
         </div>
       </section>
 
-      {/* Deal carousel */}
-      <section className="mt-6">
-        <h2 className="font-display px-3 text-base font-extrabold">🔥 Deal of the Hour</h2>
-        <div className="no-scrollbar mt-2 flex gap-3 overflow-x-auto px-3 pb-1">
-          {deals.map(function (p) {
-            return (
-              <div key={p.id} className="w-40 flex-shrink-0">
-                <ProductCard p={p} />
+      {/* Category rails */}
+      {RAILS.map(function (rail) {
+        const items = mallPicks('rail-' + rail.key, 8, rail.cats);
+        return (
+          <section key={rail.key} className="mt-6">
+            <div className="flex items-end justify-between px-3">
+              <div>
+                <h2 className="font-display text-base font-extrabold">{rail.title}</h2>
+                <p className="text-[11px] text-gray-400">{rail.sub}</p>
               </div>
-            );
-          })}
-        </div>
-      </section>
+              <Link href={'/mall/category/' + rail.cats[0]} className="text-xs font-bold text-mall">
+                View all →
+              </Link>
+            </div>
+            <div className="no-scrollbar mt-2 flex gap-3 overflow-x-auto px-3 pb-1">
+              {items.map(function (p) {
+                return (
+                  <div key={p.id} className="w-40 flex-shrink-0">
+                    <ProductCard p={p} />
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })}
 
       {/* Trending grid */}
       <section className="mt-6 px-3">
-        <h2 className="font-display text-base font-extrabold">Trending in Mayanagri</h2>
+        <h2 className="font-display text-base font-extrabold">Trending now</h2>
         <div className="mt-2 grid grid-cols-2 gap-3">
           {trending.slice(0, visible).map(function (p) {
             return <ProductCard key={p.id} p={p} />;
@@ -107,11 +145,11 @@ export default function MallHome() {
             onClick={function () { setVisible(visible + 12); }}
             className="mt-4 w-full rounded-xl border border-mall py-2.5 text-sm font-bold text-mall"
           >
-            Aur dikhao
+            Show more
           </button>
         )}
         <p className="mt-4 text-center text-[11px] text-gray-400">
-          4,000+ products. Sab kaalpanik. {MODES.mall.delivery} {ASTERISK}
+          {MALL_TOTAL} products. All imaginary. {MODES.mall.delivery} {ASTERISK}
         </p>
       </section>
 

@@ -17,7 +17,7 @@ export default function Home() {
       <span className="maya-float text-6xl">🛒</span>
       <h1 className="font-display mt-4 text-4xl font-extrabold">{APP_NAME}</h1>
       <p className="mt-2 text-sm text-white/80">{TAGLINE}</p>
-      <p className="mt-8 text-xs text-white/50">Maya load ho rahi hai…</p>
+      <p className="mt-8 text-xs text-white/50">Loading…</p>
     </div>
   );
 }
