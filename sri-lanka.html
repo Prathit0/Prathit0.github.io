@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<div style="position:sticky;top:0;z-index:99;display:flex;gap:14px;align-items:center;justify-content:space-between;padding:13px 20px;background:linear-gradient(115deg,#2a0f3d 0%,#4c1fb0 55%,#7b3ff2 100%);color:#fff;font:800 11px/1 Archivo,Helvetica,sans-serif;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 6px 24px rgba(42,15,61,.28);">
+<a href="index.html" style="color:#fff;text-decoration:none;background:rgba(255,255,255,.16);padding:9px 14px;border-radius:999px;backdrop-filter:blur(6px);">&#8592; Atlas LIVE</a>
+<span style="background:linear-gradient(115deg,#ffb03a,#ff7a3d 55%,#ff3d2e);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:900;letter-spacing:.14em;">The Traveller's Atlas</span>
+<a href="contents.html" style="color:#fff;text-decoration:none;background:rgba(255,255,255,.16);padding:9px 14px;border-radius:999px;backdrop-filter:blur(6px);">Contents</a>
+</div>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/industry-538b43af-66f3-4b59-a996-aa8df05d5c72/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="atlas-skin.css">
+  <script src="_ds/industry-538b43af-66f3-4b59-a996-aa8df05d5c72/_ds_bundle.js"></script>
+  <script src="./doc-page.js"></script>
+  <script src="./image-slot.js"></script>
+  <style>
+    doc-page:not(:defined) { visibility: hidden; }
+    a { color: var(--color-accent-700); text-decoration: none; }
+    a:hover { color: var(--color-accent-600); text-decoration: underline; }
+    .sec { break-before: page; }
+    .keep { break-inside: avoid; }
+    .shead { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4); background: var(--color-accent-900); padding: var(--space-2) var(--space-3); }
+    .snum { font-family: var(--font-heading); font-size: 15px; font-weight: 600; border: 1px solid var(--color-accent-400); color: var(--color-accent-100); padding: 4px 10px; }
+    .stitle { font-family: var(--font-heading); font-size: 34px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin: 0; color: var(--color-neutral-100); }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+    .score { text-align: center; padding: var(--space-3); background: var(--color-accent-100); }
+    .scoren { font-family: var(--font-heading); font-size: 34px; font-weight: 600; }
+    .scoren small { font-size: 16px; color: var(--color-neutral-600); }
+    .stat { padding: var(--space-3); background: var(--color-accent-100); }
+    .statv { font-family: var(--font-heading); font-size: 22px; font-weight: 600; }
+  </style>
+</helmet>
+<doc-page margin="0.85in">
+  <div slot="footer" style="display: flex; justify-content: space-between; font-family: var(--font-heading); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-neutral-600); padding: 0 0.85in 0.35in;">
+    <span>The Traveller's Atlas · Vol. I</span>
+    <span>W-17 · Sri Lanka Circuit</span>
+  </div>
+  <div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--color-neutral-400); padding-bottom: var(--space-2); margin-bottom: calc(var(--space-4) * 1.25);">
+    <span style="font-family: var(--font-heading); font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--color-accent-700);">Vol. I — The World Book · Chapter W-17</span>
+    <a href="contents.html" style="font-family: var(--font-heading); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;">← Contents</a>
+  </div>
+  <h1 style="font-family: var(--font-heading); font-weight: 600; font-size: 64px; line-height: 0.95; text-transform: uppercase; letter-spacing: 0.01em; margin: 0 0 var(--space-2);">Sri Lanka Circuit</h1>
+  <p style="font-family: var(--font-body); font-size: 16px; line-height: 1.6; color: var(--color-neutral-800); max-width: 70ch; margin: 0 0 calc(var(--space-4) * 1.25);">An island the size of Tamil Nadu that packs in eight UNESCO sites, leopard jungles, tea mountains, whale seas, 2,300 years of Buddhist civilisation and the world's most beautiful railway ride. Sri Lanka is the closest "abroad" India has — an hour's flight, familiar food logic, half the prices of Southeast Asia — and yet it feels genuinely elsewhere. The classic loop: Cultural Triangle → hill country by train → southern beaches, anticlockwise, seven to ten days.</p>
+  <figure class="duotone blueprint keep" style="position: relative; margin: 0 0 calc(var(--space-4) * 1.25); border: 1px solid var(--color-neutral-400);">
+    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sigiriya_Rock.jpg?width=1400" alt="Sigiriya rock fortress" style="display: block; width: 100%; height: 340px; object-fit: cover;">
+    <figcaption style="font-family: var(--font-heading); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-neutral-600); padding: var(--space-2) 0 0;">Fig. 01 — The hill-country line at Nine Arches.</figcaption>
+  </figure>
+  <div class="keep" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); margin-bottom: var(--space-4);">
+    <div class="card blueprint stat"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="card-kicker">Currency</div><div class="statv">Rupee (LKR)</div><div class="card-meta">LKR 100 ≈ ₹29 (Aug 2026)</div></div>
+    <div class="card blueprint stat"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="card-kicker">Ideal stay</div><div class="statv">7–10 days</div><div class="card-meta">Triangle → hills → coast</div></div>
+    <div class="card blueprint stat"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="card-kicker">Best months</div><div class="statv">Dec–Mar (SW) · May–Sep (NE)</div><div class="card-meta">Two monsoons — one coast is always in season</div></div>
+    <div class="card blueprint stat"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="card-kicker">From Mumbai</div><div class="statv">~2.5 h nonstop</div><div class="card-meta">₹15–35k return · free ETA for Indians</div></div>
+  </div>
+  <p style="font-family: var(--font-body); font-size: 12px; color: var(--color-neutral-600); margin: 0;">Prices researched August 2026 at ₹0.29/LKR. Heritage sites price foreigners in USD; SAARC nationals get ~50% off at the big Cultural Triangle sites — carry your Indian passport everywhere.</p>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">01</span><h2 class="stitle">Must-see attractions</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>Attraction</th><th>Hours</th><th>Give it</th><th>2026 price (SAARC where noted)</th><th>Insider play</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Sigiriya rock fortress (UNESCO)</strong></td><td>7:00–17:30 last climb</td><td>3–4 h</td><td>US$35; SAARC ~US$17.50 (₹1,500)</td><td>Climb at 7:00 — cooler, emptier, and the frescoes glow. Or climb <strong>Pidurangala</strong> opposite (LKR 1,000) for the view OF Sigiriya at sunrise; ideally do both.</td></tr>
+        <tr><td><strong>Dambulla cave temples (UNESCO)</strong></td><td>7:00–19:00</td><td>1.5 h</td><td>~LKR 2,000</td><td>Five painted caves of Buddhas above the plains — pairs with Sigiriya's afternoon.</td></tr>
+        <tr><td><strong>Temple of the Tooth, Kandy (UNESCO)</strong></td><td>5:30–20:00; pujas 5:30/9:30/18:30</td><td>2 h</td><td>~LKR 2,000</td><td>Go for the evening puja's drumming. Dress covered; the relic chamber opens briefly during puja — position early upstairs.</td></tr>
+        <tr><td><strong>Kandy → Ella train (the famous one)</strong></td><td>~6–7 h; several daily</td><td>Full day</td><td>2nd class reserved ~LKR 2,000–3,000; 1st ~LKR 4,000</td><td><strong>Book reserved seats 30 days out</strong> (12Go or station); left side Kandy→Ella for the tea valleys. Unreserved 2nd class + doorway seat is the adventurous classic.</td></tr>
+        <tr><td><strong>Ella: Nine Arches Bridge + Little Adam's Peak</strong></td><td>Trains cross ~6–8×/day</td><td>Half day</td><td>Free</td><td>Check the timetable, walk the rail path 30 min before a crossing, coffee at a bridge-view café. Little Adam's Peak is a gentle 45-min sunrise.</td></tr>
+        <tr><td><strong>Yala or Wilpattu safari</strong></td><td>Gates 6:00 + 14:00</td><td>Half day</td><td>Jeep + fees ~US$60–90/vehicle-share pp ~₹4–6k</td><td>Yala Block 1 has earth's densest leopards AND jeep jams — a good driver beats a good block; Wilpattu gives fewer cats, zero crowds. Feb–Jul odds best at Yala.</td></tr>
+        <tr><td><strong>Galle Fort (UNESCO)</strong></td><td>Always</td><td>Half day–overnight</td><td>Free</td><td>Dutch ramparts, lighthouse lanes, sunset wall-walk with the cricket kids. Sleep inside the fort one night — it empties beautifully.</td></tr>
+        <tr><td><strong>Mirissa whales (Nov–Apr) / south beaches</strong></td><td>Boats 6:30</td><td>Half day</td><td>Whale boat ~US$40–60</td><td>Blue whales — the largest animal that has ever lived — off the shelf edge. Pick operators with naturalists (Raja &amp; the Whales tier); take the seasickness pill seriously.</td></tr>
+        <tr><td><strong>Polonnaruwa ancient city (UNESCO)</strong></td><td>7:00–18:00</td><td>Half day</td><td>US$30; SAARC ~US$15</td><td>Rent bicycles at the gate; the Gal Vihara's rock-cut Buddhas are the island's sculptural masterpiece.</td></tr>
+      </tbody>
+    </table>
+    <div class="grid2" style="margin-top: calc(var(--space-4) * 1.25);">
+      <div class="card blueprint keep"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <div class="card-kicker">Underrated — go here first</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Wilpattu</strong> over Yala for solitude. <strong>Knuckles Range</strong> — the hill country without the crowds, cloud-forest treks from Kandy. <strong>Jaffna</strong> — Tamil Sri Lanka: palmyra, crab curry, island causeways (a different country in one country). <strong>Hiriketiya</strong> — the horseshoe surf bay that stayed mellow. <strong>Anuradhapura at dawn</strong> — the sacred city working as a living temple, pilgrims in white. <strong>Adam's Peak (Dec–May)</strong> — the 2:00 a.m. pilgrim climb to the sunrise shadow; the island's great shared experience.</div>
+      </div>
+      <div class="card blueprint keep"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <div class="card-kicker">Camera coordinates</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Sunrise:</strong> Pidurangala (the shot of Sigiriya), Little Adam's Peak, Adam's Peak's shadow triangle. <strong>Sunset:</strong> Galle ramparts, stilt fishermen at Koggala (now partly a paid photo-op — pay the LKR or shoot wide and honest), tea fields' last light near Haputale (Lipton's Seat at dawn instead for the sea of mist). <strong>Frames:</strong> the blue train leaning through tea, leopard-in-tree if Yala blesses you, lotus offerings at Anuradhapura. <strong>Drones: CAA Sri Lanka permits required, temples and cultural sites banned — realistically leave it; enforcement at Sigiriya is active.</strong></div>
+      </div>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="shead"><span class="snum">02</span><h2 class="stitle">Experiences</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>Experience</th><th>Cost</th><th>The insider line</th></tr></thead>
+      <tbody>
+        <tr><td><strong>The train doorway hours</strong></td><td>LKR 300–3,000</td><td>Kandy→Ella gets the fame; Ella→Haputale at dawn and the coastal Colombo→Galle line (ocean at the door) are the encores.</td></tr>
+        <tr><td>Tea estate tour + tasting (Nuwara Eliya / Haputale)</td><td>LKR 1,000–3,000</td><td>Pedro or Dambatenne (Lipton's own) factories show the 24-hour leaf-to-cup cycle; buy estate-grade BOPF at source prices.</td></tr>
+        <tr><td>Surf lessons (Weligama / Arugam Bay by season)</td><td>US$25–35/lesson</td><td>Weligama's sandbottom bay is a first-wave guarantee; Arugam (May–Sep) is the east's world-class point.</td></tr>
+        <tr><td>Ayurveda: one treatment or a full panchakarma week</td><td>Massage ~US$30–50; retreats US$80–200/day</td><td>The island's serious tradition — hospital-grade retreats near Bentota beat hotel-spa dabbling.</td></tr>
+        <tr><td>Cooking class + curry feast</td><td>US$20–40</td><td>Rice-and-curry is ten dishes deep; the coconut-scraping stool is the souvenir skill. Ella and Galle have the famous home kitchens.</td></tr>
+        <tr><td>Minneriya elephant gathering (Aug–Sep)</td><td>Jeep ~US$50–70</td><td>300+ wild elephants on one reservoir bed — Asia's largest gathering, timed to the drought.</td></tr>
+        <tr><td>Kandy Esala Perahera (Jul/Aug full moon)</td><td>Seats US$30–150</td><td>Ten nights of fire dancers and tusker processions — Asia's grandest pageant; book rooms months out.</td></tr>
+        <tr><td>Madu River mangrove boat + turtle hatcheries</td><td>Boat ~LKR 5–8,000</td><td>Choose conservation-real hatcheries (release programs, no handling) — several are photo farms.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">03</span><h2 class="stitle">Transportation</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>Mode</th><th>2026 fare</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Private driver-guide (the standard)</strong></td><td>US$50–75/day incl. car + fuel</td><td>How most visitors loop the island: WhatsApp-arranged, multi-day, they know every shortcut and safari gate. Agree scope (fuel, driver's lodging) upfront; tip US$5–10/day.</td></tr>
+        <tr><td>Trains</td><td>LKR 300–4,000</td><td>Slow, scenic, the point. Reserved cars via 12Go/station 30 days ahead for the famous legs.</td></tr>
+        <tr><td>Intercity + local buses</td><td>LKR 100–1,000</td><td>Everywhere, constant, loud, ₹30-cheap. The AC intercity buses are the backpacker backbone.</td></tr>
+        <tr><td>PickMe / Uber</td><td>Colombo, Kandy, Galle areas</td><td>PickMe is the local king — tuk-tuks by meter through the app.</td></tr>
+        <tr><td>Tuk-tuks (street)</td><td>~LKR 100–150/km negotiated</td><td>Fix the price or insist on PickMe rates. Self-drive tuk-tuk rental (tuktukrental.com) is the cult adventure option — IDP + local permit handled by the renter.</td></tr>
+        <tr><td>Colombo airport (CMB) → city/Kandy</td><td>Bus LKR 500; taxi US$25–35; Kandy transfer US$50–60</td><td>Land, SIM at the counter, PickMe from the car park. Many loops skip Colombo entirely — sensible.</td></tr>
+        <tr><td>Domestic flights / seaplanes</td><td>US$100–250</td><td>Cinnamon Air seaplanes shortcut the long hauls if days are scarce.</td></tr>
+      </tbody>
+    </table>
+    <div class="card blueprint keep" style="margin-top: var(--space-4);"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <div class="card-kicker">The route that works</div>
+      <div class="card-body" style="line-height: 1.7;"><strong>Day 1–2:</strong> land, drive to Sigiriya (Dambulla en route). <strong>3:</strong> Sigiriya dawn + Polonnaruwa or Minneriya. <strong>4:</strong> Kandy (Tooth Temple puja). <strong>5:</strong> the train to Ella. <strong>6:</strong> Ella walks. <strong>7:</strong> Yala safari en route south. <strong>8–9:</strong> Mirissa/Hiriketiya beach + whales. <strong>10:</strong> Galle Fort, coastal train or drive to CMB. Reverse it May–Sep (east coast season: Trinco/Arugam swap in for the south).</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">04</span><h2 class="stitle">Traveller's secrets</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <div class="card-kicker">The SAARC card + free things</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Indian passports halve the big tickets</strong> at Sigiriya, Polonnaruwa and Anuradhapura — ask at every counter; many don't volunteer it. Free: Galle's ramparts, every beach, Nine Arches, tea-country trails, Anuradhapura's outer sacred city at dawn (the ticket covers museums/inner sites; the living pilgrimage is open), temple pujas (dress right, give a small donation), and the train-window cinema itself. The ETA visa is free for Indians — book direct on the government site, not lookalike agents charging US$50.</div>
+      </div>
+      <div class="card blueprint keep"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <div class="card-kicker">Money mechanics</div>
+        <div class="card-body" style="line-height: 1.7;">Cards work at hotels and Colombo; <strong>the island runs on cash</strong> — withdraw at bank ATMs (Commercial Bank/Sampath take Indian cards; fees LKR 500–800), decline conversion. Guesthouses (LKR 5–12,000 doubles with breakfast) beat hotels on both price and warmth — the family kitchen's rice-and-curry dinner (LKR 1,500–2,500) is routinely the trip's best meal. Driver-days split among four make the private loop cheaper than three bus mishaps. Whale/safari prices are per-jeep or per-boat — assemble a group at your guesthouse the night before.</div>
+      </div>
+      <div class="card blueprint keep"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <div class="card-kicker">The scam roster</div>
+        <div class="card-body" style="line-height: 1.7;">Gentle by regional standards: <strong>gem-shop detours</strong> (Ratnapura sapphires are real; tuk-tuk-recommended shops are not — certified dealers or nothing), <strong>"temple flower" gifts</strong> that become demanded donations, <strong>spice-garden hard-sells</strong> on the Kandy road (the tour is free, the mark-up medicine isn't), <strong>tuk-tuk "no meter" theatre</strong> (PickMe fixes it), <strong>fake ETA websites</strong>, and <strong>beach-boy investment romances</strong> in the south (a documented economy — enjoy the friendliness, sign nothing). Sri Lankan warmth is overwhelmingly genuine; calibrate, don't armor.</div>
+      </div>
+      <div class="card blueprint keep"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <div class="card-kicker">Etiquette locals notice</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Never pose with your back to a Buddha statue</strong> (photograph facing it) — tourists have been deported over Buddha-tattoo displays and disrespectful selfies; this is the island's serious rule. Shoes and hats off at temples, shoulders/knees covered, white is the pilgrim colour. Remove shoes at homes. The head-waggle means yes, like home. Public affection stays modest. During Poya (full-moon) days: no alcohol sold, temples full, plan accordingly. <em>«Ayubowan»</em> with palms together opens everything; Tamil areas appreciate <em>«vanakkam»</em>.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">05</span><h2 class="stitle">Food guide</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <div class="card-kicker">Must eat</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Rice and curry</strong> — the daily masterpiece: one plate, eight bowls, always different. <strong>Hoppers</strong> (appa) with a runny egg at a night stall, <strong>string hoppers</strong> + kiri hodi for breakfast, <strong>kottu roti</strong> — the chopped-roti drum solo you'll hear before you see, <strong>pol sambol</strong> on everything, <strong>jackfruit (polos) curry</strong>, <strong>crab curry</strong> in Jaffna or at Colombo's Ministry of Crab if splurging, <strong>ambul thiyal</strong> sour fish in the south, buffalo <strong>curd with kithul treacle</strong> in a clay pot, and mangosteen/rambutan season on the roadside.</div>
+      </div>
+      <div class="card blueprint keep"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <div class="card-kicker">Must drink · vegetarian · protocol</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Drink:</strong> Ceylon tea at altitude (the BOPF the estates keep), king coconut (thambili) off the roadside, faluda for nostalgia, ginger beer (EGB), arrack + soda as the evening ritual (Ceylon Arrack's coconut lineage is genuinely good). <strong>Vegetarian:</strong> paradise — half the curry table is plants by default; say <em>«elavalu vitharai»</em> (vegetables only); watch Maldive-fish flakes in sambols (<em>«umbalakada nathuwa»</em>). <strong>Protocol:</strong> right hand eating is welcomed (you know how); guesthouse dinners are ordered by lunchtime; spice runs gentler than Andhra, hotter than tourist menus admit — ask for "Sri Lankan spicy" only with conviction. Tipping: 10% where no service charge; LKR 100–200 rounds.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">06</span><h2 class="stitle">Shopping by budget</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th style="width: 120px;">Band</th><th>Buy this</th><th>Where</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Under ₹5,000</strong></td><td>Estate tea bought at the factory, spices (true cinnamon — Ceylon's own; buy quills, not powder), kithul treacle, handloom sarongs, wooden masks from Ambalangoda's actual carvers</td><td>Tea factories, local markets</td></tr>
+        <tr><td><strong>Under ₹10,000</strong></td><td>Barefoot's handwoven textiles (the Colombo institution), batik from southern workshops, Ayurvedic oil sets from real dispensaries</td><td>Barefoot Colombo/Galle, Weligama batik houses</td></tr>
+        <tr><td><strong>Under ₹25,000</strong></td><td>Quality handloom homeware, contemporary Sri Lankan ceramics, moonstone jewellery from Meetiyagoda's mine-adjacent workshops (certificated)</td><td>Galle Fort boutiques, Meetiyagoda</td></tr>
+        <tr><td><strong>₹50,000 – Luxury</strong></td><td><strong>Ceylon sapphires</strong> — the island's world-famous stone, ONLY from certified Ratnapura/Colombo houses with lab certificates (GIA/local gem authority); blue and padparadscha are the signatures</td><td>Established Colombo gem houses</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">07</span><h2 class="stitle">Photography guide</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <div class="card-kicker">Light table</div>
+        <div class="card-body" style="line-height: 1.7;">Sunrise ~6:00–6:20, sunset ~18:10–18:30 year-round. Hill country mornings bring <strong>mist seas</strong> (Lipton's Seat, Ella gap) that burn off by 9:00 — dawn is mandatory up there. The tea's green goes electric in low sun. Safari light: the 6:00 gate hour is both the animal hour and the light hour. Coast: monsoon-side skies give the drama; in-season side gives the postcard. Respect rules: no flash on frescoes (Sigiriya's are barrier-monitored), no Buddha-back poses, ask tea pluckers before portraits (and tip).</div>
+      </div>
+      <div class="card blueprint keep" style="border-color: var(--color-accent-700);"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <div class="card-kicker">Drone law</div>
+        <div class="card-body" style="line-height: 1.7;">Sri Lanka's CAA requires <strong>registration + operating permits, with security clearance for foreigners</strong> — a real process, weeks long, rarely granted for tourism. Cultural sites (Sigiriya especially), national parks and Colombo are hard no-fly; enforcement happens. The famous train-through-tea drone shots you've seen were permitted productions. Legal aerials: Pidurangala, Little Adam's Peak, Lipton's Seat — the island conveniently provides staircases to all its best angles.</div>
+      </div>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="shead"><span class="snum">08</span><h2 class="stitle">Romance guide</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <div class="card-kicker">The classics, done right</div>
+        <div class="card-body" style="line-height: 1.7;">The train doorway shared at golden hour through the tea. A Galle rampart sunset walk ending at a fort-house dinner. Curd and treacle on a guesthouse balcony over paddy fields. A tea-bungalow fireplace night in Nuwara Eliya's chill. The whale boat's quiet after the first blow. <strong>Proposal spots:</strong> Little Adam's Peak at dawn (a 45-minute walk to an empty summit); a private rampart corner at Galle as the lighthouse blinks on; a reserved tea-estate bungalow lawn with the valley below.</div>
+      </div>
+      <div class="card blueprint keep"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <div class="card-kicker">Worth the splurge</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>A colonial tea-planter's bungalow night</strong> (Ceylon Tea Trails tier, US$300–500 all-in with butler and bottomless estate tea — the island's world-class luxury product) or the ₹8–15k boutique version around Haputale. A Galle Fort heritage suite. Ministry of Crab's lagoon crab blowout (₹8–12k for two). <strong>Skip:</strong> "romantic beach dinners" staged on busy Mirissa sand — Hiriketiya's quieter bay does it unstaged, and the guesthouse candle-table costs a fifth.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">09</span><h2 class="stitle">Weather &amp; contingency plans</h2></div>
+    <p style="font-family: var(--font-body); font-size: 14px; line-height: 1.6; max-width: 76ch; margin: 0 0 var(--space-4);">Two monsoons split the island: <strong>southwest (Yala) monsoon May–Sep</strong> soaks the south/west coasts while the east (Trincomalee, Arugam Bay) shines; <strong>northeast (Maha) monsoon Nov–Feb</strong> reverses it. The Cultural Triangle and hills sit in between — workable most of the year (hill country is coolest and mistiest Dec–Feb, 10–18°C at altitude; pack a fleece). The design consequence: <strong>Sri Lanka has no off-season, only a wrong coast.</strong></p>
+    <div class="grid2">
+      <div class="card blueprint keep"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <div class="card-kicker">Rainy-day circuit</div>
+        <div class="card-body" style="line-height: 1.7;">Dambulla's caves (rainproof by definition), tea factories (indoor, warm, fragrant), the Tooth Temple's long puja, cooking classes, Ayurveda tables, Galle's cafés and the National Museum in Colombo. Hill-country rain is atmosphere, not cancellation — the train runs, the mist performs. Safari in drizzle: animals move MORE; keep the booking.</div>
+      </div>
+      <div class="card blueprint keep"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <div class="card-kicker">If it's closed / disrupted</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Reserved train seats gone</strong> → ride unreserved 2nd class one leg (the doorway experience is the unreserved car's gift) or drive the gap and train the best segment (Nanu Oya→Ella). <strong>Yala closed (annual Sep drought closure, Block 1)</strong> → Wilpattu or Udawalawe (elephant-certain) swap in. <strong>Poya day alcohol pause</strong> → guesthouses quietly accommodate; plan the arrack around the moon. <strong>Perahera crowds</strong> → Kandy rooms triple; commute from Matale side or embrace the festival fully — half-measures fail.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">10</span><h2 class="stitle">The 25 mistakes tourists make</h2></div>
+    <ol style="font-family: var(--font-body); font-size: 13px; line-height: 1.75; columns: 2; column-gap: var(--space-6); padding-left: 18px; margin: 0;">
+      <li>Not claiming the SAARC discount at Cultural Triangle counters.</li>
+      <li>Paying an agent US$50 for the ETA that's free on the government site.</li>
+      <li>Skipping reserved train booking, then standing 7 hours (or loving it — know thyself).</li>
+      <li>Climbing Sigiriya at noon. 33°C on bare rock, 1,200 steps.</li>
+      <li>Missing Pidurangala — the better photograph costs LKR 1,000.</li>
+      <li>Posing with your back to a Buddha, or displaying Buddha tattoos — deportation-grade offence.</li>
+      <li>Shorts at the Tooth Temple; sarongs rent at the gate, dignity doesn't.</li>
+      <li>Yala at 9:00 when the gates opened at 6:00.</li>
+      <li>Choosing the cheapest whale boat — the chase-y operators harass the animals and the seasick.</li>
+      <li>Underestimating distances: 200 km = 5 hours here; the map lies, the driver knows.</li>
+      <li>Booking the wrong coast for the season.</li>
+      <li>Packing no fleece for Nuwara Eliya's 10°C nights.</li>
+      <li>Buying gems from a tuk-tuk's recommendation.</li>
+      <li>The spice-garden "free tour" medicine markup.</li>
+      <li>Photographing stilt fishermen without expecting the fee (they're posing FOR you now).</li>
+      <li>Eating hotel buffets while the guesthouse family's curry table sits upstairs.</li>
+      <li>Ordering "spicy" as a Mumbai flex, meeting pol sambol's real form.</li>
+      <li>Drinking tap water (bottled/filtered throughout).</li>
+      <li>Ignoring Poya days in the itinerary (closures + no alcohol).</li>
+      <li>Rushing Galle as a photo stop instead of a night.</li>
+      <li>Handing the driver a supermarket list of 12 stops/day — 3 is a day.</li>
+      <li>Skipping Jaffna forever "for next time".</li>
+      <li>Turtle "hatcheries" that let you hold hatchlings — walk out.</li>
+      <li>Leaving no buffer before the flight — the Colombo airport road jams.</li>
+      <li>Treating Sri Lanka as a beach destination with add-ons — the island's core is the triangle, the train and the table.</li>
+    </ol>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">11</span><h2 class="stitle">Safety file</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <div class="card-kicker">Threat model</div>
+        <div class="card-body" style="line-height: 1.7;">Warm and safe; the risks rank: <strong>road accidents</strong> (overtaking culture — a good driver is a safety purchase), <strong>ocean rips</strong> on unpatrolled beaches (locals know the swimmable stretches — ask), <strong>train-doorway overconfidence</strong> (hold on, tunnels arrive fast), <strong>stray dogs</strong> (rabies protocol as at home), and monsoon leeches on hill treks (socks + salt, comedy not danger). Petty theft is low; beach belongings still travel in pairs. <strong>Women travellers:</strong> broadly comfortable; solo women report occasional persistent attention in beach towns — guesthouse hosts are protective allies; dress local-modest away from sand.</div>
+      </div>
+      <div class="card blueprint keep"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <div class="card-kicker">Emergency card</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>119</strong> police · <strong>1990</strong> Suwa Seriya ambulance (free, GPS-dispatched, genuinely excellent). Hospitals: Lanka/Asiri/Nawaloka privates in Colombo; Kandy and Galle have solid bases; the 1990 service reaches rural gates fast. Pharmacies everywhere; carry your own trek/stomach kit for hill days. <strong>High Commission of India, Colombo:</strong> +94 11 232 7587 (plus Kandy &amp; Jaffna consulates — the island's Indian consular coverage is the region's best).</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">12</span><h2 class="stitle">Digital kit</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>App</th><th>Job</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>PickMe</td><td>Tuk-tuks + cars, metered</td><td>The essential app; ends every fare debate</td></tr>
+        <tr><td>12Go</td><td>Reserved train seats</td><td>Book the Kandy–Ella leg 30 days out</td></tr>
+        <tr><td>WhatsApp</td><td>Drivers, guesthouses, safaris</td><td>The island's booking system</td></tr>
+        <tr><td>Google Maps offline</td><td>Navigation</td><td>Hill signal drops; download the island</td></tr>
+        <tr><td>Sri Lanka ETA (official .gov site)</td><td>The free visa</td><td>Beware lookalike paid sites</td></tr>
+        <tr><td>Dialog/Mobitel eSIM or airport SIM</td><td>Data</td><td>LKR 1,500-ish tourist packs; Dialog covers the hills best</td></tr>
+        <tr><td>XE</td><td>LKR rates</td><td>Post-crisis rates still move; check weekly</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">13</span><h2 class="stitle">Budget from Mumbai</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>Line item — couple, 9 nights (full circuit)</th><th>Comfortable (guesthouse + boutique mix)</th><th>Premium (tea bungalow + fort suite)</th></tr></thead>
+      <tbody>
+        <tr><td>Return flights BOM–CMB × 2</td><td>₹30,000–55,000</td><td>₹55,000–80,000</td></tr>
+        <tr><td>ETA (free) + insurance × 2</td><td>₹5,000</td><td>₹7,000</td></tr>
+        <tr><td>Stays, 9 nights</td><td>₹45,000–80,000</td><td>₹1,60,000–3,50,000</td></tr>
+        <tr><td>Driver-guide, 8–9 days</td><td>₹38,000–50,000</td><td>₹50,000–65,000 (better vehicle)</td></tr>
+        <tr><td>Food</td><td>₹18,000–28,000</td><td>₹45,000–80,000 (incl. crab night)</td></tr>
+        <tr><td>Entries + safari + whales + train</td><td>₹25,000–38,000 (SAARC rates)</td><td>₹40,000–60,000</td></tr>
+        <tr><td><strong>Total (ex-shopping)</strong></td><td><strong>≈ ₹1.6–2.6 lakh</strong></td><td><strong>≈ ₹3.6–6.4 lakh</strong></td></tr>
+      </tbody>
+    </table>
+    <p style="font-family: var(--font-body); font-size: 12.5px; color: var(--color-neutral-700); margin: var(--space-2) 0 0;">The nearest full-spectrum international trip India has — 2.5 hours, free visa, SAARC-discounted monuments. Backpacker version by bus and unreserved train: ₹60–90k for two weeks.</p>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">14</span><h2 class="stitle">Final scorecard</h2></div>
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); margin-bottom: var(--space-4);">
+      <div class="card blueprint score"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="card-kicker">Overall</div><div class="scoren">9<small>/10</small></div></div>
+      <div class="card blueprint score"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="card-kicker">Food</div><div class="scoren">8.5<small>/10</small></div></div>
+      <div class="card blueprint score"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="card-kicker">History</div><div class="scoren">9<small>/10</small></div></div>
+      <div class="card blueprint score"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="card-kicker">Shopping</div><div class="scoren">6<small>/10</small></div></div>
+      <div class="card blueprint score"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="card-kicker">Nightlife</div><div class="scoren">4<small>/10</small></div></div>
+      <div class="card blueprint score"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="card-kicker">Nature</div><div class="scoren">9.5<small>/10</small></div></div>
+      <div class="card blueprint score"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="card-kicker">Hidden gem</div><div class="scoren">8<small>/10</small></div></div>
+      <div class="card blueprint score"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="card-kicker">Ease of travel</div><div class="scoren">7.5<small>/10</small></div></div>
+    </div>
+    <div class="card blueprint keep"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <div class="card-kicker">Verdict</div>
+      <div class="card-body" style="line-height: 1.7;"><strong>Ideal duration:</strong> 7–10 days; 14 with Jaffna and the east. <strong>Would we revisit?</strong> Repeatedly — the two-monsoon design means there's always an in-season coast, and Jaffna, Arugam and the Knuckles wait for round two. Leopards, blue whales, eight UNESCO sites and the world's prettiest train, 2.5 hours from home for free-visa entry: rupee for rupee, the smartest first chapter in this entire book.</div>
+    </div>
+  </div>
+</doc-page>
+</x-dc>
+</body>
+</html>
