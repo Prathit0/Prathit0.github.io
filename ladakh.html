@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<div style="position:sticky;top:0;z-index:99;display:flex;gap:14px;align-items:center;justify-content:space-between;padding:13px 20px;background:linear-gradient(115deg,#2a0f3d 0%,#4c1fb0 55%,#7b3ff2 100%);color:#fff;font:800 11px/1 Archivo,Helvetica,sans-serif;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 6px 24px rgba(42,15,61,.28);">
+<a href="india.html" style="color:#fff;text-decoration:none;background:rgba(255,255,255,.16);padding:9px 14px;border-radius:999px;backdrop-filter:blur(6px);">&#8592; India LIVE</a>
+<span style="background:linear-gradient(115deg,#ffb03a,#ff7a3d 55%,#ff3d2e);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:900;letter-spacing:.14em;">The Traveller's Atlas</span>
+<a href="contents.html" style="color:#fff;text-decoration:none;background:rgba(255,255,255,.16);padding:9px 14px;border-radius:999px;backdrop-filter:blur(6px);">Contents</a>
+</div>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/industry-538b43af-66f3-4b59-a996-aa8df05d5c72/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="atlas-skin.css">
+  <script src="_ds/industry-538b43af-66f3-4b59-a996-aa8df05d5c72/_ds_bundle.js"></script>
+  <script src="./doc-page.js"></script>
+  <script>
+    window.atlasImg = function (el) {
+      var l = (el.dataset.alts || '').split('|').filter(Boolean);
+      if (l.length) { el.dataset.alts = l.slice(1).join('|'); el.src = 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(l[0]) + '?width=1400'; }
+      else { el.style.display = 'none'; el.parentElement.style.background = 'linear-gradient(115deg,#ff3d2e,#ff7a3d 48%,#ffb03a)'; el.parentElement.style.minHeight = '340px'; el.parentElement.style.borderRadius = '22px'; }
+    };
+  </script>
+  <style>
+    doc-page:not(:defined) { visibility: hidden; }
+    a { color: var(--color-accent-700); text-decoration: none; }
+    a:hover { color: var(--color-accent-600); text-decoration: underline; }
+    .sec { break-before: page; }
+    .keep { break-inside: avoid; }
+    .shead { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4); background: var(--color-accent-900); padding: var(--space-2) var(--space-3); }
+    .snum { font-family: var(--font-heading); font-size: 15px; font-weight: 600; border: 1px solid var(--color-accent-400); color: var(--color-accent-100); padding: 4px 10px; }
+    .stitle { font-family: var(--font-heading); font-size: 34px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin: 0; color: var(--color-neutral-100); }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+    .score { text-align: center; padding: var(--space-3); background: var(--color-accent-100); }
+    .scoren { font-family: var(--font-heading); font-size: 34px; font-weight: 600; }
+    .scoren small { font-size: 16px; color: var(--color-neutral-600); }
+    .stat { padding: var(--space-3); background: var(--color-accent-100); }
+    .statv { font-family: var(--font-heading); font-size: 22px; font-weight: 600; }
+    .mistakes { font-family: var(--font-body); font-size: 13px; line-height: 1.75; columns: 2; column-gap: var(--space-6); padding-left: 18px; margin: 0; }
+  </style>
+</helmet>
+<doc-page margin="0.85in">
+  <div slot="footer" style="display: flex; justify-content: space-between; font-family: var(--font-heading); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-neutral-600); padding: 0 0.85in 0.35in;">
+    <span>The Traveller's Atlas · Vol. II</span><span>I-01 · Leh &amp; Ladakh</span>
+  </div>
+  <div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--color-neutral-400); padding-bottom: var(--space-2); margin-bottom: calc(var(--space-4) * 1.25);">
+    <span style="font-family: var(--font-heading); font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--color-accent-700);">Vol. II — The India Book · Chapter I-01</span>
+    <a href="contents.html" style="font-family: var(--font-heading); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;">← Contents</a>
+  </div>
+  <h1 style="font-family: var(--font-heading); font-weight: 600; font-size: 58px; line-height: 0.95; text-transform: uppercase; margin: 0 0 var(--space-2);">Leh &amp; Ladakh</h1>
+  <p style="font-family: var(--font-body); font-size: 16px; line-height: 1.6; color: var(--color-neutral-800); max-width: 70ch; margin: 0 0 calc(var(--space-4) * 1.25);">India's high-altitude cold desert: a Tibetan-Buddhist plateau where the land starts at 3,000 m, the sky is a colour you have not seen before, and the road is the destination. Ladakh is the only chapter in this book where the mountain can put you in hospital for being enthusiastic on day one — and the only one where the reward for patience is this large.</p>
+  <figure class="blueprint keep photo" style="position: relative; margin: 0 0 calc(var(--space-4) * 1.25); border: 1px solid var(--color-neutral-400);">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pangong_Tso_(Pangong_Lake).jpg?width=1400" data-alts="Pangong_Lake.jpg|Pangong_tso.jpg|Thiksey_Monastery.jpg" onerror="atlasImg(this)" alt="Pangong Tso" style="display: block; width: 100%; height: 340px; object-fit: cover;">
+    <figcaption style="font-family: var(--font-heading); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-neutral-600); padding: var(--space-2) 0 0;">Fig. 01 — Pangong Tso at 4,350 m, where the water changes colour hourly.</figcaption>
+  </figure>
+  <div class="keep" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); margin-bottom: var(--space-4);">
+    <div class="card blueprint stat"><div class="card-kicker">Altitude</div><div class="statv">3,500–5,800 m</div><div class="card-meta">Leh 3,500 · Khardung La 5,359 · Umling La 5,798</div></div>
+    <div class="card blueprint stat"><div class="card-kicker">Ideal stay</div><div class="statv">7–9 days</div><div class="card-meta">Two of them spent acclimatising, non-negotiable</div></div>
+    <div class="card blueprint stat"><div class="card-kicker">Best months</div><div class="statv">Jun–Sep</div><div class="card-meta">Roads open mid-May · Chadar trek Jan–Feb only</div></div>
+    <div class="card blueprint stat"><div class="card-kicker">From Mumbai</div><div class="statv">1 stop, 5–7 h</div><div class="card-meta">₹13–24k return · no visa, permits inland</div></div>
+  </div>
+  <p style="font-family: var(--font-body); font-size: 12px; color: var(--color-neutral-600); margin: 0;">Prices researched August 2026. Ladakh's taxi fares are union-fixed and published annually — the rate card is public, so nobody should be negotiating with you.</p>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">01</span><h2 class="stitle">Must-see attractions</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>Attraction</th><th>Where</th><th>2026 price</th><th>Insider play</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Pangong Tso</strong></td><td>160 km E of Leh, 4,350 m</td><td>Free; ILP required</td><td>Sleep at Spangmik or Merak, not on a day trip. The lake's colour show runs from 5pm to 8am and day-trippers see the worst two hours of it. Camps ₹3,500–9,000/night.</td></tr>
+        <tr><td><strong>Nubra Valley: Diskit + Hunder</strong></td><td>120 km N via Khardung La</td><td>Free; camel ride ₹400–600</td><td>The 32 m Maitreya Buddha at Diskit facing Pakistan is the region's best monument view. Hunder's double-humped Bactrian camels are a 10-minute novelty — the dunes at sunset are the real thing.</td></tr>
+        <tr><td><strong>Thiksey Monastery</strong></td><td>19 km SE of Leh</td><td>₹100</td><td>Be there for the 6:30–7:00am prayer. Monks, horns, butter lamps, no tourists — then the terrace as the Indus valley lights up. The single best morning in Ladakh.</td></tr>
+        <tr><td><strong>Hemis Monastery</strong></td><td>45 km SE</td><td>₹100; museum ₹50</td><td>Ladakh's richest gompa. The Hemis Festival (Jun/Jul, lunar) brings masked cham dances — book beds three months out.</td></tr>
+        <tr><td><strong>Tso Moriri</strong></td><td>220 km SE, 4,522 m</td><td>Free; ILP required</td><td>Pangong's quieter, wilder sibling in a Ramsar wetland — kiangs, black-necked cranes, almost no one. Needs its own two days; most itineraries skip it and shouldn't.</td></tr>
+        <tr><td><strong>Lamayuru &amp; the Moonland</strong></td><td>125 km W on the Srinagar road</td><td>₹100</td><td>Eroded lunar badlands under an 11th-century monastery. Pair with Alchi (below) as a full west-Ladakh day.</td></tr>
+        <tr><td><strong>Alchi Choskor</strong></td><td>70 km W</td><td>₹100</td><td>The 11th-century Kashmiri-Indian murals here predate the Tibetan style everywhere else — the most art-historically important thing in Ladakh, and the quietest. No photography inside; that's the point.</td></tr>
+        <tr><td><strong>Khardung La</strong></td><td>39 km N, 5,359 m</td><td>Free; ILP</td><td>Not the world's highest road (that claim is folklore) but the gateway to Nubra. Stop 15 minutes, take the photo, descend — this is not a place to linger at altitude.</td></tr>
+        <tr><td><strong>Umling La</strong></td><td>Hanle sector, 5,798 m</td><td>Free; ILP + Hanle permit</td><td>Genuinely the world's highest motorable pass. Only worth it if you're already going to Hanle and are fully acclimatised — this is day 8 terrain, not day 3.</td></tr>
+        <tr><td><strong>Hanle Dark Sky Reserve</strong></td><td>250 km SE, 4,500 m</td><td>Free; homestays ₹2,000–3,500</td><td>India's first dark-sky reserve and the best night sky in the country by a distance. Village homestays run astro-nights with telescopes; go on a new moon and take a tripod.</td></tr>
+        <tr><td><strong>Shanti Stupa &amp; Leh Palace</strong></td><td>Leh town</td><td>Free / ₹40 (₹300 foreign)</td><td>Shanti Stupa at sunset is the acclimatisation-day walk that makes day one feel productive without being stupid. Leh Palace is a nine-storey shell — go for the view, not the interior.</td></tr>
+        <tr><td>Magnetic Hill · Sangam · Gurudwara Pathar Sahib</td><td>30 km W</td><td>Free</td><td>The standard half-day loop. Magnetic Hill is an optical illusion and everyone knows it; the Zanskar–Indus confluence at Nimmu is the one that's actually beautiful.</td></tr>
+      </tbody>
+    </table>
+    <div class="grid2" style="margin-top: var(--space-4);">
+      <div class="card blueprint keep">
+        <div class="card-kicker">The 8-day itinerary that works</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>D1 Leh — do nothing.</strong> Literally. Lie down, drink water, walk to the market at 5pm and back. <strong>D2</strong> Leh valley low-altitude loop: Thiksey at dawn, Shey, Stok, Sangam. <strong>D3</strong> Leh → Nubra via Khardung La (sleep Hunder, 3,100 m — lower than Leh, which helps). <strong>D4</strong> Nubra: Turtuk village if you have the day — a Balti village that was in Pakistan until 1971 and is the most interesting place in the region. <strong>D5</strong> Nubra → Pangong via Shyok (rough, spectacular). <strong>D6</strong> Pangong dawn → Leh via Chang La. <strong>D7</strong> West: Alchi, Lamayuru, Moonland. <strong>D8</strong> Buffer + fly out. Add Tso Moriri or Hanle only by extending to 11 days — squeezing them is how people get sick.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Permits — read this before booking</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Indian nationals</strong> need an <strong>Inner Line Permit</strong> for Nubra, Pangong, Tso Moriri, Hanle, Turtuk, Tsaga and Dha-Hanu. Apply online at the Leh DC portal (lahdclehpermit.in) or through any Leh agent; expect roughly <strong>₹400–500 environment fee + ₹20–30/day Red Cross fee</strong>, issued same-day. <strong>Foreign nationals</strong> need a <strong>Protected Area Permit</strong> — must be applied for through a registered travel agent, minimum two persons on the application, and Hanle/Umling La access is more restricted. Carry <strong>six photocopies</strong> of the permit and your ID; every checkpost keeps one. No permit, no pass — the army does not do exceptions.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">02</span><h2 class="stitle">Experiences</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>Experience</th><th>Cost</th><th>The insider line</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Motorcycling Manali–Leh or Srinagar–Leh</strong></td><td>Bike ₹1,800–2,800/day + fuel</td><td>The defining Indian road trip. Srinagar–Leh is the gentler acclimatisation profile; Manali–Leh is harder and better. Ride in, fly out.</td></tr>
+        <tr><td>Chadar trek (frozen Zanskar)</td><td>₹35,000–55,000, 8–9 days</td><td>Mid-Jan to mid-Feb only, −25°C nights, mandatory medical + registration in Leh. Warming winters have shortened the window; some years it barely runs.</td></tr>
+        <tr><td>Markha Valley trek</td><td>₹18,000–35,000, 6–8 days</td><td>The classic teahouse trek — homestays, river crossings, Kang Yatse looming. Best mid-June to mid-September.</td></tr>
+        <tr><td>Rafting the Zanskar (Chilling–Nimmu)</td><td>₹1,800–3,000</td><td>Grade III on glacier melt through a gorge. July–August, when there's actual water.</td></tr>
+        <tr><td>Astro-night at Hanle</td><td>₹500–1,500 with telescope</td><td>Trained village "astronomy ambassadors" run the sessions. The Milky Way here is bright enough to cast a shadow.</td></tr>
+        <tr><td>Snow leopard tracking, Hemis NP</td><td>₹90,000–2,00,000, 8–12 days</td><td>Feb–Mar, Rumbak valley, spotting scopes and patience. Success rates are genuinely high now — this is world-class wildlife tourism hiding in plain sight.</td></tr>
+        <tr><td>Village homestay, Sham valley</td><td>₹1,500–2,500 with meals</td><td>The "Sham trek" is three easy days between villages at low altitude — the best first-week option in Ladakh and almost nobody does it.</td></tr>
+        <tr><td>Turtuk (Balti Ladakh)</td><td>Homestay ₹1,500–3,000</td><td>Apricot orchards, Balti cuisine, a border story unlike anywhere else in India. Two nights, not one.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">03</span><h2 class="stitle">Transportation</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>Mode</th><th>2026 fare</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Fly into Leh (IXL)</strong></td><td>₹6,500–12,000 one way from Mumbai via Delhi</td><td>Morning flights only — the valley's afternoon winds close the airport. Book the 6–8am Delhi–Leh; a cancelled flight costs you a day.</td></tr>
+        <tr><td><strong>Union taxi (the standard)</strong></td><td>Leh–Nubra 2 days ≈ ₹16,000–20,000; Pangong 2 days ≈ ₹18,000–22,000; full 7-day circuit ₹55,000–75,000</td><td>Rates are <strong>fixed and published by the Ladakh Taxi Operators Union</strong> — ask for the printed rate card. No app cabs, no outside taxis; this is enforced.</td></tr>
+        <tr><td><strong>Rented motorcycle</strong></td><td>Himalayan/Classic 350 ₹1,800–2,500/day; Himalayan 450 ₹2,500–3,200</td><td><strong>Only Ladakh-registered bikes can be hired for local use</strong> — the union blocks outside-registered rentals. Bringing your own bike from Manali is fine; renting a Delhi-plated bike in Leh is not.</td></tr>
+        <tr><td>Self-drive car</td><td>₹4,000–7,000/day</td><td>Same restriction logic. Most visitors are better off with a driver who knows which nala floods at 2pm.</td></tr>
+        <tr><td>Shared taxi / bus</td><td>₹300–1,200 per sector</td><td>Cheap, slow, and only serves the main valleys. Fine for Leh–Kargil–Srinagar; useless for Pangong.</td></tr>
+        <tr><td>Manali–Leh road (bus/HRTC)</td><td>₹1,500–3,500, 2 days</td><td>Opens late May/June. Overnight halt at Sarchu (4,290 m) — the single most common place people get altitude sickness in India. Keylong is the smarter halt.</td></tr>
+        <tr><td>Srinagar–Leh road</td><td>₹1,200–2,500, 2 days</td><td>Opens earlier (April/May), gains altitude gradually via Kargil — medically the better direction to arrive by road.</td></tr>
+      </tbody>
+    </table>
+    <div class="card blueprint keep" style="margin-top: var(--space-4);">
+      <div class="card-kicker">The altitude covenant</div>
+      <div class="card-body" style="line-height: 1.7;">Leh is at <strong>3,500 m and you arrive by plane in 90 minutes</strong> — a rate of ascent no body handles gracefully. The rules that keep people out of the SNM Hospital oxygen ward: <strong>48 hours of near-total rest on arrival</strong> (no monastery tours, no shopping marathons, no alcohol, no smoking); <strong>4–5 litres of water a day</strong>; climb high, sleep low; and if headache + nausea + breathlessness appear together, <strong>descend — do not sleep on it</strong>. Diamox (acetazolamide 125 mg twice daily, started a day before arrival) genuinely works but is a prescription drug — talk to your doctor, not the internet. Oxygen cylinders in hotels are for emergencies, not for skipping acclimatisation. Children under 3, and anyone with cardiac or sickle-cell conditions, should take medical advice before booking at all.</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">04</span><h2 class="stitle">Traveller's secrets</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">Free, actually free</div>
+        <div class="card-body" style="line-height: 1.7;">Every landscape in Ladakh. The Shanti Stupa sunset. Walking Leh's old town lanes below the palace — restored mud-brick alleys, a Central Asian trading town still legible. The Indus–Zanskar confluence. Every pass. The night sky from anywhere outside Leh town. Monastery grounds and prayer-wheel circuits (only the assembly halls and museums charge). Sunday archery matches in summer villages. The apricot trees in Turtuk in July — the owner will usually just hand you a bag.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Money mechanics</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Carry cash.</strong> Leh has ATMs and UPI works in town; beyond Leh, connectivity collapses — Nubra, Pangong, Hanle and most of Changthang are cash economies with intermittent networks. Budget <strong>₹15,000–20,000 in notes</strong> per couple for a week outside town. <strong>Only postpaid Indian SIMs work in Ladakh</strong> (prepaid from other circles do not activate) — Jio and Airtel postpaid are the practical choices, and BSNL is the only thing that works in the far valleys. Homestays are the value play: ₹1,500–3,000 with two home-cooked meals beats a ₹6,000 hotel on every axis that matters.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">The trap roster</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Day-tripping Pangong</strong> (14 hours of driving for two hours at the lake — the most common wasted day in Ladakh); <strong>packaged "Ladakh in 5 days"</strong> itineraries that put Khardung La on day two; <strong>booking Sarchu for the Manali road halt</strong>; <strong>renting a non-Ladakh-registered bike</strong> and being turned back at Khardung La; <strong>3 Idiots merchandising</strong> (the school, the "Rancho" wall, the ₹500 photo op); <strong>"oxygen included" hotel marketing</strong> sold as a substitute for acclimatising; and buying pashmina in Leh's tourist lanes without checking — real Changthangi pashmina exists here, but so does a lot of mill-made viscose at pashmina prices.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Etiquette that matters</div>
+        <div class="card-body" style="line-height: 1.7;">Walk <strong>clockwise</strong> around stupas, mani walls and monastery courtyards — always keep them on your right. Remove shoes and hats in prayer halls; ask before photographing monks, and accept no as an answer. Do not touch or point your feet at religious objects. <strong>Water is the region's scarcest resource</strong> — a hotel that offers unlimited showers is doing something environmentally indefensible in a desert; use the dry composting toilets where offered, they're a genuine local innovation. Take your plastic out with you: there is no waste system beyond Leh, and what you leave stays for centuries.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">05</span><h2 class="stitle">Food guide</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">Must eat · must drink</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Thukpa</strong> (hand-pulled noodle soup — the correct meal at 4,000 m), <strong>mok-mok/momos</strong> steamed and fried, <strong>skyu</strong> (thumb-pressed pasta stewed with root vegetables — the true Ladakhi home dish, order it at a homestay), <strong>chutagi</strong> (bowtie pasta soup), <strong>tingmo</strong> steamed bread, <strong>khambir</strong> (the local sourdough disc, breakfast with apricot jam), <strong>gur-gur cha</strong> (salt-butter tea — try it once, respect it always), <strong>seabuckthorn juice</strong> (tart, orange, everywhere, genuinely good), <strong>apricots</strong> and <strong>chulli</strong> apricot-kernel oil from Turtuk, and <strong>chhang</strong>, the barley beer, at a village home.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Where · vegetarian · protocol</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>In Leh:</strong> Tibetan Kitchen for the polished version, Lamayuru and Gesmo on Fort Road for the traveller classics, Bon Appetit for the terrace, the Old Town's Lala's Café for the building alone, and the German bakeries on Changspa for altitude carbs. <strong>Vegetarian:</strong> effortless — Ladakhi cuisine is barley, wheat, root vegetables and dairy by geography, and most of the region eats meat rarely. <strong>Vegan</strong> is harder: butter and cheese are in everything. <strong>Protocol:</strong> eat light for 48 hours (heavy meals worsen altitude symptoms), skip alcohol entirely on days 1–2, and outside Leh accept that dinner is whatever the homestay is cooking — which is the best food in the region anyway.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">06</span><h2 class="stitle">Shopping by budget</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th style="width: 120px;">Band</th><th>Buy this</th><th>Where</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Under ₹1,500</strong></td><td>Seabuckthorn juice and jam, dried apricots and chulli oil, prayer flags, yak-wool socks, Ladakhi barley (sattu), incense</td><td>Leh Main Bazaar, Women's Alliance shop</td></tr>
+        <tr><td><strong>Under ₹5,000</strong></td><td>Yak-wool shawls, thangka prints, silver-and-turquoise jewellery, felted wool slippers, Tibetan singing bowls (hand-hammered, not cast)</td><td>Old Town workshops, Tibetan Refugee Market</td></tr>
+        <tr><td><strong>Under ₹15,000</strong></td><td><strong>Genuine Changthangi pashmina</strong> — the goats are 100 km from where you're standing. Look for Ladakhi cooperatives and GI-tagged sellers; a real shawl is feather-light, uneven at the edges, and never ₹1,200</td><td>LAHDC pashmina cooperatives, Ladakh Art Palace</td></tr>
+        <tr><td><strong>Under ₹40,000</strong></td><td>Hand-painted thangkas from working artists (weeks of labour, and you can meet the painter), antique-style copper-and-brass ritual ware, heavy silver perak-style pieces</td><td>Old Town ateliers, Chubi</td></tr>
+        <tr><td><strong>Luxury</strong></td><td>Commissioned thangka, museum-grade pashmina — though the honest answer in Ladakh is that the money is better spent on three more days and a snow-leopard permit</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">07</span><h2 class="stitle">Photography guide</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">Light table</div>
+        <div class="card-body" style="line-height: 1.7;">Ladakh's air is thin, dry and nearly particle-free — <strong>contrast is brutal and the blue channel is enormous</strong>. Shoot the first and last 90 minutes and accept that midday is for driving. <strong>The icons:</strong> Thiksey terrace at 7am; Pangong from Spangmik at 6pm and again at 6am (different lake); the Diskit Buddha with Nubra behind at sunset; Lamayuru's Moonland in raking side light; the Indus–Zanskar confluence where two colours refuse to mix; poplars turning gold in late September. <strong>Kit:</strong> polariser (essential — it's the difference between a blue sky and a black one), lens cloths for dust, spare batteries kept warm, and a tripod for Hanle. Meter for the highlights; snow and salt will fool the camera by two stops.</div>
+      </div>
+      <div class="card blueprint keep" style="border-color: var(--color-accent-700);">
+        <div class="card-kicker">Drone law — read carefully</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Ladakh is effectively a no-fly region for tourists.</strong> The entire territory sits in sensitive border airspace: DGCA red zones cover the frontier belts, and army/ITBP checkposts routinely confiscate drones at Khardung La, Chang La and on the Pangong and Nubra roads. Flying near any military installation, airfield or pass is a criminal matter, not a fine. If you must carry one, expect it sealed and bonded at Leh airport. <strong>The practical advice: leave it at home.</strong> The photographs everyone shares from Ladakh were shot from the ground or with permits you will not be granted.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">08</span><h2 class="stitle">Romance guide</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">The classics, done right</div>
+        <div class="card-body" style="line-height: 1.7;">A night in a Spangmik camp with the lake changing colour outside the flap. Hanle's sky, a shared blanket and no light for 200 km — the most romantic free thing in this volume, world book included. Turtuk's apricot orchards in July. The Nubra dunes at last light after the camel queue has gone. Breakfast on a Leh guesthouse terrace with the Stok range pink at 6am. <strong>Proposal spots:</strong> Pangong at dawn from Merak (the far, quiet side); the Diskit Buddha terrace; the Hanle observatory road under the Milky Way, tripod already set up.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Worth the splurge · skip</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Splurge:</strong> one night at a serious Nubra or Ulley luxury camp (₹18,000–45,000 — the Ladakhi high end is genuinely beautiful and low-impact); a private car for the whole trip rather than shared seats; the extra three days for Tso Moriri. <strong>Skip:</strong> "luxury" tented camps at Pangong that are shipping-container rooms at resort prices; any honeymoon package that includes Khardung La on day 2; and candle-lit dinners in Leh restaurants — the food is better and the setting more romantic in a village homestay's kitchen, sitting on the floor by the bukhari stove.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">09</span><h2 class="stitle">Weather &amp; contingency plans</h2></div>
+    <p style="font-family: var(--font-body); font-size: 14px; line-height: 1.6; max-width: 76ch; margin: 0 0 var(--space-4);">Summer (Jun–Sep): 15–30°C by day, 5–10°C at night, and a 20-degree swing the moment the sun goes behind a ridge. Winter (Nov–Mar): −10 to −25°C, most passes shut, Leh reachable only by air. The monsoon barely touches Ladakh — but <strong>cloudbursts and flash floods do</strong>, and a single afternoon nala can close a road for two days. <strong>The itinerary rule: one buffer day per five, and a flight home booked with a day to spare.</strong></p>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">Bad-weather circuit</div>
+        <div class="card-body" style="line-height: 1.7;">Central Asian Museum in Leh's old town, the Hall of Fame army museum, the Central Institute of Buddhist Studies at Choglamsar, a full afternoon in a Leh café reading, the Women's Alliance craft centre, and — the underrated one — an hour sitting in a monastery assembly hall during prayers, which is weatherproof, free, and the reason most people remember Ladakh.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">If it's closed / cancelled</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Khardung La shut by snow</strong> → Nubra is unreachable; swap to Pangong via Chang La or the Sham valley west loop. <strong>Pangong road washed out</strong> → Tso Moriri via the southern route is often still open. <strong>Flight cancelled (common)</strong> → there is no same-day alternative out of Leh; this is why you keep a buffer day and never book a connecting international flight for the same evening. <strong>Someone gets AMS</strong> → abandon the day, descend to Leh or lower, use oxygen, see a doctor at SNM Hospital. The itinerary is not worth it, and the mountain will be there next year.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">10</span><h2 class="stitle">The 25 mistakes tourists make</h2></div>
+    <ol class="mistakes">
+      <li>Landing at Leh and immediately going sightseeing.</li>
+      <li>Drinking on night one to celebrate the arrival.</li>
+      <li>Booking a 5-day Ladakh trip and putting Khardung La on day two.</li>
+      <li>Day-tripping Pangong from Leh.</li>
+      <li>Halting at Sarchu on the Manali road instead of Keylong.</li>
+      <li>Assuming a prepaid SIM from home will work. It won't.</li>
+      <li>Carrying no cash past Leh.</li>
+      <li>Renting a bike registered outside Ladakh.</li>
+      <li>Riding without checking whether your travel insurance covers motorcycles above 4,000 m.</li>
+      <li>Forgetting six photocopies of the permit and ID.</li>
+      <li>Bringing a drone.</li>
+      <li>Treating oxygen cylinders as a substitute for acclimatising.</li>
+      <li>Ignoring headache + nausea because the itinerary is paid for.</li>
+      <li>Walking anticlockwise around a stupa.</li>
+      <li>Photographing inside prayer halls after being told not to.</li>
+      <li>Skipping Alchi because it isn't on the Instagram list.</li>
+      <li>Long showers in a desert with a 200 mm annual rainfall.</li>
+      <li>Leaving plastic bottles anywhere in Ladakh.</li>
+      <li>Buying "pashmina" at ₹1,200 and believing it.</li>
+      <li>Booking a Pangong tent months out with no cancellation terms, then not being well enough to go.</li>
+      <li>Driving after dark on Ladakhi roads.</li>
+      <li>Underestimating drive times — 100 km can be five hours.</li>
+      <li>Missing Turtuk to save a day.</li>
+      <li>Planning the Chadar trek without the mandatory Leh medical and registration.</li>
+      <li>Booking the return international connection for the same evening as the Leh flight.</li>
+    </ol>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">11</span><h2 class="stitle">Safety file</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">Threat model</div>
+        <div class="card-body" style="line-height: 1.7;">Crime is close to nonexistent — Ladakh is among the safest places in India, and theft from homestays is essentially unheard of. Every real risk is environmental: <strong>acute mountain sickness (the big one), road accidents on single-track cliff roads, flash floods in nalas, sunburn and dehydration at altitude, and cold at night in every season</strong>. Border sensitivity means checkposts, ID checks and occasional closures — cooperate, carry documents, don't photograph military positions. <strong>Women travellers:</strong> Ladakh is one of the most comfortable regions in India for solo women, with a well-established homestay network.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Emergency card</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>112</strong> national emergency. <strong>SNM Hospital, Leh</strong> is the only full hospital in the region — everything beyond it is a military post or an evacuation to Srinagar/Delhi. Take <strong>travel insurance that explicitly covers high-altitude evacuation</strong>; standard domestic policies often cap out below 3,000 m. Carry a personal kit: Diamox (prescribed), paracetamol, ORS, broad-spectrum antibiotic, SPF 50, lip balm, and a pulse oximeter (₹1,200 and genuinely useful — below 80% at rest, descend). Tell your homestay where you're going each day; mobile coverage disappears completely in the Changthang.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">12</span><h2 class="stitle">Digital kit</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>App / site</th><th>Job</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>lahdclehpermit.in</td><td>Inner Line Permits</td><td>The official portal; issues same day for Indian nationals</td></tr>
+        <tr><td>Google Maps — offline area download</td><td>Navigation</td><td>Download all of Ladakh before you land; there is no data past Leh</td></tr>
+        <tr><td>BRO / road-status updates via Leh agents</td><td>Pass openings</td><td>Khardung La and Chang La status changes daily in shoulder season</td></tr>
+        <tr><td>Windy / IMD Leh</td><td>Weather</td><td>Watch for afternoon convection over the Nubra and Shyok</td></tr>
+        <tr><td>Ladakh Taxi Union rate card (PDF)</td><td>Fares</td><td>Ends every negotiation before it starts</td></tr>
+        <tr><td>Stellarium / SkySafari</td><td>Hanle nights</td><td>Red-light mode on, and you'll identify things you've never seen from a city</td></tr>
+        <tr><td>Postpaid Jio / Airtel + BSNL backup</td><td>Connectivity</td><td>Prepaid SIMs from other circles do not work in Ladakh</td></tr>
+        <tr><td>Offline banking / cash plan</td><td>Money</td><td>ATMs exist in Leh and Diskit only, and run dry in season</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">13</span><h2 class="stitle">Budget from Mumbai</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>Line item — couple, 8 days</th><th>Comfortable (homestays + guesthouse)</th><th>Premium (hotels + luxury camp)</th></tr></thead>
+      <tbody>
+        <tr><td>Return flights BOM–IXL × 2 (via Delhi)</td><td>₹26,000–40,000</td><td>₹40,000–60,000</td></tr>
+        <tr><td>Permits, fees, Red Cross</td><td>₹1,500</td><td>₹1,500</td></tr>
+        <tr><td>Transport (union taxi, 7 days, private)</td><td>₹55,000–70,000</td><td>₹75,000–95,000</td></tr>
+        <tr><td>Stay, 7 nights</td><td>₹18,000–30,000</td><td>₹70,000–1,60,000</td></tr>
+        <tr><td>Food</td><td>₹12,000–18,000</td><td>₹28,000–45,000</td></tr>
+        <tr><td>Experiences (rafting, monasteries, astro-night)</td><td>₹6,000–10,000</td><td>₹20,000–40,000</td></tr>
+        <tr><td><strong>Total (ex-shopping)</strong></td><td><strong>≈ ₹1.2–1.7 lakh</strong></td><td><strong>≈ ₹2.4–4.0 lakh</strong></td></tr>
+      </tbody>
+    </table>
+      <p style="font-family: var(--font-body); font-size: 12.5px; color: var(--color-neutral-700); margin: var(--space-2) 0 0;">The backpacker version — shared taxis, homestays, Sham valley instead of the far lakes — runs ≈ ₹55,000–75,000 for two. Transport is the line item that dominates Ladakh: the distances are enormous and the vehicle is the whole trip.</p>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">14</span><h2 class="stitle">Final scorecard</h2></div>
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); margin-bottom: var(--space-4);">
+      <div class="card blueprint score"><div class="card-kicker">Overall</div><div class="scoren">9.5<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Food</div><div class="scoren">6.5<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">History</div><div class="scoren">8<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Shopping</div><div class="scoren">6<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Nightlife</div><div class="scoren">2<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Nature</div><div class="scoren">10<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Hidden gem</div><div class="scoren">7<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Ease of travel</div><div class="scoren">4.5<small>/10</small></div></div>
+    </div>
+    <div class="card blueprint keep">
+      <div class="card-kicker">Verdict</div>
+      <div class="card-body" style="line-height: 1.7;"><strong>Ideal duration:</strong> 8 days minimum; 11 if you want Tso Moriri or Hanle. <strong>Would we revisit?</strong> Repeatedly — Ladakh has four or five entirely separate trips inside it (the lakes, the west, Changthang, Zanskar, winter). The volume's hardest destination to travel and its highest ceiling: nowhere else in India asks this much preparation or returns this much sky.</div>
+    </div>
+  </div>
+</doc-page>
+</x-dc>
+</body>
+</html>

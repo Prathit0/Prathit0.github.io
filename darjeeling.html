@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<div style="position:sticky;top:0;z-index:99;display:flex;gap:14px;align-items:center;justify-content:space-between;padding:13px 20px;background:linear-gradient(115deg,#2a0f3d 0%,#4c1fb0 55%,#7b3ff2 100%);color:#fff;font:800 11px/1 Archivo,Helvetica,sans-serif;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 6px 24px rgba(42,15,61,.28);">
+<a href="india.html" style="color:#fff;text-decoration:none;background:rgba(255,255,255,.16);padding:9px 14px;border-radius:999px;backdrop-filter:blur(6px);">&#8592; India LIVE</a>
+<span style="background:linear-gradient(115deg,#ffb03a,#ff7a3d 55%,#ff3d2e);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:900;letter-spacing:.14em;">The Traveller's Atlas</span>
+<a href="contents.html" style="color:#fff;text-decoration:none;background:rgba(255,255,255,.16);padding:9px 14px;border-radius:999px;backdrop-filter:blur(6px);">Contents</a>
+</div>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/industry-538b43af-66f3-4b59-a996-aa8df05d5c72/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="atlas-skin.css">
+  <script src="_ds/industry-538b43af-66f3-4b59-a996-aa8df05d5c72/_ds_bundle.js"></script>
+  <script src="./doc-page.js"></script>
+  <script>
+    window.atlasImg = function (el) {
+      var l = (el.dataset.alts || '').split('|').filter(Boolean);
+      if (l.length) { el.dataset.alts = l.slice(1).join('|'); el.src = 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(l[0]) + '?width=1400'; }
+      else { el.style.display = 'none'; el.parentElement.style.background = 'linear-gradient(115deg,#ff3d2e,#ff7a3d 48%,#ffb03a)'; el.parentElement.style.minHeight = '340px'; el.parentElement.style.borderRadius = '22px'; }
+    };
+  </script>
+  <style>
+    doc-page:not(:defined) { visibility: hidden; }
+    a { color: var(--color-accent-700); text-decoration: none; }
+    a:hover { color: var(--color-accent-600); text-decoration: underline; }
+    .sec { break-before: page; }
+    .keep { break-inside: avoid; }
+    .shead { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4); background: var(--color-accent-900); padding: var(--space-2) var(--space-3); }
+    .snum { font-family: var(--font-heading); font-size: 15px; font-weight: 600; border: 1px solid var(--color-accent-400); color: var(--color-accent-100); padding: 4px 10px; }
+    .stitle { font-family: var(--font-heading); font-size: 34px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin: 0; color: var(--color-neutral-100); }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+    .score { text-align: center; padding: var(--space-3); background: var(--color-accent-100); }
+    .scoren { font-family: var(--font-heading); font-size: 34px; font-weight: 600; }
+    .scoren small { font-size: 16px; color: var(--color-neutral-600); }
+    .stat { padding: var(--space-3); background: var(--color-accent-100); }
+    .statv { font-family: var(--font-heading); font-size: 22px; font-weight: 600; }
+    .mistakes { font-family: var(--font-body); font-size: 13px; line-height: 1.75; columns: 2; column-gap: var(--space-6); padding-left: 18px; margin: 0; }
+  </style>
+</helmet>
+<doc-page margin="0.85in">
+  <div slot="footer" style="display: flex; justify-content: space-between; font-family: var(--font-heading); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-neutral-600); padding: 0 0.85in 0.35in;">
+    <span>The Traveller's Atlas · Vol. II</span><span>I-25 · Darjeeling &amp; Kalimpong</span>
+  </div>
+  <div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--color-neutral-400); padding-bottom: var(--space-2); margin-bottom: calc(var(--space-4) * 1.25);">
+    <span style="font-family: var(--font-heading); font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--color-accent-700);">Vol. II — The India Book · Chapter I-25</span>
+    <a href="contents.html" style="font-family: var(--font-heading); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;">← Contents</a>
+  </div>
+  <h1 style="font-family: var(--font-heading); font-weight: 600; font-size: 58px; line-height: 0.95; text-transform: uppercase; margin: 0 0 var(--space-2);">Darjeeling &amp; Kalimpong</h1>
+  <p style="font-family: var(--font-body); font-size: 16px; line-height: 1.6; color: var(--color-neutral-800); max-width: 70ch; margin: 0 0 calc(var(--space-4) * 1.25);">The most famous tea on earth, a UNESCO World Heritage railway that still runs on steam, and Kanchenjunga filling the northern sky. Darjeeling is a Victorian hill station gone comfortably to seed — crowded, crumbling, atmospheric — and Kalimpong, an hour and a half away across the Teesta, is the quieter, warmer, more livable alternative that almost nobody books. Between them they close this volume where the British Raj built its summer capital and the Himalaya refuse to be upstaged by it.</p>
+  <figure class="blueprint keep photo" style="position: relative; margin: 0 0 calc(var(--space-4) * 1.25); border: 1px solid var(--color-neutral-400);">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Darjeeling_Himalayan_Railway.jpg?width=1400" data-alts="Kangchenjunga_from_Darjeeling.jpg|Darjeeling.jpg" onerror="atlasImg(this)" alt="The Darjeeling Himalayan Railway" style="display: block; width: 100%; height: 340px; object-fit: cover;">
+    <figcaption style="font-family: var(--font-heading); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-neutral-600); padding: var(--space-2) 0 0;">Fig. 01 — The Darjeeling Himalayan Railway, running on 2-foot gauge since 1881.</figcaption>
+  </figure>
+  <div class="keep" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); margin-bottom: var(--space-4);">
+    <div class="card blueprint stat"><div class="card-kicker">Altitude</div><div class="statv">2,045 m</div><div class="card-meta">Kalimpong 1,250 m · Tiger Hill 2,590 m · Sandakphu 3,636 m</div></div>
+    <div class="card blueprint stat"><div class="card-kicker">Ideal stay</div><div class="statv">4–5 days</div><div class="card-meta">3 Darjeeling + 2 Kalimpong, or add Sandakphu</div></div>
+    <div class="card blueprint stat"><div class="card-kicker">Best months</div><div class="statv">Oct–Nov · Mar–May</div><div class="card-meta">October is clearest · first-flush tea Mar–Apr</div></div>
+    <div class="card blueprint stat"><div class="card-kicker">From Mumbai</div><div class="statv">1 stop to IXB</div><div class="card-meta">₹12–26k return · Bagdogra + 3–4 h road</div></div>
+  </div>
+  <p style="font-family: var(--font-body); font-size: 12px; color: var(--color-neutral-600); margin: 0;">Prices researched August 2026. The single most useful sentence in this chapter: <strong>you do not need to join the 4am Tiger Hill jeep convoy to see Kanchenjunga at sunrise.</strong></p>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">01</span><h2 class="stitle">Must-see attractions</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>Attraction</th><th>Where</th><th>2026 price</th><th>Insider play</th></tr></thead>
+      <tbody>
+        <tr><td><strong>The Darjeeling Himalayan Railway "Toy Train"</strong></td><td>Darjeeling / Ghum</td><td>Joyride ₹1,000–1,800 (steam) · ₹600–900 (diesel) · full NJP–Darjeeling ₹150–1,500</td><td>A <strong>UNESCO World Heritage</strong> 2-foot-gauge line from 1881. <strong>Book the steam Darjeeling–Ghum joyride online weeks ahead</strong> — it sells out, and the steam engines run only on selected services. The full 7-hour climb from NJP is the purist's option and is frequently disrupted by landslides; check status before relying on it.</td></tr>
+        <tr><td><strong>Kanchenjunga at dawn — without Tiger Hill</strong></td><td>Any north-facing ridge</td><td>Free</td><td>Tiger Hill (2,590 m) is the famous sunrise point and involves a 4am departure into a queue of several hundred vehicles and a paid viewing gallery. <strong>The same 8,586 m massif turns pink from any north-facing room, from the Chowrasta ridge, from Batasia Loop and from most of Darjeeling's roads</strong> — at 5:30am, for nothing, with a cup of tea. If you must do Tiger Hill, book a gallery ticket ahead and accept the convoy.</td></tr>
+        <tr><td><strong>Happy Valley &amp; a working tea estate</strong></td><td>2 km from Chowrasta</td><td>Tour ₹100–300 · estate stays ₹5,000–25,000</td><td>Darjeeling's tea is grown on some 80-odd estates and the good visit is a <strong>factory tour during plucking season</strong> — withering troughs, rolling, oxidation, sorting. <strong>Better still, stay on an estate</strong> (Glenburn, Makaibari and others run planters' bungalows) and walk the slopes at 6am with the pluckers.</td></tr>
+        <tr><td><strong>Himalayan Mountaineering Institute &amp; Zoo</strong></td><td>Jawahar Parbat, Darjeeling</td><td>Combined ₹100–200</td><td>Founded after the 1953 Everest ascent, with Tenzing Norgay's own museum and equipment. <strong>The zoo is a serious high-altitude conservation centre</strong> — snow leopard, red panda and Tibetan wolf breeding programmes — and one of the few zoos in this book worth recommending. Closed Thursdays.</td></tr>
+        <tr><td><strong>Batasia Loop &amp; the Gorkha war memorial</strong></td><td>5 km from town</td><td>₹20–50</td><td>The spiral where the railway loops back on itself to lose gradient, with Kanchenjunga behind it. <strong>Time your visit to a train passing</strong> — ask at the station for the schedule; it is the chapter's best photograph.</td></tr>
+        <tr><td><strong>Ghum: Yiga Choeling &amp; the railway museum</strong></td><td>8 km, 2,258 m</td><td>Free–₹50</td><td>India's highest railway station, and an 1850 Yellow-Hat monastery with a 5 m Maitreya — the oldest Tibetan Buddhist monastery in the area and far more atmospheric than the town-centre ones.</td></tr>
+        <tr><td><strong>Chowrasta &amp; the Mall</strong></td><td>Darjeeling centre</td><td>Free</td><td>The pedestrianised ridge-top square: Oxford Book Store, Keventer's rooftop, Glenary's bakery, ponies, and the town's entire social life. <strong>Walk the Mall Road circuit at 6am</strong> for mountain views and empty benches.</td></tr>
+        <tr><td><strong>Sandakphu trek</strong></td><td>From Manebhanjan, 26 km W</td><td>₹12,000–25,000, 4–5 days · Land Rover ₹12,000–18,000</td><td>The Singalila ridge to 3,636 m, where <strong>Everest, Lhotse, Makalu and Kanchenjunga are visible together</strong> — the "Sleeping Buddha" skyline. Walkable in 4 days or driven in vintage Land Rovers. <strong>Permits and a registered guide are required</strong>; the route touches the Nepal border.</td></tr>
+        <tr><td><strong>Kalimpong: Durpin &amp; Tharpa Choling monasteries, Deolo Hill</strong></td><td>Kalimpong, 1,250 m</td><td>Free–₹50</td><td><strong>The chapter's quiet half.</strong> Warmer, greener, less crowded, with two fine monasteries, a Bhutanese-era hilltop, and the best flower nurseries in India — Kalimpong supplies much of the country's orchids and cacti. Also: <strong>Dr Graham's Homes</strong>, a 1900 school complex on a hillside, and the old Himalayan Hotel where Tibet expeditions used to assemble.</td></tr>
+        <tr><td>Tea tasting at Nathmulls or Golden Tips</td><td>Darjeeling</td><td>Free–₹500</td><td>A proper cupping of first, second and autumn flush explains why one hillside's leaf costs twenty times another's. Do this before you buy.</td></tr>
+        <tr><td>Peace Pagoda &amp; Japanese Temple</td><td>Darjeeling</td><td>Free</td><td>A quiet white stupa with a 360° view, and drumming at the morning and evening prayers. Nearly always empty.</td></tr>
+        <tr><td>Teesta &amp; Rangeet river valley, Triveni</td><td>Between Darjeeling and Kalimpong</td><td>Free; rafting ₹1,200–2,500</td><td>The two rivers meeting at Triveni, a 1,000 m descent and re-ascent, and the drive that connects the chapter's two halves. Rafting Grade II–III in season.</td></tr>
+      </tbody>
+    </table>
+    <div class="grid2" style="margin-top: var(--space-4);">
+      <div class="card blueprint keep">
+        <div class="card-kicker">The 5-day itinerary that works</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>D1</strong> Fly to Bagdogra; drive to Darjeeling (3–4 h); Chowrasta at dusk; Glenary's for dinner. <strong>D2</strong> <strong>Kanchenjunga from your own window at 5:30am</strong>; HMI and the zoo at 9; Happy Valley tea factory at noon; <strong>Batasia Loop timed to a train</strong>; tea tasting at Nathmulls. <strong>D3</strong> <strong>Steam joyride to Ghum</strong> (pre-booked); Yiga Choeling monastery; afternoon on a tea estate or the Peace Pagoda; sunset from the Mall. <strong>D4</strong> Drive to <strong>Kalimpong</strong> (2.5 h) via Triveni; Durpin monastery and Deolo Hill; the flower nurseries; Dr Graham's Homes. <strong>D5</strong> Kalimpong's Saturday haat if it falls right; drive to Bagdogra (3 h). <strong>Add 4 days for Sandakphu</strong>, which is the region's genuine highlight and needs its own trip.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Where to stay, and the Tiger Hill question settled</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>The single most valuable booking decision in this chapter is a north-facing room.</strong> Get that and Kanchenjunga at dawn is free, daily, and requires no alarm beyond 5:15am. <strong>Darjeeling options:</strong> Chowrasta/Mall area (₹2,000–8,000) for walkability; the <strong>Raj-era heritage hotels</strong> (₹8,000–25,000 — Windamere and its peers, faded, wood-panelled and genuinely evocative); <strong>tea-estate planters' bungalows</strong> (₹12,000–45,000), which are the correct splurge and a completely different experience; Jalapahar and the upper ridge for the best views. <strong>Kalimpong</strong> (₹1,500–7,000) is cheaper, warmer and calmer, with excellent colonial-era guesthouses. <strong>Avoid</strong> the lower-town Darjeeling hotels near the motor stand, which are noisy and viewless. <strong>Book October and the Puja fortnight two months ahead</strong>; the town genuinely fills.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">02</span><h2 class="stitle">Experiences</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>Experience</th><th>Cost</th><th>The insider line</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Steam joyride on the DHR</strong></td><td>₹1,000–1,800</td><td>Darjeeling–Ghum and back, two hours, with a stop at Batasia. <strong>Book online weeks ahead</strong>; the steam services are limited and sell out first.</td></tr>
+        <tr><td><strong>Sandakphu — walked or driven</strong></td><td>Trek ₹12,000–25,000 · Land Rover ₹12,000–18,000</td><td>Four of the world's five highest peaks from one ridge. The 1950s Land Rovers are the only vehicles permitted on the track and are themselves an experience. Permits and guide mandatory.</td></tr>
+        <tr><td><strong>A night on a tea estate</strong></td><td>₹12,000–45,000</td><td>Planters' bungalows with fireplaces, five-course dinners and a plantation to walk at dawn. Glenburn, Makaibari and others. <strong>The best accommodation in this volume's hill chapters.</strong></td></tr>
+        <tr><td>Tea factory tour in plucking season</td><td>₹100–500</td><td>Mar–Nov. The rolling and oxidation rooms smell extraordinary, and you'll never buy supermarket tea again.</td></tr>
+        <tr><td>Professional tea cupping</td><td>₹300–1,500</td><td>Nathmulls and the specialist merchants run tastings across flushes and estates. Ninety minutes, and it recalibrates a ₹4,000 purchase.</td></tr>
+        <tr><td>Rafting the Teesta</td><td>₹1,200–2,500</td><td>Grade II–III from Melli and Teesta Bazaar, Oct–Nov and Mar–May.</td></tr>
+        <tr><td>Kalimpong's flower nurseries</td><td>Free–₹100</td><td>Orchids, anthurium, cacti and gladioli — Kalimpong is one of India's horticulture centres and the nurseries welcome visitors.</td></tr>
+        <tr><td>Red panda tracking, Singalila</td><td>₹15,000–35,000, 3–5 days</td><td>Singalila National Park has a genuine red-panda population and trained local trackers. Apr–May and Oct–Nov; a real wildlife experience almost nobody knows about.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">03</span><h2 class="stitle">Transportation</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>Mode</th><th>2026 fare</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Fly to Bagdogra (IXB) + 3–4 h road</strong></td><td>₹6,000–13,000 one way (1 stop) + taxi ₹3,000–4,500</td><td>The standard route. Shared jeeps from Siliguri to Darjeeling ₹250–400. Kalimpong is 3 h from Bagdogra.</td></tr>
+        <tr><td><strong>Train to New Jalpaiguri (NJP)</strong></td><td>₹500–2,500</td><td>Excellent connections from Kolkata and Delhi. From NJP you can take the <strong>full DHR climb (7 h)</strong> or a jeep (3.5 h).</td></tr>
+        <tr><td><strong>Shared jeep (the local standard)</strong></td><td>₹250–600 per sector</td><td>Darjeeling–Kalimpong, Darjeeling–Siliguri, Darjeeling–Gangtok. Frequent, cheap, crowded, and how everyone travels.</td></tr>
+        <tr><td>Private car + driver</td><td>₹3,000–4,500/day</td><td>Worth it for the Kalimpong leg and the estate visits. Darjeeling's own streets are steep, narrow and permanently congested.</td></tr>
+        <tr><td><strong>On foot in Darjeeling</strong></td><td>Free</td><td>Chowrasta and the Mall are pedestrianised, and the town is vertical — expect stairs and steep lanes. Genuinely the best way to move in the centre.</td></tr>
+        <tr><td>Toy train (transport, not joyride)</td><td>₹150–1,500</td><td>The NJP–Darjeeling service is scenic and slow, and <strong>frequently curtailed by landslides</strong> — check current operating status rather than assuming.</td></tr>
+        <tr><td>Ropeway (Rangeet Valley cable car)</td><td>₹200–400</td><td>Operating status has varied over the years; check locally before planning around it.</td></tr>
+        <tr><td>Sandakphu Land Rovers</td><td>₹12,000–18,000/vehicle</td><td>From Manebhanjan. <strong>The only vehicles permitted on the track</strong>, by long-standing arrangement; permits arranged with them.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">04</span><h2 class="stitle">Traveller's secrets</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">Free, actually free</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Kanchenjunga at dawn from a north-facing window or the Chowrasta ridge</strong> — the chapter's headline sight, no ticket, no convoy. The Mall Road circuit at 6am. Yiga Choeling monastery at Ghum. The Peace Pagoda's drumming. Walking a tea estate's paths (ask at the gate; most say yes). Kalimpong's flower nurseries and Deolo Hill. Watching a steam engine take on water at Ghum. And the underrated one: <strong>Glenary's or Keventer's at 8am with the mountain out and a pot of first flush</strong> — technically not free, but the ₹200 buys the best hour in the chapter.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Money mechanics</div>
+        <div class="card-body" style="line-height: 1.7;">Moderate, with a genuine luxury tier. <strong>Darjeeling guesthouses ₹1,500–4,000; good hotels ₹4,000–10,000; Raj heritage ₹8,000–25,000; tea-estate bungalows ₹12,000–45,000. Kalimpong is 30–40% cheaper across the board.</strong> Meals ₹150–600. Cards and UPI work in both towns; carry cash for jeeps, monasteries and estates. <strong>Peak is October–November (Durga Puja and the clear-sky weeks) and May</strong>, when rates double and Darjeeling's roads gridlock — book two months out. <strong>Note the region's history of political closures:</strong> Darjeeling has experienced prolonged shutdowns in past decades; check current conditions before booking, as a bandh closes everything.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">The trap roster</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>The 4am Tiger Hill convoy</strong> — several hundred vehicles, a paid gallery, and a view you could have had from bed. <strong>Buying "Darjeeling tea" in a general store</strong>: the GI mark exists precisely because far more tea is sold as Darjeeling than the district can produce — buy from a specialist merchant or the estate, and taste first. <strong>Booking a "mountain view" room facing a hillside.</strong> <strong>Assuming the toy train is running</strong> — landslides curtail it regularly. <strong>Turning up for a steam joyride on the day.</strong> <strong>Travelling in monsoon</strong>, when landslides close the Hill Cart Road. <strong>Doing Darjeeling in two nights</strong> and spending both in traffic. And: <strong>skipping Kalimpong entirely</strong>, which is the better half for anyone who dislikes crowds.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Etiquette that matters</div>
+        <div class="card-body" style="line-height: 1.7;">This is a <strong>Gorkha (Indian Nepali) region with its own strong identity</strong> — Nepali is the language, the culture is not Bengali, and the political history is live; be interested rather than opinionated. In monasteries: clockwise, shoes off, no photography during prayers, ask before photographing monks. <strong>Tea pluckers are workers on a day rate</strong> — ask before photographing them, don't pose in the bushes, and understand that estate labour conditions are a serious ongoing issue rather than a picturesque backdrop. Carry your rubbish; the hills' waste management is stretched. And at Dr Graham's Homes and other institutions, remember these are working schools, not attractions.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">05</span><h2 class="stitle">Food guide</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">Must eat · must drink</div>
+        <div class="card-body" style="line-height: 1.7;">Nepali–Tibetan hill food plus a strong colonial bakery inheritance. <strong>Momos</strong> (steamed pork or chicken, with a thin soup) — Darjeeling's are among India's best; <strong>thukpa</strong>, <strong>thenthuk</strong>, <strong>shyaphaley</strong> (fried meat bread), <strong>aloo dum</strong> with churpi, <strong>gundruk</strong> soup, <strong>sel roti</strong>, and <strong>Nepali thali</strong> with dal-bhat and gundruk. From the bakeries: <strong>Glenary's</strong> for cakes and cheese toast, <strong>Keventer's</strong> rooftop for a Raj-era breakfast of sausages and mountain views. And obviously <strong>the tea</strong> — drink <strong>first flush</strong> (Mar–Apr, floral, light) and <strong>second flush</strong> (May–Jun, muscatel, the connoisseur's) black, without milk or sugar, at least once. <strong>Tongba</strong> for the evening.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Where · vegetarian · protocol</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Where:</strong> Kunga and Dekevas for momos and thukpa, Glenary's for the bakery and the dining room, Keventer's for the rooftop, Nathmulls for tea, and the Nepali eateries on Ladenla Road for ₹150 thalis. In Kalimpong: Gompu's for the legendary large momos, and the Himalayan Hotel for a colonial-era lunch. <strong>Vegetarian:</strong> easy — veg momos, dal-bhat, gundruk, fermented greens and paneer are everywhere. <strong>Protocol:</strong> Darjeeling gets genuinely cold at night from October; eat early, as kitchens close by 9pm. And take the tea seriously for one cupping — it is the reason the district exists, and drinking it with milk in Darjeeling is a small missed opportunity.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">06</span><h2 class="stitle">Shopping by budget</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th style="width: 120px;">Band</th><th>Buy this</th><th>Where</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Under ₹1,500</strong></td><td>Everyday <strong>Darjeeling black tea</strong> (100 g of a good second flush), churpi, dalle chilli pickle, prayer flags, woollen socks and gloves, Nepali <strong>khukuri</strong>-motif souvenirs</td><td>Nathmulls, Golden Tips, Chowk Bazaar</td></tr>
+        <tr><td><strong>Under ₹6,000</strong></td><td><strong>Single-estate first-flush and second-flush teas with the GI mark</strong> — this is the buy of the chapter; also Tibetan carpets (small), hand-knitted woollens, Kalimpong cheese and lollipops (a genuine local product since the 1930s)</td><td>Specialist tea merchants, Tibetan Refugee Self-Help Centre</td></tr>
+        <tr><td><strong>Under ₹25,000</strong></td><td>Rare lot teas (silver tips, moonlight, single-flush auction lots — Darjeeling's top lots reach extraordinary prices), hand-woven Tibetan carpets from the Refugee Self-Help Centre, thangkas</td><td>Estate boutiques, Tibetan Refugee Self-Help Centre</td></tr>
+        <tr><td><strong>How to buy tea</strong></td><td><strong>Taste before you buy.</strong> Look for the <strong>Darjeeling GI logo</strong>, the estate name and the flush; a merchant who won't brew a sample isn't one. Avoid "Darjeeling" in general stores and at the airport</td><td>—</td></tr>
+        <tr><td><strong>Skip</strong></td><td>Roadside "yak wool" acrylic, mass-import trinkets, and any tea sold loose from an open sack with no provenance</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">07</span><h2 class="stitle">Photography guide</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">Light table</div>
+        <div class="card-body" style="line-height: 1.7;">The rule is the same as everywhere in the eastern Himalaya: <strong>the mountain is out from 5:15 to about 8am and gone by 9.</strong> <strong>The icons:</strong> Kanchenjunga's massif going pink from a north-facing window or the Chowrasta ridge; <strong>a steam train on the Batasia Loop with the mountain behind</strong> — time it to the schedule and this is the definitive Darjeeling frame; tea pluckers in a green field with permission; Ghum station's engine taking water; the Singalila ridge from Sandakphu with the Sleeping Buddha skyline; Kalimpong's orchid houses. <strong>Kit:</strong> a telephoto (100–400) for the mountain, which is 70 km away; a 35 for the streets; a polariser; and <strong>rain protection year-round</strong> plus silica gel — this is a cloud-forest climate and lenses fog constantly.</div>
+      </div>
+      <div class="card blueprint keep" style="border-color: var(--color-accent-700);">
+        <div class="card-kicker">Drone law</div>
+        <div class="card-body" style="line-height: 1.7;">DGCA rules apply — register, under 120 m, VLOS, never over crowds. Locally: <strong>the Bagdogra airport CTR covers the plains approach</strong>, Singalila National Park prohibits drones outright, and the <strong>Sandakphu ridge runs along the Nepal border</strong>, which brings frontier restrictions. Darjeeling town is a dense hillside settlement (a crowd, under the rules), and the DHR is protected railway property — <strong>flying over the track or a train needs railway permission you will not get.</strong> Monasteries prohibit it. Check Digital Sky; realistically, use a long lens instead, which is the better tool for this chapter anyway.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">08</span><h2 class="stitle">Romance guide</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">The classics, done right</div>
+        <div class="card-body" style="line-height: 1.7;">A planters' bungalow on a tea estate, a fireplace, and a plantation to walk before breakfast — the best romantic accommodation in this volume's hill chapters. Kanchenjunga from bed at 5:30 in October. A Raj-era hotel's wood-panelled dining room with a coal fire. Keventer's rooftop at 8am. Kalimpong's warmth and quiet after Darjeeling's crush. Sandakphu at dawn, with four of the world's five highest mountains in one line. <strong>Proposal spots:</strong> the Chowrasta ridge at first light; a tea-estate viewpoint your host will walk you to; the Sandakphu ridge at sunrise; or Batasia Loop with the mountain out and a steam train arriving.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Worth the splurge · skip</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Splurge:</strong> a <strong>tea-estate planters' bungalow</strong> (₹12,000–45,000, usually all-inclusive) — this is the single best money in the chapter and a genuinely rare kind of stay; a night in a Raj heritage hotel for the atmosphere; a good private car; the Sandakphu Land Rover. <strong>Skip:</strong> the Tiger Hill sunrise convoy; "Darjeeling sightseeing" taxi packages that queue at six viewpoints; horse rides at Chowrasta; and lower-town hotels chosen on price, which is how people end up with a view of a car park in a town famous for its view.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">09</span><h2 class="stitle">Weather &amp; contingency plans</h2></div>
+    <p style="font-family: var(--font-body); font-size: 14px; line-height: 1.6; max-width: 76ch; margin: 0 0 var(--space-4);"><strong>Oct–Nov:</strong> 5–18°C, post-monsoon clarity, <strong>the clearest Kanchenjunga of the year</strong>, Durga Puja crowds early in the window — the best time. <strong>Dec–Feb:</strong> 1–12°C, crisp, clear, occasional snow, very cold at night and many hotels without heating; quiet and cheap. <strong>Mar–May:</strong> 10–20°C, first and second flush tea, rhododendron, some haze — the second-best window and the tea-lover's one. <strong>Jun–Sep (monsoon):</strong> extremely wet, 15–20°C, near-permanent cloud, leeches, and <strong>serious landslide risk on the Hill Cart Road and NH10, which have both been cut for days in past years.</strong> <strong>Contingency rule: build a buffer day whenever you travel, and two in monsoon.</strong></p>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">Cloud / rain-day circuit</div>
+        <div class="card-body" style="line-height: 1.7;">The Himalayan Mountaineering Institute and its Everest museum (closed Thursdays), the zoo's snow-leopard enclosures, a tea factory tour, a proper cupping at Nathmulls, the Tibetan Refugee Self-Help Centre's workshops, Glenary's upstairs with a book from the Oxford Book Store, and the Darjeeling Himalayan Railway museum at Ghum. Kalimpong's nurseries and the Himalayan Hotel are both good in rain.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">If it's closed / cancelled</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Toy train not running</strong> (landslide or maintenance) → check the day you arrive; the diesel joyride often runs when steam doesn't. <strong>Mountain in cloud</strong> → try again at 5:15am tomorrow; October gives the best odds and there is no substitute. <strong>Landslide on NH10 or the Hill Cart Road</strong> → wait; both have been closed for days, and this is what buffer days are for. <strong>Sandakphu weather</strong> → the ridge is exposed and the Land Rovers turn back in snow; permits and dates flex. <strong>A bandh or political closure</strong> → everything shuts, including transport; follow local advice and don't attempt to travel through one.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">10</span><h2 class="stitle">The 25 mistakes tourists make</h2></div>
+    <ol class="mistakes">
+      <li>Joining the 4am Tiger Hill convoy.</li>
+      <li>Not booking a north-facing room, then paying for the convoy instead.</li>
+      <li>Sleeping through 5:15am in October.</li>
+      <li>Expecting mountain views after 9am.</li>
+      <li>Turning up for a steam joyride without a booking.</li>
+      <li>Assuming the NJP–Darjeeling toy train is running.</li>
+      <li>Buying "Darjeeling tea" in a general store or at the airport.</li>
+      <li>Buying tea without tasting it first.</li>
+      <li>Ignoring the GI mark, the estate name and the flush.</li>
+      <li>Drinking Darjeeling with milk and sugar and never trying it black.</li>
+      <li>Skipping Kalimpong entirely.</li>
+      <li>Staying in a lower-town hotel to save ₹1,000.</li>
+      <li>Doing Darjeeling in two nights.</li>
+      <li>Booking October or Puja fortnight three weeks out.</li>
+      <li>Travelling in monsoon without a buffer day.</li>
+      <li>Driving NH10 during heavy rain.</li>
+      <li>Photographing tea pluckers without asking.</li>
+      <li>Posing in the tea bushes.</li>
+      <li>Visiting HMI on a Thursday.</li>
+      <li>Taking a six-viewpoint taxi package instead of walking the Mall at 6am.</li>
+      <li>Missing Batasia Loop with a train passing.</li>
+      <li>Skipping Ghum's monastery, the oldest around.</li>
+      <li>Never hearing of Sandakphu, which is the region's best thing.</li>
+      <li>Underestimating the cold — many hotels have no heating.</li>
+      <li>Treating a Gorkha region's politics as a conversational curiosity.</li>
+    </ol>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">11</span><h2 class="stitle">Safety file</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">Threat model</div>
+        <div class="card-body" style="line-height: 1.7;">Crime against visitors is low and the hills are hospitable. The real risks: <strong>road accidents and landslides</strong> — NH10 along the Teesta and the Hill Cart Road are both landslide-prone and have been cut for days in recent monsoons, occasionally with fatalities; <strong>cold</strong>, which catches people out because many hotels lack heating; <strong>altitude</strong> on Sandakphu (3,636 m — mild AMS is common there); and <strong>steep, wet, uneven streets</strong> in Darjeeling, where a slip is the commonest injury. Note also the region's history of <strong>political agitation and general strikes</strong>, which have closed the hills for extended periods — check current conditions before booking. <strong>Women travellers:</strong> among the more comfortable regions in India, with low harassment and a strong local culture of courtesy.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Emergency card</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>112</strong> emergency · <strong>108</strong> ambulance. Hospitals: Darjeeling District Hospital and Planters' Hospital in town; <strong>Siliguri (3 h) has the region's best tertiary care</strong>. Carry: genuinely warm layers and a hat (October to February), a rain shell year-round, grippy shoes for wet stone steps, and a torch for power cuts. On Sandakphu, insurance covering high-altitude trekking. Keep cash for shared jeeps. And check the weather and road status the morning you drive — in these hills that single habit prevents most of what goes wrong.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">12</span><h2 class="stitle">Digital kit</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>App / site</th><th>Job</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>IRCTC</td><td><strong>Toy train joyrides &amp; NJP trains</strong></td><td>Steam joyrides sell out weeks ahead; book as soon as dates are fixed</td></tr>
+        <tr><td>DHR / Northeast Frontier Railway updates</td><td>Line status</td><td>Landslides curtail the NJP service regularly</td></tr>
+        <tr><td>Darjeeling GI tea register / specialist merchants</td><td>Buying real tea</td><td>Estate name + flush + GI mark, and taste first</td></tr>
+        <tr><td>Offline maps</td><td>Navigation</td><td>Signal is fine in town, patchy on the ridges and at Sandakphu</td></tr>
+        <tr><td>IMD / NH10 road status</td><td>Landslides</td><td>Check before every hill drive in and after monsoon</td></tr>
+        <tr><td>West Bengal Forest Dept</td><td>Singalila permits, Sandakphu, red panda</td><td>Registered guide required; book ahead in season</td></tr>
+        <tr><td>Shared-jeep stands (Darjeeling motor stand, Siliguri)</td><td>Cheap transport</td><td>No app; turn up and ask</td></tr>
+        <tr><td>Local news / bandh advisories</td><td>Political closures</td><td>Worth a check before booking and before travelling</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">13</span><h2 class="stitle">Budget from Mumbai</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>Line item — couple, 5 days</th><th>Comfortable (good hotels)</th><th>Premium (tea estate + heritage)</th></tr></thead>
+      <tbody>
+        <tr><td>Return flights BOM–IXB × 2</td><td>₹24,000–48,000</td><td>₹36,000–60,000</td></tr>
+        <tr><td>Transfers + car, 5 days</td><td>₹14,000–20,000</td><td>₹24,000–34,000</td></tr>
+        <tr><td>Stay, 4 nights (Darjeeling + Kalimpong)</td><td>₹12,000–28,000</td><td>₹60,000–1,60,000</td></tr>
+        <tr><td>Food</td><td>₹6,000–11,000</td><td>Often included + ₹12,000</td></tr>
+        <tr><td>Toy train, HMI, zoo, tea tours, tasting</td><td>₹5,000–9,000</td><td>₹12,000–20,000</td></tr>
+        <tr><td><strong>Total (ex-shopping)</strong></td><td><strong>≈ ₹61,000–1.15 lakh</strong></td><td><strong>≈ ₹1.45–2.85 lakh</strong></td></tr>
+      </tbody>
+    </table>
+    <p style="font-family: var(--font-body); font-size: 12.5px; color: var(--color-neutral-700); margin: var(--space-2) 0 0;">By train to NJP and on shared jeeps with Kalimpong guesthouses, two people can do five days for ₹32,000–45,000. Tea is excluded, and in this chapter that exclusion matters — a serious single-estate haul can add ₹10,000–50,000.</p>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">14</span><h2 class="stitle">Final scorecard</h2></div>
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); margin-bottom: var(--space-4);">
+      <div class="card blueprint score"><div class="card-kicker">Overall</div><div class="scoren">7.5<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Food</div><div class="scoren">7.5<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">History</div><div class="scoren">8<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Shopping</div><div class="scoren">8<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Nightlife</div><div class="scoren">3.5<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Nature</div><div class="scoren">8<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Hidden gem</div><div class="scoren">3.5<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Ease of travel</div><div class="scoren">7<small>/10</small></div></div>
+    </div>
+    <div class="card blueprint keep">
+      <div class="card-kicker">Verdict</div>
+      <div class="card-body" style="line-height: 1.7;"><strong>Ideal duration:</strong> 5 days across both towns; 9 if you add Sandakphu, which you should. <strong>Would we revisit?</strong> Yes — for a tea estate and the Singalila ridge, not for Darjeeling town, which is congested and living partly on reputation. The chapter that closes this volume is also its clearest lesson: the famous version of a destination (a 4am convoy to a viewing gallery) is usually the worst one available, and the good version was visible from the window the whole time.</div>
+    </div>
+  </div>
+</doc-page>
+</x-dc>
+</body>
+</html>

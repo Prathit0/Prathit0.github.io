@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<div style="position:sticky;top:0;z-index:99;display:flex;gap:14px;align-items:center;justify-content:space-between;padding:13px 20px;background:linear-gradient(115deg,#2a0f3d 0%,#4c1fb0 55%,#7b3ff2 100%);color:#fff;font:800 11px/1 Archivo,Helvetica,sans-serif;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 6px 24px rgba(42,15,61,.28);">
+<a href="india.html" style="color:#fff;text-decoration:none;background:rgba(255,255,255,.16);padding:9px 14px;border-radius:999px;backdrop-filter:blur(6px);">&#8592; India LIVE</a>
+<span style="background:linear-gradient(115deg,#ffb03a,#ff7a3d 55%,#ff3d2e);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:900;letter-spacing:.14em;">The Traveller's Atlas</span>
+<a href="contents.html" style="color:#fff;text-decoration:none;background:rgba(255,255,255,.16);padding:9px 14px;border-radius:999px;backdrop-filter:blur(6px);">Contents</a>
+</div>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/industry-538b43af-66f3-4b59-a996-aa8df05d5c72/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="atlas-skin.css">
+  <script src="_ds/industry-538b43af-66f3-4b59-a996-aa8df05d5c72/_ds_bundle.js"></script>
+  <script src="./doc-page.js"></script>
+  <script>
+    window.atlasImg = function (el) {
+      var l = (el.dataset.alts || '').split('|').filter(Boolean);
+      if (l.length) { el.dataset.alts = l.slice(1).join('|'); el.src = 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(l[0]) + '?width=1400'; }
+      else { el.style.display = 'none'; el.parentElement.style.background = 'linear-gradient(115deg,#ff3d2e,#ff7a3d 48%,#ffb03a)'; el.parentElement.style.minHeight = '340px'; el.parentElement.style.borderRadius = '22px'; }
+    };
+  </script>
+  <style>
+    doc-page:not(:defined) { visibility: hidden; }
+    a { color: var(--color-accent-700); text-decoration: none; }
+    a:hover { color: var(--color-accent-600); text-decoration: underline; }
+    .sec { break-before: page; }
+    .keep { break-inside: avoid; }
+    .shead { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4); background: var(--color-accent-900); padding: var(--space-2) var(--space-3); }
+    .snum { font-family: var(--font-heading); font-size: 15px; font-weight: 600; border: 1px solid var(--color-accent-400); color: var(--color-accent-100); padding: 4px 10px; }
+    .stitle { font-family: var(--font-heading); font-size: 34px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin: 0; color: var(--color-neutral-100); }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+    .score { text-align: center; padding: var(--space-3); background: var(--color-accent-100); }
+    .scoren { font-family: var(--font-heading); font-size: 34px; font-weight: 600; }
+    .scoren small { font-size: 16px; color: var(--color-neutral-600); }
+    .stat { padding: var(--space-3); background: var(--color-accent-100); }
+    .statv { font-family: var(--font-heading); font-size: 22px; font-weight: 600; }
+    .mistakes { font-family: var(--font-body); font-size: 13px; line-height: 1.75; columns: 2; column-gap: var(--space-6); padding-left: 18px; margin: 0; }
+  </style>
+</helmet>
+<doc-page margin="0.85in">
+  <div slot="footer" style="display: flex; justify-content: space-between; font-family: var(--font-heading); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-neutral-600); padding: 0 0.85in 0.35in;">
+    <span>The Traveller's Atlas · Vol. II</span><span>I-05 · Rishikesh &amp; Haridwar</span>
+  </div>
+  <div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--color-neutral-400); padding-bottom: var(--space-2); margin-bottom: calc(var(--space-4) * 1.25);">
+    <span style="font-family: var(--font-heading); font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--color-accent-700);">Vol. II — The India Book · Chapter I-05</span>
+    <a href="contents.html" style="font-family: var(--font-heading); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;">← Contents</a>
+  </div>
+  <h1 style="font-family: var(--font-heading); font-weight: 600; font-size: 58px; line-height: 0.95; text-transform: uppercase; margin: 0 0 var(--space-2);">Rishikesh &amp; Haridwar</h1>
+  <p style="font-family: var(--font-body); font-size: 16px; line-height: 1.6; color: var(--color-neutral-800); max-width: 70ch; margin: 0 0 calc(var(--space-4) * 1.25);">Where the Ganga leaves the mountains. Haridwar is the older, denser, more devout of the two — a pilgrimage city that has been receiving the river for two thousand years. Rishikesh, twenty kilometres upstream, is the improbable place where ashram yoga, whitewater rafting and bungee jumping share a riverbank. Together they are the cheapest, most accessible transformative week in this book, and the one destination where a ₹0 evening outranks every paid experience.</p>
+  <figure class="blueprint keep photo" style="position: relative; margin: 0 0 calc(var(--space-4) * 1.25); border: 1px solid var(--color-neutral-400);">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lakshman_Jhula.jpg?width=1400" data-alts="Rishikesh.jpg|Har_Ki_Pauri.jpg|Haridwar.jpg" onerror="atlasImg(this)" alt="Lakshman Jhula, Rishikesh" style="display: block; width: 100%; height: 340px; object-fit: cover;">
+    <figcaption style="font-family: var(--font-heading); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-neutral-600); padding: var(--space-2) 0 0;">Fig. 01 — The Ganga at Rishikesh, still green and cold from the mountains.</figcaption>
+  </figure>
+  <div class="keep" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); margin-bottom: var(--space-4);">
+    <div class="card blueprint stat"><div class="card-kicker">Altitude</div><div class="statv">310–370 m</div><div class="card-meta">No altitude issues; hot in summer, cold Dec–Jan mornings</div></div>
+    <div class="card blueprint stat"><div class="card-kicker">Ideal stay</div><div class="statv">4–5 days</div><div class="card-meta">3 Rishikesh + 1 Haridwar; longer if you're doing a course</div></div>
+    <div class="card blueprint stat"><div class="card-kicker">Best months</div><div class="statv">Sep–Nov · Feb–Apr</div><div class="card-meta">Rafting Sep–Jun · monsoon closes the river</div></div>
+    <div class="card blueprint stat"><div class="card-kicker">From Mumbai</div><div class="statv">Direct 2 h 15 to DED</div><div class="card-meta">₹8–16k return · then 45 min by road</div></div>
+  </div>
+  <p style="font-family: var(--font-body); font-size: 12px; color: var(--color-neutral-600); margin: 0;">Prices researched August 2026. Both cities are strictly vegetarian and alcohol-free by law — this is not a suggestion, and it shapes everything from restaurants to nightlife.</p>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">01</span><h2 class="stitle">Must-see attractions</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>Attraction</th><th>Where</th><th>2026 price</th><th>Insider play</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Parmarth Niketan Ganga Aarti</strong></td><td>Rishikesh, Swarg Ashram</td><td>Free</td><td>The evening fire ceremony on the ghat steps, led by the ashram's students. <strong>Arrive by 5:15pm for a step near the front</strong>. Unlike Haridwar's, this one you can sit inside rather than watch across a crowd.</td></tr>
+        <tr><td><strong>Har Ki Pauri Aarti, Haridwar</strong></td><td>Haridwar</td><td>Free</td><td>The bigger, older, denser ceremony — thousands of people, floating diyas, and a genuine crush. <strong>Go on a weekday, arrive 5pm, and stand on the bridge or the far bank</strong> if crowds are difficult for you. Keep valuables inside your clothes.</td></tr>
+        <tr><td><strong>Ram Jhula &amp; Lakshman Jhula</strong></td><td>Rishikesh</td><td>Free</td><td>The two suspension bridges that define the town. <strong>Lakshman Jhula has been closed to the public for years and replaced by the new glass-floored Bajrang Setu</strong> nearby — check what's open when you arrive. Walk them at 6am for the mist.</td></tr>
+        <tr><td><strong>The Beatles Ashram (Chaurasi Kutia)</strong></td><td>Rishikesh, Rajaji reserve</td><td>₹150 Indian / ₹600 foreign</td><td>The abandoned Maharishi ashram where the White Album was largely written, now a graffiti-covered ruin in the forest. <strong>Go at opening (10am)</strong>; the domed meditation huts and the painted hall are extraordinary and it gets busy by noon.</td></tr>
+        <tr><td><strong>Triveni Ghat</strong></td><td>Rishikesh town</td><td>Free</td><td>The local ghat — morning bathing, evening aarti, and a much less touristed version of the ritual than either headline ceremony.</td></tr>
+        <tr><td><strong>Neelkanth Mahadev</strong></td><td>32 km, or a 12 km forest trek</td><td>Free</td><td>A hilltop Shiva temple. <strong>Walk it from Swarg Ashram through the Rajaji forest</strong> — 4 hours, elephants occasionally, and a completely different experience from the shared-jeep version.</td></tr>
+        <tr><td><strong>Kunjapuri Devi sunrise</strong></td><td>25 km NE</td><td>Free; shared taxi ₹300–600</td><td>The best sunrise in the region: Himalayan peaks — Bandarpunch, Swargarohini, sometimes Nanda Devi — over the Doon valley. Leave at 4:30am.</td></tr>
+        <tr><td><strong>Vashishta Gufa</strong></td><td>21 km up the Badrinath road</td><td>Free</td><td>A cave on the riverbank where people meditate in total darkness. Sit for twenty minutes; it is the quietest place in the chapter.</td></tr>
+        <tr><td>Chandi Devi &amp; Mansa Devi, Haridwar</td><td>Haridwar hills</td><td>Ropeway ₹200–300 return</td><td>Two hilltop temples with cable cars. Mansa Devi's queue is long; go early or walk up the path in 45 minutes.</td></tr>
+        <tr><td>Rajaji National Park</td><td>Between the two cities</td><td>Safari ₹2,000–4,500/jeep</td><td>Elephants, leopards, and a tiger population recovering. Nov–Jun. Chilla range is the accessible gate.</td></tr>
+        <tr><td>Patna &amp; Neer Garh waterfalls</td><td>4–8 km from Lakshman Jhula</td><td>₹30–50</td><td>Short forest walks to swimming pools. Best right after monsoon, September–October.</td></tr>
+      </tbody>
+    </table>
+    <div class="grid2" style="margin-top: var(--space-4);">
+      <div class="card blueprint keep">
+        <div class="card-kicker">The 4-day itinerary that works</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>D1</strong> Arrive Dehradun → Rishikesh; settle in Swarg Ashram or Tapovan; Parmarth aarti at 6pm; early night. <strong>D2</strong> Sunrise yoga class, breakfast, Beatles Ashram at 10am, afternoon on a café terrace over the river, Triveni Ghat aarti. <strong>D3</strong> Rafting Shivpuri–Rishikesh in the morning (16 km), afternoon swim at Patna Falls, evening bonfire on a beach camp. <strong>D4</strong> 4:30am to Kunjapuri for sunrise → drive to Haridwar → Har Ki Pauri aarti at 6pm → night train or Dehradun flight out. <strong>Add days for:</strong> a yoga or meditation course (7 days minimum to mean anything), Neelkanth on foot, or a Rajaji safari.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Which Rishikesh to stay in</div>
+        <div class="card-body" style="line-height: 1.7;">There are four and they are different trips. <strong>Swarg Ashram / Parmarth</strong> (₹800–3,000): pedestrianised, ashrams, the aarti on your doorstep, in bed by 10. <strong>Tapovan</strong> (₹1,200–4,000): the yoga-school and café district above Lakshman Jhula — most travellers' default, busiest, best food. <strong>Upstream at Shivpuri / Byasi</strong> (₹1,500–6,000): riverside camps and rafting put-ins, beach bonfires, 40 minutes from town. <strong>Rishikesh town</strong> (₹700–2,500): where actual life happens, cheap, no views. And in <strong>Haridwar</strong>, stay near Har Ki Pauri only if you want to be inside the ritual — otherwise it is a day trip.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">02</span><h2 class="stitle">Experiences</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>Experience</th><th>Cost</th><th>The insider line</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Whitewater rafting</strong></td><td>9 km ₹600–900 · 16 km ₹1,000–1,500 · 26 km ₹1,800–2,500</td><td><strong>Season is roughly mid-September to June</strong> — the river closes in monsoon. The 16 km Shivpuri stretch is the sweet spot with the big rapids (Roller Coaster, Golf Course). Use a government-registered operator with the licence displayed.</td></tr>
+        <tr><td><strong>A real yoga course</strong></td><td>Drop-in ₹300–600 · 200-hr TTC ₹60,000–1,50,000</td><td>Rishikesh is the world's yoga-teacher factory, with the full quality range. <strong>Check Yoga Alliance registration, read reviews off-site, and do a drop-in class before committing to a month.</strong> Parmarth, Sivananda and the older ashrams run genuine, cheap, disciplined programmes.</td></tr>
+        <tr><td>Bungee jumping, Mohan Chatti</td><td>₹3,500–4,500</td><td>India's original 83 m fixed platform. Also giant swing and flying fox. Book online; slots go fast on weekends.</td></tr>
+        <tr><td>Ganga aarti — both versions</td><td>Free</td><td>Do Rishikesh's and Haridwar's on different evenings and notice how different the same ritual is at two scales.</td></tr>
+        <tr><td>Ayurvedic panchakarma</td><td>₹1,500/session to ₹60,000/week</td><td>Serious clinics require a consultation and a multi-day protocol; a "panchakarma massage" sold on a signboard is a massage. Ask what the doctor's qualification is.</td></tr>
+        <tr><td>Silent meditation / Vipassana</td><td>Free (donation), 10 days</td><td>Dhamma centres near Dehradun/Haridwar run the standard 10-day course. Applications months ahead; total silence, no phone. It is not a holiday, and it is the deepest thing in this chapter.</td></tr>
+        <tr><td>Beach camping upstream</td><td>₹1,200–3,500 pp with meals</td><td>Regulated now (the old free-for-all on the sand is gone, rightly). Byasi and Shivpuri operators run permitted sites.</td></tr>
+        <tr><td>Cliff jumping &amp; body surfing</td><td>Included with rafting</td><td>The unhyped highlight — jumping off the raft into a green, freezing, fast river.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">03</span><h2 class="stitle">Transportation</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>Mode</th><th>2026 fare</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Fly to Dehradun (DED)</strong></td><td>₹4,000–8,000 one way from Mumbai</td><td>Direct flights; Jolly Grant airport is 20 km from Rishikesh — closer to Rishikesh than to Dehradun.</td></tr>
+        <tr><td><strong>Train to Haridwar</strong></td><td>₹500–2,500</td><td>Haridwar Junction is the region's rail head, superbly connected. The overnight from Delhi (Nanda Devi / Shatabdi by day) is the classic approach.</td></tr>
+        <tr><td>Airport / station transfer</td><td>₹800–1,500 taxi; ₹40–80 shared</td><td>Prepaid counters exist at DED and Haridwar; use them.</td></tr>
+        <tr><td>Haridwar ⇄ Rishikesh</td><td>Bus ₹40–60 · shared jeep ₹50 · taxi ₹700–1,000</td><td>20 km, 45 minutes, constant service. There is no reason to hire a car for this.</td></tr>
+        <tr><td>Within Rishikesh</td><td>Shared auto ₹20–30 · reserved ₹150–300 · ferry ₹15</td><td><strong>The Ram Jhula ferry is the best ₹15 in the chapter</strong> — a boat across the Ganga instead of a 20-minute walk around.</td></tr>
+        <tr><td>Scooter rental</td><td>₹500–800/day</td><td>Useful for Kunjapuri, Neelkanth and the upstream beaches. Helmets enforced.</td></tr>
+        <tr><td>Shared taxi to the Char Dham road</td><td>₹500–1,500 per sector</td><td>Rishikesh is the gateway to Kedarnath, Badrinath, Gangotri and Yamunotri — this chapter is the base camp for all of them.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">04</span><h2 class="stitle">Traveller's secrets</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">Free, actually free</div>
+        <div class="card-body" style="line-height: 1.7;">Both aartis. Every ghat, every temple, every bridge. Dawn on the riverbank at Swarg Ashram, when sadhus, dogs and mist have the place to themselves. The Vashishta cave. Ashram <strong>satsangs and free evening chanting</strong> that anyone can walk into. <strong>Free ashram accommodation</strong> — several institutions still offer simple rooms for a donation to anyone willing to keep the schedule and the rules. The langar and bhandara meals given away daily near the ghats. Sitting on a rock watching the Ganga, which is genuinely what most people remember.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Money mechanics</div>
+        <div class="card-body" style="line-height: 1.7;">This is the cheapest chapter in Vol. II. UPI works almost everywhere including small shops and rickshaws; carry a little cash for ferries, donations and Haridwar's lanes. <strong>Ashram rooms ₹300–1,200</strong>, good guesthouses ₹1,200–2,500, riverside camps ₹1,500–3,500, thalis ₹120–250. <strong>Yoga courses are the one place large money moves</strong> — never pay a full TTC fee in advance to a school you haven't attended a class at; the good ones are happy to take a deposit. Beware "donation" pressure at some temples and from unofficial "priests" at the ghats: give what you choose, and no more.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">The trap roster</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>The ghat "puja" hustle</strong> — someone ties a thread, performs a brief ritual for your family's welfare, then names a large figure. Decline politely at the start; pay ₹50–100 if you engaged. <strong>Fake sadhus</strong> asking for money (real renunciates rarely do). <strong>Unlicensed rafting operators</strong> — check for the Uttarakhand Tourism registration number on the raft and a guide with a whistle, throw bag and first-aid kit. <strong>Yoga schools with dazzling websites and no Yoga Alliance registration.</strong> <strong>"Ganga jal" and prasad sold at inflated prices</strong> at Har Ki Pauri. And the quiet one: <strong>swimming in the Ganga outside designated ghats</strong>, where the current kills strong swimmers every year.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Etiquette that matters</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Both cities are vegetarian and alcohol-free by law</strong> — don't carry either, and don't ask hotels to arrange it. Dress modestly: covered shoulders and knees for everyone, and in Haridwar especially. Remove shoes at temples and ghats. <strong>Don't photograph people bathing</strong> — this is a religious act, not a scene; ask before photographing sadhus, and expect a request for money if you do. Walk around, never through, an aarti or a puja in progress. Public displays of affection are inappropriate here in a way they aren't in Goa. And step aside for funeral processions, which pass regularly on the Haridwar ghats.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">05</span><h2 class="stitle">Food guide</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">Must eat · must drink</div>
+        <div class="card-body" style="line-height: 1.7;">Pure-vegetarian, and better than that sounds. <strong>Aloo puri and jalebi for breakfast</strong> at a Haridwar sweet shop. <strong>Chotiwala's thali</strong> in Swarg Ashram (a Rishikesh institution, and yes there are two of them arguing about which is original). <strong>Kachori and chai</strong> at Har Ki Pauri's lanes. <strong>Mandua/jhangora</strong> — Garhwali millets that appear in local kitchens and almost never on tourist menus; ask for <strong>kafuli</strong>, <strong>phaanu</strong> and <strong>chainsoo</strong>. Tapovan's cafés serve very good <strong>Israeli, Italian and vegan food</strong> and excellent coffee. Drink <strong>lassi</strong>, <strong>ginger-lemon-honey</strong>, and the buttermilk sold from steel drums by the road.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Where · vegan · protocol</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Where:</strong> the Tapovan café strip (Little Buddha, Ramana's Garden — a café run by a children's home and the best cause-plus-food in the chapter), Chotiwala for the classic thali, Ganga View terraces at sunset, and Haridwar's Mohan Puri and Bara Bazaar lanes for old-school sweets. <strong>Vegan:</strong> Rishikesh is one of the easiest towns in India for it — dedicated vegan menus everywhere. <strong>Protocol:</strong> onion and garlic are absent from many ashram kitchens (sattvic cooking); eat with your right hand; take the free bhandara food if offered — refusing is the discourtesy, not accepting.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">06</span><h2 class="stitle">Shopping by budget</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th style="width: 120px;">Band</th><th>Buy this</th><th>Where</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Under ₹1,000</strong></td><td>Rudraksha malas, incense, brass diyas, Ayurvedic oils, Garhwali millets and pahadi rajma, a copper Ganga-jal pot</td><td>Ram Jhula market, Haridwar bazaar</td></tr>
+        <tr><td><strong>Under ₹3,000</strong></td><td>Yoga mats and props, singing bowls, hand-block cotton kurtas and harem pants, books from the ashram presses (the Gita Press editions in Haridwar are a genuine find)</td><td>Tapovan, Gita Press Haridwar</td></tr>
+        <tr><td><strong>Under ₹10,000</strong></td><td>Serious Ayurvedic formulations with a doctor's prescription, handloom shawls, brass and copper ritual ware</td><td>Established Ayurvedic pharmacies</td></tr>
+        <tr><td><strong>Under ₹30,000</strong></td><td>A residential course — which is the correct way to spend real money in this chapter</td><td>Registered schools &amp; ashrams</td></tr>
+        <tr><td><strong>Skip</strong></td><td>"Gemstones" sold with astrological urgency, mass-market "Himalayan" crystals, and anything a ghat priest insists you need</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">07</span><h2 class="stitle">Photography guide</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">Light table</div>
+        <div class="card-body" style="line-height: 1.7;">Two totally different subjects: <strong>river landscape</strong> and <strong>ritual</strong>. For the river, dawn — mist on green water, the bridges in silhouette, bathers at Triveni. For ritual, the aarti at dusk is a <strong>low-light, high-contrast, fast-moving</strong> problem: f/2.8, ISO 3200–6400, 1/125 minimum, and no flash ever. <strong>The icons:</strong> Ram Jhula from the ferry at 6am; the Beatles Ashram's painted dome from below; Kunjapuri's Himalayan skyline at sunrise; Har Ki Pauri's diyas floating on black water; sadhus at Triveni Ghat in morning light. <strong>Kit:</strong> a fast 35 or 50, a light tripod for the aarti's aftermath, and a bag you can keep dry on a raft. <strong>Ask before photographing people</strong>, especially bathers and sadhus.</div>
+      </div>
+      <div class="card blueprint keep" style="border-color: var(--color-accent-700);">
+        <div class="card-kicker">Drone law</div>
+        <div class="card-body" style="line-height: 1.7;">DGCA rules apply — register, under 120 m, VLOS, never over crowds. <strong>In practice both cities are effectively no-fly for visitors:</strong> the ghats and aartis are exactly the "assembly of people" the rules prohibit, Rajaji National Park bans drones outright, and Dehradun's airport CTR covers a good part of the corridor. Temple authorities and police will stop you. The one workable option is the empty upstream river between Byasi and Shivpuri, away from camps and rafts — check Digital Sky, and even then, ask.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">08</span><h2 class="stitle">Romance guide</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">The classics, done right</div>
+        <div class="card-body" style="line-height: 1.7;">A riverside camp upstream with a bonfire, a beach and no signal. Sunrise at Kunjapuri with a flask, the Himalaya turning pink. The Parmarth aarti from a step near the water. A café terrace at Tapovan as the light goes off the far bank. Floating a diya at Triveni. The Vashishta cave, sitting in silence together for twenty minutes — an unusual date and a memorable one. <strong>Proposal spots:</strong> Kunjapuri at sunrise; a private beach upstream at Byasi; the Neer Garh waterfall pool after the walk up. Note the obvious: <strong>this is a devout, conservative place</strong> — the romance here is quiet, and public affection isn't the local register.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Worth the splurge · skip</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Splurge:</strong> a proper riverside resort upstream at Shivpuri or a heritage wellness property (₹8,000–30,000 — the Ganga-facing rooms are worth it); a genuine ayurvedic programme with a qualified doctor; the 26 km rafting run with a good outfit. <strong>Skip:</strong> "luxury" tents that are canvas over concrete near the highway; candlelit dinners in a dry, vegetarian town where the best meal costs ₹250 anyway; and packaged "spiritual experiences" — the free aarti two hundred metres away is the real one.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">09</span><h2 class="stitle">Weather &amp; contingency plans</h2></div>
+    <p style="font-family: var(--font-body); font-size: 14px; line-height: 1.6; max-width: 76ch; margin: 0 0 var(--space-4);">Winter (Dec–Feb): 5–22°C, cold mornings, clear skies, thin crowds — excellent apart from a very cold river. Spring (Mar–Apr): 15–32°C, the best all-round window. Summer (May–Jun): 25–42°C in the plains and genuinely punishing by midday, though the river helps. <strong>Monsoon (Jul–mid-Sep): rafting is suspended, the Ganga runs brown and high, and Uttarakhand's mountain roads are landslide-prone</strong> — Rishikesh itself stays pleasant and green, and it is the cheapest time to do a course. <strong>Contingency rule: if your trip is about the river, come between late September and June.</strong></p>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">Rain-day circuit</div>
+        <div class="card-body" style="line-height: 1.7;">Indoor yoga and meditation (the whole town is set up for it), an ayurvedic treatment, the Gita Press bookshop in Haridwar, ashram libraries and satsangs, the covered bazaars, and a long lunch at a Tapovan café watching the river turn to chocolate. Rain in Rishikesh is not a lost day; it is the day the town does what it is actually for.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">If it's closed / cancelled</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Rafting suspended (monsoon or high water)</strong> → Kunjapuri, Neelkanth on foot, waterfalls, Rajaji. <strong>Aarti impossibly crowded (festival days)</strong> → Triveni Ghat's version, or the far bank. <strong>Kumbh / Kanwar Yatra season</strong> → <strong>check the calendar before booking</strong>: the Kanwar Yatra (usually July–August) brings millions of pilgrims on foot and the highways become impassable for days. <strong>Dehradun flight cancelled (winter fog)</strong> → Haridwar's rail connections are the reliable backup, and there are many.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">10</span><h2 class="stitle">The 25 mistakes tourists make</h2></div>
+    <ol class="mistakes">
+      <li>Coming in monsoon expecting to raft.</li>
+      <li>Booking a month-long yoga course sight-unseen.</li>
+      <li>Not checking a school's Yoga Alliance registration.</li>
+      <li>Choosing a rafting operator on price.</li>
+      <li>Swimming in the Ganga away from a designated ghat.</li>
+      <li>Underestimating the current. It is cold, fast and fatal.</li>
+      <li>Accepting a thread at the ghat and then arguing about the price.</li>
+      <li>Giving money to "sadhus" who ask.</li>
+      <li>Photographing bathers without asking.</li>
+      <li>Using flash at the aarti.</li>
+      <li>Arriving at the aarti at 6:10pm and seeing backs of heads.</li>
+      <li>Trying to bring alcohol or meat into either city.</li>
+      <li>Wearing shorts and vests at Har Ki Pauri.</li>
+      <li>Walking through a puja in progress.</li>
+      <li>Missing the ₹15 ferry and walking 20 minutes instead.</li>
+      <li>Skipping Haridwar entirely because Rishikesh is prettier.</li>
+      <li>Not knowing the Kanwar Yatra dates and hitting the highway during it.</li>
+      <li>Missing sunrise at Kunjapuri because it means a 4:30am start.</li>
+      <li>Taking a jeep to Neelkanth instead of walking through the forest.</li>
+      <li>Going to the Beatles Ashram at 1pm.</li>
+      <li>Buying "gemstones" from an astrologer at the ghat.</li>
+      <li>Paying a full course fee in advance by bank transfer.</li>
+      <li>Booking a "panchakarma" from a signboard.</li>
+      <li>Flying a drone over a ghat.</li>
+      <li>Treating the aarti as a show rather than a service that people are actually attending.</li>
+    </ol>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">11</span><h2 class="stitle">Safety file</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">Threat model</div>
+        <div class="card-body" style="line-height: 1.7;">The dominant risk is <strong>the river</strong> — drownings at Rishikesh and Haridwar are the region's most common tourist fatality, and almost all involve people entering the water outside designated, chained bathing areas. Next: <strong>crowd crush</strong> at Har Ki Pauri on festival days, <strong>adventure-sport injuries</strong> with under-equipped operators, <strong>monsoon landslides</strong> on the mountain roads, and <strong>pickpocketing</strong> in the aarti crush (the only meaningful petty crime here). Monkeys on the bridges snatch food and phones — hold them. <strong>Women travellers:</strong> broadly comfortable and heavily travelled; usual caution about isolated riverbanks after dark, and be aware that a small number of "spiritual teachers" here have a poor record — vet anyone offering one-to-one instruction.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Emergency card</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>112</strong> emergency. <strong>AIIMS Rishikesh</strong> is a major national hospital right here — genuinely excellent and a real reassurance for this chapter; Haridwar district hospital otherwise. Rafting operators must carry throw bags, helmets and PFDs — if they don't, get off the raft. Keep valuables in a money belt at the aarti. Save your guesthouse's location offline; Rishikesh's lanes are unsigned. For courses and ashram stays, tell someone at home the name and address of the institution.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">12</span><h2 class="stitle">Digital kit</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>App / site</th><th>Job</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>Uttarakhand Tourism (UTDB)</td><td>Registered rafting &amp; camping operators</td><td>The licence list — check before you book</td></tr>
+        <tr><td>Yoga Alliance directory</td><td>School verification</td><td>The single most useful check in this chapter</td></tr>
+        <tr><td>IRCTC</td><td>Haridwar trains</td><td>The most reliable way in and out</td></tr>
+        <tr><td>Char Dham / Yatra registration portal</td><td>If continuing to the shrines</td><td>Registration is mandatory for the Char Dham</td></tr>
+        <tr><td>Dhamma.org</td><td>Vipassana courses</td><td>Applications open months ahead</td></tr>
+        <tr><td>IMD Dehradun</td><td>Weather &amp; river levels</td><td>Monsoon landslide and flood advisories</td></tr>
+        <tr><td>Google Maps offline</td><td>Navigation</td><td>Lanes are unsigned and bridges close without notice</td></tr>
+        <tr><td>Local festival calendar</td><td>Kanwar Yatra, Kumbh, Ardh Kumbh</td><td>Can multiply the city's population — plan around or into it deliberately</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">13</span><h2 class="stitle">Budget from Mumbai</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>Line item — couple, 4 days</th><th>Comfortable (guesthouse + camp)</th><th>Premium (riverside resort)</th></tr></thead>
+      <tbody>
+        <tr><td>Flights BOM–DED × 2</td><td>₹16,000–28,000</td><td>₹26,000–40,000</td></tr>
+        <tr><td>Stay, 3 nights</td><td>₹5,000–10,000</td><td>₹30,000–90,000</td></tr>
+        <tr><td>Local transport</td><td>₹3,000–5,000</td><td>₹8,000–14,000</td></tr>
+        <tr><td>Food</td><td>₹4,000–7,000</td><td>₹12,000–22,000</td></tr>
+        <tr><td>Activities (rafting, bungee, entries, yoga drop-ins)</td><td>₹5,000–9,000</td><td>₹12,000–25,000</td></tr>
+        <tr><td><strong>Total (ex-shopping)</strong></td><td><strong>≈ ₹33,000–55,000</strong></td><td><strong>≈ ₹90,000–1.9 lakh</strong></td></tr>
+      </tbody>
+    </table>
+    <p style="font-family: var(--font-body); font-size: 12.5px; color: var(--color-neutral-700); margin: var(--space-2) 0 0;">By train from Delhi and staying in ashram rooms, two people can spend a week here for under ₹15,000. A 200-hour teacher training adds ₹60,000–1,50,000 per person and turns this into a month, not a trip.</p>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">14</span><h2 class="stitle">Final scorecard</h2></div>
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); margin-bottom: var(--space-4);">
+      <div class="card blueprint score"><div class="card-kicker">Overall</div><div class="scoren">8<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Food</div><div class="scoren">6.5<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">History</div><div class="scoren">7.5<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Shopping</div><div class="scoren">5<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Nightlife</div><div class="scoren">1<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Nature</div><div class="scoren">7.5<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Hidden gem</div><div class="scoren">4<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Ease of travel</div><div class="scoren">9<small>/10</small></div></div>
+    </div>
+    <div class="card blueprint keep">
+      <div class="card-kicker">Verdict</div>
+      <div class="card-body" style="line-height: 1.7;"><strong>Ideal duration:</strong> 4–5 days as a trip; 2–4 weeks if you came for a course. <strong>Would we revisit?</strong> Yes, and cheaply — this is the easiest chapter in Vol. II to repeat, and the only one where the best experiences are free, nightly and unbookable. The volume's best value-for-transformation ratio, and its clearest reminder that a destination's headline attraction (rafting, bungee) is often not what people go home talking about.</div>
+    </div>
+  </div>
+</doc-page>
+</x-dc>
+</body>
+</html>

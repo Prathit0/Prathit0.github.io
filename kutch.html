@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<div style="position:sticky;top:0;z-index:99;display:flex;gap:14px;align-items:center;justify-content:space-between;padding:13px 20px;background:linear-gradient(115deg,#2a0f3d 0%,#4c1fb0 55%,#7b3ff2 100%);color:#fff;font:800 11px/1 Archivo,Helvetica,sans-serif;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 6px 24px rgba(42,15,61,.28);">
+<a href="india.html" style="color:#fff;text-decoration:none;background:rgba(255,255,255,.16);padding:9px 14px;border-radius:999px;backdrop-filter:blur(6px);">&#8592; India LIVE</a>
+<span style="background:linear-gradient(115deg,#ffb03a,#ff7a3d 55%,#ff3d2e);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:900;letter-spacing:.14em;">The Traveller's Atlas</span>
+<a href="contents.html" style="color:#fff;text-decoration:none;background:rgba(255,255,255,.16);padding:9px 14px;border-radius:999px;backdrop-filter:blur(6px);">Contents</a>
+</div>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/industry-538b43af-66f3-4b59-a996-aa8df05d5c72/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="atlas-skin.css">
+  <script src="_ds/industry-538b43af-66f3-4b59-a996-aa8df05d5c72/_ds_bundle.js"></script>
+  <script src="./doc-page.js"></script>
+  <script>
+    window.atlasImg = function (el) {
+      var l = (el.dataset.alts || '').split('|').filter(Boolean);
+      if (l.length) { el.dataset.alts = l.slice(1).join('|'); el.src = 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(l[0]) + '?width=1400'; }
+      else { el.style.display = 'none'; el.parentElement.style.background = 'linear-gradient(115deg,#ff3d2e,#ff7a3d 48%,#ffb03a)'; el.parentElement.style.minHeight = '340px'; el.parentElement.style.borderRadius = '22px'; }
+    };
+  </script>
+  <style>
+    doc-page:not(:defined) { visibility: hidden; }
+    a { color: var(--color-accent-700); text-decoration: none; }
+    a:hover { color: var(--color-accent-600); text-decoration: underline; }
+    .sec { break-before: page; }
+    .keep { break-inside: avoid; }
+    .shead { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4); background: var(--color-accent-900); padding: var(--space-2) var(--space-3); }
+    .snum { font-family: var(--font-heading); font-size: 15px; font-weight: 600; border: 1px solid var(--color-accent-400); color: var(--color-accent-100); padding: 4px 10px; }
+    .stitle { font-family: var(--font-heading); font-size: 34px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin: 0; color: var(--color-neutral-100); }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+    .score { text-align: center; padding: var(--space-3); background: var(--color-accent-100); }
+    .scoren { font-family: var(--font-heading); font-size: 34px; font-weight: 600; }
+    .scoren small { font-size: 16px; color: var(--color-neutral-600); }
+    .stat { padding: var(--space-3); background: var(--color-accent-100); }
+    .statv { font-family: var(--font-heading); font-size: 22px; font-weight: 600; }
+    .mistakes { font-family: var(--font-body); font-size: 13px; line-height: 1.75; columns: 2; column-gap: var(--space-6); padding-left: 18px; margin: 0; }
+  </style>
+</helmet>
+<doc-page margin="0.85in">
+  <div slot="footer" style="display: flex; justify-content: space-between; font-family: var(--font-heading); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-neutral-600); padding: 0 0.85in 0.35in;">
+    <span>The Traveller's Atlas · Vol. II</span><span>I-11 · Rann of Kutch</span>
+  </div>
+  <div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--color-neutral-400); padding-bottom: var(--space-2); margin-bottom: calc(var(--space-4) * 1.25);">
+    <span style="font-family: var(--font-heading); font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--color-accent-700);">Vol. II — The India Book · Chapter I-11</span>
+    <a href="contents.html" style="font-family: var(--font-heading); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;">← Contents</a>
+  </div>
+  <h1 style="font-family: var(--font-heading); font-weight: 600; font-size: 58px; line-height: 0.95; text-transform: uppercase; margin: 0 0 var(--space-2);">Rann of Kutch</h1>
+  <p style="font-family: var(--font-body); font-size: 16px; line-height: 1.6; color: var(--color-neutral-800); max-width: 70ch; margin: 0 0 calc(var(--space-4) * 1.25);">The largest salt desert on earth: 7,500 square kilometres of Gujarat that is a shallow sea for four months and a cracked white plain for eight. Walk out onto it on a full-moon night and there is no horizon, no sound and no scale — just white ground and white sky meeting somewhere you cannot locate. Around it sits India's densest concentration of living handicraft: a dozen embroidery traditions, block printers, bell-makers, weavers and lacquer turners, most of them in villages of two hundred people.</p>
+  <figure class="blueprint keep photo" style="position: relative; margin: 0 0 calc(var(--space-4) * 1.25); border: 1px solid var(--color-neutral-400);">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rann_of_Kutch.jpg?width=1400" data-alts="Great_Rann_of_Kutch.jpg" onerror="atlasImg(this)" alt="The White Rann" style="display: block; width: 100%; height: 340px; object-fit: cover;">
+    <figcaption style="font-family: var(--font-heading); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-neutral-600); padding: var(--space-2) 0 0;">Fig. 01 — The White Rann: salt to the horizon, and no horizon.</figcaption>
+  </figure>
+  <div class="keep" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); margin-bottom: var(--space-4);">
+    <div class="card blueprint stat"><div class="card-kicker">The salt flat</div><div class="statv">~7,500 km²</div><div class="card-meta">Under water Jul–Oct; walkable Nov–Feb</div></div>
+    <div class="card blueprint stat"><div class="card-kicker">Ideal stay</div><div class="statv">3–4 days</div><div class="card-meta">2 for the Rann &amp; villages, 1–2 for Bhuj and the coast</div></div>
+    <div class="card blueprint stat"><div class="card-kicker">Best months</div><div class="statv">Nov–Feb</div><div class="card-meta"><strong>Book the full moon</strong> · Rann Utsav runs Nov–Feb</div></div>
+    <div class="card blueprint stat"><div class="card-kicker">From Mumbai</div><div class="statv">Fly to Bhuj, 1 h 20</div><div class="card-meta">₹8–18k return · Bhuj to Dhordo 85 km</div></div>
+  </div>
+  <p style="font-family: var(--font-body); font-size: 12px; color: var(--color-neutral-600); margin: 0;">Prices researched August 2026. Two hard requirements: a <strong>permit</strong> for the border-zone Rann, and a <strong>full-moon date</strong> if you want the version of this place people describe.</p>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">01</span><h2 class="stitle">Must-see attractions</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>Attraction</th><th>Where</th><th>2026 price</th><th>Insider play</th></tr></thead>
+      <tbody>
+        <tr><td><strong>The White Rann at Dhordo</strong></td><td>85 km N of Bhuj</td><td>Permit ~₹100 pp + ₹50 vehicle</td><td>The access point to the salt flat. <strong>Go on the full moon, and go twice</strong> — at sunset, and again at 10pm when the crowds thin and the moon is high enough to make the salt glow. The permit is issued at the Bhirandiyara checkpost on the way; carry photo ID.</td></tr>
+        <tr><td><strong>Rann Utsav tent city</strong></td><td>Dhordo</td><td>Tents ₹8,000–30,000/night incl. meals</td><td>A government-run festival city of 400+ luxury tents, running roughly <strong>November to February</strong>, with cultural programmes, craft stalls and organised Rann access. Comfortable, expensive, and genuinely well done — but it is a resort, not a desert. Book on the official Gujarat Tourism portal, not through resellers.</td></tr>
+        <tr><td><strong>Kalo Dungar (Black Hill)</strong></td><td>95 km N of Bhuj</td><td>Free</td><td>Kutch's highest point, and the only place you see <strong>the entire Rann laid out below</strong> — at sunset it turns pink and then silver. Also a 400-year-old Dattatreya temple where prasad is fed to wild jackals daily. Do this on a non-full-moon evening; keep the full moon for the flat itself.</td></tr>
+        <tr><td><strong>Nirona village</strong></td><td>40 km N of Bhuj</td><td>Free to visit; buy directly</td><td>Three crafts in one village: <strong>Rogan art</strong> (castor-oil paint drawn in mid-air on cloth — practised by essentially one family, the Khatris, and shown to world leaders as a state gift), <strong>copper bell-making</strong>, and <strong>lacquer turning</strong>. The single best half-day in this chapter.</td></tr>
+        <tr><td><strong>Hodka, Ludiya &amp; Gandhi nu Gam</strong></td><td>60–80 km N</td><td>Free; homestays ₹2,000–6,000</td><td><strong>Bhunga</strong> villages — circular mud houses with mirror-inlaid interiors, painted by the women who live in them. Meghwal and Harijan embroidery sold at the door. <strong>Stay in a village homestay rather than the tent city</strong>; this is the real Kutch and the money goes to the maker.</td></tr>
+        <tr><td><strong>Bhujodi</strong></td><td>8 km from Bhuj</td><td>Free</td><td>A weavers' village of some 200 looms — Vankar shawls and blankets in wool and cotton, GI-protected Kutch weaving. Buy from the loom; the price is a third of a city boutique's.</td></tr>
+        <tr><td><strong>Ajrakhpur</strong></td><td>15 km from Bhuj</td><td>Free</td><td><strong>Ajrakh</strong> block printing — a 16-step, weeks-long natural-dye resist process in indigo and madder, relocated here after the 2001 earthquake. Watch the washing, the dyeing pits, the printing tables. The textiles are among India's finest.</td></tr>
+        <tr><td><strong>Dholavira</strong></td><td>220 km E of Bhuj</td><td>₹40 Indian · ₹600 foreign</td><td>A <strong>UNESCO World Heritage Harappan city</strong>, 4,500 years old, with the world's earliest known water-management system and a signboard in an undeciphered script. Reached by a causeway across the Rann itself. <strong>Needs its own overnight</strong> — do not day-trip it from Bhuj.</td></tr>
+        <tr><td><strong>Little Rann &amp; Wild Ass Sanctuary</strong></td><td>Near Dasada, 250 km E</td><td>₹200–2,500 + jeep</td><td>The only home of the <strong>Indian wild ass</strong>, plus flamingos, cranes and desert fox. A separate trip from the White Rann, and the wildlife half of Kutch.</td></tr>
+        <tr><td>Bhuj: Aina Mahal, Prag Mahal, Kutch Museum</td><td>Bhuj town</td><td>₹20–100 each</td><td>The old royal palaces, badly damaged in 2001 and partly restored. The Aina Mahal's mirrored hall and the Kutch Museum's Kshatrapa inscriptions are worth two hours.</td></tr>
+        <tr><td>Mandvi beach &amp; Vijay Vilas Palace</td><td>60 km SW of Bhuj</td><td>Palace ₹50–200; beach free</td><td>A working <strong>wooden dhow-building yard</strong> on the beach — shipwrights still building ocean-going vessels by eye. Genuinely remarkable, and completely unpromoted.</td></tr>
+        <tr><td>Lakhpat &amp; Koteshwar</td><td>135 km NW</td><td>Free</td><td>A walled ghost port that traded with Sindh until the river changed course in 1819, with a Sikh gurudwara where Guru Nanak stayed. Empty, eerie, and on the Pakistan border.</td></tr>
+      </tbody>
+    </table>
+    <div class="grid2" style="margin-top: var(--space-4);">
+      <div class="card blueprint keep">
+        <div class="card-kicker">The 4-day itinerary that works</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Plan the trip around the full moon.</strong> <strong>D1</strong> Fly to Bhuj; Ajrakhpur and Bhujodi in the afternoon; Bhuj palaces; sleep Bhuj. <strong>D2</strong> Drive north; Nirona (Rogan, bells, lacquer) mid-morning; Hodka/Ludiya bhungas; check into a village homestay; <strong>Kalo Dungar for sunset</strong>. <strong>D3</strong> Village embroidery in the morning; rest; <strong>the White Rann at sunset and again at 10pm</strong> — the full-moon night. <strong>D4</strong> Mandvi's dhow yard and beach, or drive east to Dholavira and stay over. <strong>The alternative:</strong> if the moon is wrong, do the Rann at sunset anyway and give the extra night to Dholavira, which is unaffected by moon phase and badly under-visited.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Permits, the moon, and the water</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Permit:</strong> the White Rann sits in a border area. Indian nationals get a permit at the <strong>Bhirandiyara checkpost</strong> on the Bhuj–Dhordo road — photo ID, small fee, a few minutes. <strong>Foreign nationals need to apply in advance</strong> (usually via the Bhuj SP's office or their hotel) and some sub-areas including Lakhpat and parts of the northern belt are restricted or closed to them; arrange this before travelling, not on the day. <strong>The moon:</strong> the salt is white in any light but it only <em>glows</em> under a full moon, and Rann Utsav's flagship nights are built around it — check a lunar calendar before you book flights. <strong>The water:</strong> from roughly July to October the Rann is flooded and there is nothing to walk on; the season runs about November to February and the surface is at its most crusted and photogenic from December.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">02</span><h2 class="stitle">Experiences</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>Experience</th><th>Cost</th><th>The insider line</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Full-moon night on the salt</strong></td><td>Permit only</td><td>The chapter's reason for existing. Walk out fifteen minutes from the vehicles until you can't hear them. No torch — let your eyes adjust.</td></tr>
+        <tr><td><strong>Craft village circuit with a local guide</strong></td><td>₹2,500–5,000/day incl. car</td><td>A guide who knows the families changes this completely — you sit in workshops rather than shops, and you learn what you're buying. <strong>The highest-value spend in this chapter.</strong></td></tr>
+        <tr><td>Rogan art demonstration, Nirona</td><td>Free / buy the work</td><td>Watching paint drawn in the air onto cloth without touching it is genuinely astonishing. Pieces run ₹2,000 to ₹1,00,000+ and are museum-collected.</td></tr>
+        <tr><td>Embroidery workshop with a women's collective</td><td>₹500–2,500</td><td>Kutch has a dozen distinct stitches — suf, khaarek, rabari, ahir, pakko. Organisations like Shrujan and Kala Raksha teach and document them; their museums are excellent.</td></tr>
+        <tr><td>Ajrakh printing workshop</td><td>₹1,000–3,000</td><td>Print your own metre with natural indigo. Sixteen steps means you'll only do two of them, and you'll still never look at a block print the same way.</td></tr>
+        <tr><td>Little Rann wild-ass safari</td><td>₹3,000–8,000/jeep</td><td>Dawn, from a Dasada camp. Wild ass, flamingo colonies at Nawa Talao, and the strangest flat light in India.</td></tr>
+        <tr><td>Dhow yard, Mandvi</td><td>Free</td><td>Ask permission and walk in. Shipwrights building 40-metre wooden vessels from memory, with no drawings.</td></tr>
+        <tr><td>Rann Utsav cultural evenings</td><td>Included in tent tariff</td><td>Folk music, Siddi Dhamal drumming, Rabari dance. Staged, but the performers are genuine hereditary artists.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">03</span><h2 class="stitle">Transportation</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>Mode</th><th>2026 fare</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Fly to Bhuj (BHJ)</strong></td><td>₹4,000–9,000 one way from Mumbai</td><td>1 h 20, limited daily services — book early in Rann Utsav season. Bhuj is the base for everything.</td></tr>
+        <tr><td><strong>Train to Bhuj / Gandhidham</strong></td><td>₹500–2,500</td><td>Good overnight connections from Mumbai and Ahmedabad. Gandhidham has more services and is 60 km from Bhuj.</td></tr>
+        <tr><td><strong>Car + driver (essential)</strong></td><td>₹2,500–4,500/day incl. fuel</td><td><strong>There is no practical public transport to the villages or the Rann.</strong> Hire a car for the whole stay; a driver who knows the craft villages is worth paying more for.</td></tr>
+        <tr><td>Bhuj → Dhordo</td><td>85 km, 1 h 45</td><td>Good road, permit stop at Bhirandiyara. Do not attempt after dark on your first run.</td></tr>
+        <tr><td>Bhuj → Dholavira</td><td>220 km, 5 h</td><td>Via the Khadir Bet causeway across the Rann — one of India's great drives. <strong>Stay overnight; the day trip is 10 hours of car.</strong></td></tr>
+        <tr><td>Local buses / shared jeeps</td><td>₹30–150</td><td>Serve the larger villages (Nirona, Hodka, Bhujodi) but not on a tourist's schedule. Possible for the determined and slow.</td></tr>
+        <tr><td>Motorcycle rental</td><td>₹700–1,200/day</td><td>Fine for Bhujodi/Ajrakhpur; the Rann road is long, hot and exposed, and the border belt is not a place to improvise.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">04</span><h2 class="stitle">Traveller's secrets</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">Free, actually free</div>
+        <div class="card-body" style="line-height: 1.7;">Kalo Dungar's view over the whole Rann. Every craft village — the workshops are homes and you are welcome to watch. The dhow yard at Mandvi. Lakhpat's walls. The bhunga villages' painted interiors, which women will show you with pride. Mandvi beach. The Rann itself beyond the ₹100 permit. And the thing nobody markets: <strong>the drive</strong> — the Bhuj–Dholavira causeway across white salt with water on both sides is among the most extraordinary roads in India and costs the price of the fuel.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Money mechanics</div>
+        <div class="card-body" style="line-height: 1.7;">Two completely different price worlds. <strong>Rann Utsav tents: ₹8,000–30,000/night.</strong> <strong>Village homestays: ₹2,000–6,000 including meals</strong>, in a bhunga, with a family, and the better experience by most measures. Bhuj hotels ₹1,500–5,000. Cards and UPI work in Bhuj; carry cash for villages and crafts. <strong>Gujarat is a dry state</strong> — alcohol is prohibited; foreign visitors and out-of-state Indians can obtain a permit through licensed hotels, but plan on not drinking. Craft buying is where the money goes, and buying at the loom or the workshop is both cheaper and better for the maker.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">The trap roster</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Booking Rann Utsav through a reseller</strong> at a markup — use the official Gujarat Tourism site. <strong>Arriving on a new moon</strong> and wondering what the fuss was. <strong>Coming in September</strong> when the Rann is underwater. <strong>Day-tripping Dholavira.</strong> <strong>"Handicraft emporiums" on the Bhuj road</strong> selling machine embroidery from Surat as Kutchi work — real hand embroidery has irregular reverse stitching and takes months; if the price implies days, it was days. <strong>Foreign nationals assuming the permit is available at the checkpost</strong> — it often is not. And the quiet one: <strong>photographing bhunga interiors and the women in them without asking</strong>, which happens constantly and is resented.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Etiquette that matters</div>
+        <div class="card-body" style="line-height: 1.7;">Craft villages are <strong>homes</strong>, not showrooms — greet, sit, accept tea, ask before entering or photographing, and buy something if you have taken up an hour. Ask before photographing women in traditional dress; the answer is often yes, and the asking is the point. Dress modestly; this is conservative, largely Muslim and Jain, and dry. <strong>Do not haggle hard with an embroiderer</strong> — you are negotiating against months of eyesight. On the salt: no littering, no driving off the marked area, and no bonfires. Near the border: ID always, no photography of BSF posts, and follow the checkpost's instructions exactly.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">05</span><h2 class="stitle">Food guide</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">Must eat · must drink</div>
+        <div class="card-body" style="line-height: 1.7;">Kutchi food is distinct from mainstream Gujarati — less sweet, more millet, more dairy. <strong>Bajra rotla with white butter, jaggery and garlic chutney</strong> — the region's signature meal and best eaten in a village home. <strong>Kutchi dabeli</strong> (the local potato-bun street food, invented in Mandvi and now nationwide). <strong>Khichdi-kadhi</strong>. <strong>Bhungra bateta</strong> and <strong>gathiya</strong>. <strong>Mawa</strong> and <strong>Kutchi pak</strong> for sweets. Drink <strong>chaas</strong> (buttermilk) constantly, and try <strong>Mandvi's khajur</strong> (dates) in season. <strong>Gujarat is dry</strong>: there is no beer, and the tea is excellent.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Where · vegetarian · protocol</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Where:</strong> the best food in this chapter is in <strong>homestays</strong> — Hodka's Shaam-e-Sarhad and the village stays serve Kutchi home cooking that no restaurant matches. In Bhuj: Hotel Prince's restaurant, Toral, and the street dabeli carts near the bus stand. Rann Utsav's buffets are large and unremarkable. <strong>Vegetarian:</strong> overwhelmingly the norm and excellent; Jain food (no root vegetables) is widely available. <strong>Non-vegetarian</strong> exists in Muslim Kutchi cooking but is limited outside homes. <strong>Protocol:</strong> eat with your hands; rotla is torn, not cut; accept the second helping once. And carry water on every drive — distances are long and shops are rare.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">06</span><h2 class="stitle">Shopping by budget</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th style="width: 120px;">Band</th><th>Buy this</th><th>Where</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Under ₹2,000</strong></td><td>Copper bells from Nirona (tuned by ear, no solder), lacquer-turned wooden spoons and rolling pins, small mirror-work pouches, Kutchi leather sandals, bandhani dupattas</td><td>Nirona, Bhujodi, village doorsteps</td></tr>
+        <tr><td><strong>Under ₹8,000</strong></td><td><strong>Ajrakh</strong> stoles and yardage from Ajrakhpur (natural indigo, 16 processes), <strong>Bhujodi wool shawls</strong> from the loom, rabari-embroidered cushion covers, tie-dye bandhani saris</td><td>Ajrakhpur, Bhujodi</td></tr>
+        <tr><td><strong>Under ₹30,000</strong></td><td><strong>Hand-embroidered wall panels and cholis</strong> — suf, khaarek or pakko work, months of labour, GI-protected Kutch embroidery. Also fine Ajrakh double-sided pieces and heavy silver Rabari jewellery</td><td>Shrujan, Kala Raksha, Khamir, village collectives</td></tr>
+        <tr><td><strong>Under ₹1,00,000+</strong></td><td><strong>Rogan art</strong> from the Khatri family at Nirona — one of the rarest living art forms on earth, held in museums and given as state gifts. Also heirloom-grade embroidered torans and dowry textiles</td><td>Nirona (Khatri family), curated collectives</td></tr>
+        <tr><td><strong>The rule</strong></td><td>Buy at the workshop, not the emporium. Ask who made it and how long it took; a genuine maker will tell you in weeks. Machine embroidery from Surat is sold across Kutch as Kutchi work</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <p style="font-family: var(--font-body); font-size: 12.5px; color: var(--color-neutral-700); margin: var(--space-2) 0 0;">This is the best craft shopping in India, and the only chapter in Vol. II where the shopping is a legitimate reason to make the trip. Organisations like Khamir, Shrujan and Kala Raksha exist precisely to keep the margin with the artisan — start there.</p>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">07</span><h2 class="stitle">Photography guide</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">Light table</div>
+        <div class="card-body" style="line-height: 1.7;">The Rann is a <strong>white, featureless, five-stop-bright surface</strong> — meter for the highlights or everything blows out, and expect autofocus to hunt because there is nothing to focus on. <strong>The icons:</strong> the salt at sunset with a single figure for scale; the full moon over the flat at 10pm (tripod, 8–20 s, and the salt reads almost blue); Kalo Dungar's panorama at last light; Rogan art being drawn in Nirona; a bhunga interior's mirror-work with one window of light; flamingos in the Little Rann; the Dholavira causeway at dawn. <strong>Kit:</strong> a wide for the emptiness, a portrait lens for the craftspeople (with permission), a polariser, and <strong>a blower and sealed bags — salt dust is corrosive and gets everywhere.</strong> Clean gear the same night.</div>
+      </div>
+      <div class="card blueprint keep" style="border-color: var(--color-accent-700);">
+        <div class="card-kicker">Drone law — border zone</div>
+        <div class="card-body" style="line-height: 1.7;">The Great Rann is an <strong>international border area under BSF control</strong>, and drone flying there is prohibited for tourists — expect confiscation at the checkpost and a security proceeding rather than a fine. Dholavira is an ASI/UNESCO site requiring written permission that is not given to visitors, and the Wild Ass Sanctuary and Little Rann are protected areas where flight is banned. DGCA Digital Sky shows red zones across the northern district. <strong>There is no tourist route to legal drone footage of the White Rann.</strong> Also: do not photograph BSF posts, vehicles or personnel from the ground.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">08</span><h2 class="stitle">Romance guide</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">The classics, done right</div>
+        <div class="card-body" style="line-height: 1.7;">The full moon on the salt, fifteen minutes' walk from anyone else, with no horizon in any direction — there is nothing else like it in this book. Kalo Dungar at sunset with the Rann going pink below. A bhunga homestay with a mirror-work ceiling and an oil lamp. Mandvi beach at dusk with the dhows in silhouette. <strong>Proposal spots:</strong> the salt flat under the full moon, unquestionably — it is the single most cinematic setting in Vol. II and it is free; or Kalo Dungar's edge at last light; or the Dholavira causeway at sunrise with water either side.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Worth the splurge · skip</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Splurge:</strong> a full-moon-night Rann Utsav tent if you want comfort with the moon (₹15,000–30,000); or better, a <strong>good village homestay plus a private car and guide</strong> for the same money, which buys a far more interesting three days; a Rogan art piece. <strong>Skip:</strong> "romantic dinner in the Rann" packages with buffet tables on the salt; camel-cart rides sold at the tent city; anything that keeps you inside the festival compound. The Rann's romance is emptiness, and emptiness is not a product Rann Utsav can sell you.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">09</span><h2 class="stitle">Weather &amp; contingency plans</h2></div>
+    <p style="font-family: var(--font-body); font-size: 14px; line-height: 1.6; max-width: 76ch; margin: 0 0 var(--space-4);">Winter (Nov–Feb): 10–28°C by day and <strong>genuinely cold at night on the salt — 5–8°C with wind, and the flat has no shelter whatsoever</strong>. This is the only season. Spring (Mar): 20–36°C, the Rann still walkable early in the month. Summer (Apr–Jun): 30–46°C, brutal, and the salt becomes a reflector oven. Monsoon (Jul–Oct): the Rann floods and simply is not there; the villages are green and the crafts continue, so a craft-focused trip still works, but the headline attraction is under water. <strong>Contingency rule: book the full moon, pack a real jacket, and have Dholavira as your weather-proof alternative.</strong></p>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">Bad-conditions circuit</div>
+        <div class="card-body" style="line-height: 1.7;">The crafts are entirely weatherproof: Ajrakhpur's dyeing yards, Bhujodi's looms, Nirona's three workshops, and the Shrujan and Kala Raksha museums, which are among the best-curated craft museums in India. Add Bhuj's palaces and the Kutch Museum. A full day of workshops beats a mediocre Rann visit, and most visitors under-allocate to it.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">If it's closed / cancelled</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Rann permit refused or area closed</strong> (occasional, security-driven) → Kalo Dungar still gives you the view; the Little Rann is unaffected. <strong>Foreign national and no advance permit</strong> → your hotel in Bhuj can sometimes expedite it, but assume a day's delay. <strong>Rann Utsav sold out</strong> → village homestays at Hodka and Ludiya, which are better anyway. <strong>Wrong moon phase</strong> → do the Rann at sunset, and reallocate a night to Dholavira. <strong>Flight cancelled (Bhuj has few)</strong> → the Gandhidham/Bhuj trains and the Ahmedabad road (6–7 h) are the fallbacks.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">10</span><h2 class="stitle">The 25 mistakes tourists make</h2></div>
+    <ol class="mistakes">
+      <li>Booking a new-moon date.</li>
+      <li>Coming between July and October, when the Rann is a lake.</li>
+      <li>Assuming there's nothing to do but the salt flat.</li>
+      <li>Foreign nationals expecting the permit at the checkpost.</li>
+      <li>Forgetting photo ID for the permit.</li>
+      <li>Booking Rann Utsav through a reseller.</li>
+      <li>Staying only in the tent city and never entering a village.</li>
+      <li>Skipping Nirona and Rogan art.</li>
+      <li>Buying "Kutchi embroidery" that was machine-made in Surat.</li>
+      <li>Haggling hard with an embroiderer over ₹300.</li>
+      <li>Photographing women and bhunga interiors without asking.</li>
+      <li>Treating a craft village as a shop rather than a home.</li>
+      <li>Day-tripping Dholavira from Bhuj.</li>
+      <li>Skipping Dholavira entirely — a 4,500-year-old UNESCO city.</li>
+      <li>Not packing a jacket for a winter night on the salt.</li>
+      <li>Trying to see the Rann and the Little Rann on one trip without the days for it.</li>
+      <li>Expecting alcohol in a dry state.</li>
+      <li>Relying on public transport to reach the villages.</li>
+      <li>Driving on the salt outside the permitted area.</li>
+      <li>Bringing a drone to a BSF-controlled border zone.</li>
+      <li>Photographing a BSF post.</li>
+      <li>Leaving litter or lighting fires on the flat.</li>
+      <li>Visiting the Rann only at sunset and leaving before the moon rises.</li>
+      <li>Not cleaning salt dust off camera gear the same night.</li>
+      <li>Missing Mandvi's dhow yard, which is free and remarkable.</li>
+    </ol>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">11</span><h2 class="stitle">Safety file</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">Threat model</div>
+        <div class="card-body" style="line-height: 1.7;">Kutch is one of the safest and most hospitable regions in India, with negligible crime against visitors. The risks are <strong>environmental and logistical</strong>: cold and exposure on the salt at night, heat and dehydration by day, long empty drives with no fuel or phone signal, and <strong>disorientation on the flat</strong> — there are no landmarks, and people genuinely lose their bearings after dark; stay within sight of vehicles or go with someone who knows it. Border-area rules are real and enforced. Kutch is also a <strong>seismically active zone</strong> (the 2001 earthquake killed tens of thousands here). <strong>Women travellers:</strong> comfortable and low-hassle by Indian standards; village homestays are family-run and welcoming.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Emergency card</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>112</strong> emergency · <strong>1364</strong> Gujarat tourist helpline. <strong>GK General Hospital, Bhuj</strong> is the region's main facility; Adipur/Gandhidham has private hospitals. Anything major means Ahmedabad, 6–7 hours. Carry water, warm layers, ORS, SPF 50 and a torch. Tell your homestay your route each day. Keep ID and the permit on you north of Bhirandiyara. Fuel up in Bhuj and again at Khavda if going far north — the gaps are long.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">12</span><h2 class="stitle">Digital kit</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>App / site</th><th>Job</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>rannutsav.com / Gujarat Tourism</td><td>Tent city booking &amp; dates</td><td>The official portals — resellers charge a markup</td></tr>
+        <tr><td>Lunar calendar</td><td>Full-moon dates</td><td>The single most important planning tool in this chapter</td></tr>
+        <tr><td>Khamir, Shrujan, Kala Raksha</td><td>Artisan-direct crafts</td><td>Where to buy so the maker gets paid</td></tr>
+        <tr><td>Google Maps offline (whole Kutch)</td><td>Navigation</td><td>Signal fails north of Khavda and on the Dholavira road</td></tr>
+        <tr><td>Bhuj SP office / hotel</td><td>Foreign-national permits</td><td>Arrange in advance, not on arrival</td></tr>
+        <tr><td>DGCA Digital Sky</td><td>Drone zones</td><td>Northern Kutch is red</td></tr>
+        <tr><td>IMD Bhuj</td><td>Weather &amp; Rann flooding</td><td>Confirms whether the flat is dry</td></tr>
+        <tr><td>Gujarat liquor permit portal</td><td>If you need it</td><td>Dry state; permits via licensed hotels only</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">13</span><h2 class="stitle">Budget from Mumbai</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>Line item — couple, 4 days</th><th>Comfortable (homestay + car)</th><th>Premium (Rann Utsav tent)</th></tr></thead>
+      <tbody>
+        <tr><td>Return flights BOM–BHJ × 2</td><td>₹16,000–34,000</td><td>₹26,000–44,000</td></tr>
+        <tr><td>Stay, 3 nights</td><td>₹7,000–18,000</td><td>₹40,000–95,000</td></tr>
+        <tr><td>Car + driver, 4 days</td><td>₹10,000–16,000</td><td>₹18,000–28,000</td></tr>
+        <tr><td>Permits &amp; entries (Rann, Dholavira, museums)</td><td>₹1,000–2,000</td><td>₹2,000–3,500</td></tr>
+        <tr><td>Food (largely included in homestays)</td><td>₹4,000–8,000</td><td>Included + ₹6,000</td></tr>
+        <tr><td>Guide (2 days, craft villages)</td><td>₹4,000–7,000</td><td>₹8,000–12,000</td></tr>
+        <tr><td><strong>Total (ex-shopping)</strong></td><td><strong>≈ ₹42,000–82,000</strong></td><td><strong>≈ ₹1.0–1.9 lakh</strong></td></tr>
+      </tbody>
+    </table>
+    <p style="font-family: var(--font-body); font-size: 12.5px; color: var(--color-neutral-700); margin: var(--space-2) 0 0;">Shopping is excluded and here it deserves its own line — a serious Ajrakh and embroidery haul can add ₹20,000–1,00,000, and unlike most souvenir spending in this book, it is money going almost directly to the person who made the thing.</p>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">14</span><h2 class="stitle">Final scorecard</h2></div>
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); margin-bottom: var(--space-4);">
+      <div class="card blueprint score"><div class="card-kicker">Overall</div><div class="scoren">8.5<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Food</div><div class="scoren">7<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">History</div><div class="scoren">8.5<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Shopping</div><div class="scoren">9.5<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Nightlife</div><div class="scoren">1<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Nature</div><div class="scoren">8<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Hidden gem</div><div class="scoren">9<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Ease of travel</div><div class="scoren">5.5<small>/10</small></div></div>
+    </div>
+    <div class="card blueprint keep">
+      <div class="card-kicker">Verdict</div>
+      <div class="card-body" style="line-height: 1.7;"><strong>Ideal duration:</strong> 4 days, planned around a full moon; 6 if you're adding Dholavira and the Little Rann properly. <strong>Would we revisit?</strong> Yes — for the crafts, which are inexhaustible, more than for the salt, which is a single perfect night. One of Vol. II's two best hidden gems and its second-best shopping, and the chapter where the right decision (a village homestay over the tent city) is also the cheaper one.</div>
+    </div>
+  </div>
+</doc-page>
+</x-dc>
+</body>
+</html>

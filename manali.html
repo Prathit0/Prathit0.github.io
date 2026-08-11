@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<div style="position:sticky;top:0;z-index:99;display:flex;gap:14px;align-items:center;justify-content:space-between;padding:13px 20px;background:linear-gradient(115deg,#2a0f3d 0%,#4c1fb0 55%,#7b3ff2 100%);color:#fff;font:800 11px/1 Archivo,Helvetica,sans-serif;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 6px 24px rgba(42,15,61,.28);">
+<a href="india.html" style="color:#fff;text-decoration:none;background:rgba(255,255,255,.16);padding:9px 14px;border-radius:999px;backdrop-filter:blur(6px);">&#8592; India LIVE</a>
+<span style="background:linear-gradient(115deg,#ffb03a,#ff7a3d 55%,#ff3d2e);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:900;letter-spacing:.14em;">The Traveller's Atlas</span>
+<a href="contents.html" style="color:#fff;text-decoration:none;background:rgba(255,255,255,.16);padding:9px 14px;border-radius:999px;backdrop-filter:blur(6px);">Contents</a>
+</div>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/industry-538b43af-66f3-4b59-a996-aa8df05d5c72/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="atlas-skin.css">
+  <script src="_ds/industry-538b43af-66f3-4b59-a996-aa8df05d5c72/_ds_bundle.js"></script>
+  <script src="./doc-page.js"></script>
+  <script>
+    window.atlasImg = function (el) {
+      var l = (el.dataset.alts || '').split('|').filter(Boolean);
+      if (l.length) { el.dataset.alts = l.slice(1).join('|'); el.src = 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(l[0]) + '?width=1400'; }
+      else { el.style.display = 'none'; el.parentElement.style.background = 'linear-gradient(115deg,#ff3d2e,#ff7a3d 48%,#ffb03a)'; el.parentElement.style.minHeight = '340px'; el.parentElement.style.borderRadius = '22px'; }
+    };
+  </script>
+  <style>
+    doc-page:not(:defined) { visibility: hidden; }
+    a { color: var(--color-accent-700); text-decoration: none; }
+    a:hover { color: var(--color-accent-600); text-decoration: underline; }
+    .sec { break-before: page; }
+    .keep { break-inside: avoid; }
+    .shead { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4); background: var(--color-accent-900); padding: var(--space-2) var(--space-3); }
+    .snum { font-family: var(--font-heading); font-size: 15px; font-weight: 600; border: 1px solid var(--color-accent-400); color: var(--color-accent-100); padding: 4px 10px; }
+    .stitle { font-family: var(--font-heading); font-size: 34px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin: 0; color: var(--color-neutral-100); }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+    .score { text-align: center; padding: var(--space-3); background: var(--color-accent-100); }
+    .scoren { font-family: var(--font-heading); font-size: 34px; font-weight: 600; }
+    .scoren small { font-size: 16px; color: var(--color-neutral-600); }
+    .stat { padding: var(--space-3); background: var(--color-accent-100); }
+    .statv { font-family: var(--font-heading); font-size: 22px; font-weight: 600; }
+    .mistakes { font-family: var(--font-body); font-size: 13px; line-height: 1.75; columns: 2; column-gap: var(--space-6); padding-left: 18px; margin: 0; }
+  </style>
+</helmet>
+<doc-page margin="0.85in">
+  <div slot="footer" style="display: flex; justify-content: space-between; font-family: var(--font-heading); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-neutral-600); padding: 0 0.85in 0.35in;">
+    <span>The Traveller's Atlas · Vol. II</span><span>I-04 · Manali &amp; Parvati Valley</span>
+  </div>
+  <div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--color-neutral-400); padding-bottom: var(--space-2); margin-bottom: calc(var(--space-4) * 1.25);">
+    <span style="font-family: var(--font-heading); font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--color-accent-700);">Vol. II — The India Book · Chapter I-04</span>
+    <a href="contents.html" style="font-family: var(--font-heading); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;">← Contents</a>
+  </div>
+  <h1 style="font-family: var(--font-heading); font-weight: 600; font-size: 58px; line-height: 0.95; text-transform: uppercase; margin: 0 0 var(--space-2);">Manali &amp; Parvati Valley</h1>
+  <p style="font-family: var(--font-body); font-size: 16px; line-height: 1.6; color: var(--color-neutral-800); max-width: 70ch; margin: 0 0 calc(var(--space-4) * 1.25);">India's most-visited mountain town and, ten kilometres away, one of its most atmospheric valleys. Manali is honeymoon buses, adventure operators and a deodar-shaded old village that still works; the Parvati — Kasol, Malana, Tosh, Kheerganga — is pine, river noise, Israeli cafés and hot springs. Handled badly it is a traffic jam at 2,000 m. Handled well it is the easiest good mountain trip in the country.</p>
+  <figure class="blueprint keep photo" style="position: relative; margin: 0 0 calc(var(--space-4) * 1.25); border: 1px solid var(--color-neutral-400);">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Solang_Valley.jpg?width=1400" data-alts="Manali_Himachal_Pradesh.jpg|Manali.jpg|Rohtang_Pass.jpg" onerror="atlasImg(this)" alt="Solang Valley, Manali" style="display: block; width: 100%; height: 340px; object-fit: cover;">
+    <figcaption style="font-family: var(--font-heading); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-neutral-600); padding: var(--space-2) 0 0;">Fig. 01 — Solang, the meadow that became an adventure park.</figcaption>
+  </figure>
+  <div class="keep" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); margin-bottom: var(--space-4);">
+    <div class="card blueprint stat"><div class="card-kicker">Altitude</div><div class="statv">2,050 m</div><div class="card-meta">Solang 2,560 · Rohtang 3,978 · Kheerganga 2,960</div></div>
+    <div class="card blueprint stat"><div class="card-kicker">Ideal stay</div><div class="statv">5–6 days</div><div class="card-meta">3 Manali + 3 Parvati, or all six in one valley</div></div>
+    <div class="card blueprint stat"><div class="card-kicker">Best months</div><div class="statv">Mar–Jun · Oct–Feb</div><div class="card-meta">Avoid Jul–Aug landslides; Dec–Jan for snow</div></div>
+    <div class="card blueprint stat"><div class="card-kicker">From Mumbai</div><div class="statv">Fly + 2 h drive</div><div class="card-meta">Bhuntar (KUU) or Chandigarh + 8 h · ₹8–16k return</div></div>
+  </div>
+  <p style="font-family: var(--font-body); font-size: 12px; color: var(--color-neutral-600); margin: 0;">Prices researched August 2026. Manali is the one chapter in Vol. II where the main risk to your trip is other tourists — every recommendation below is shaped by that.</p>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">01</span><h2 class="stitle">Must-see attractions</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>Attraction</th><th>Where</th><th>2026 price</th><th>Insider play</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Old Manali &amp; Hadimba Temple</strong></td><td>2–3 km above the bus stand</td><td>Free</td><td>The 1553 cedar-and-stone Hadimba temple in a deodar grove is the real thing — go at 7:30am and it's yours. <strong>Old Manali is where to stay</strong>: stone-and-slate guesthouses, cafés, orchards, and none of Mall Road.</td></tr>
+        <tr><td><strong>Solang Valley</strong></td><td>13 km N</td><td>Ropeway ₹700–900; activities ₹500–2,500</td><td>A meadow that has become a fairground of zorbing, paragliding and quad bikes. <strong>Go early or walk 20 minutes uphill past the stalls</strong> — the meadow above the operators is still beautiful and empty.</td></tr>
+        <tr><td><strong>Atal Tunnel &amp; Sissu</strong></td><td>25 km N</td><td>Free (toll-free)</td><td>The 9.02 km tunnel under Rohtang put Lahaul 90 minutes from Manali and changed the region. <strong>Sissu and Koksar on the far side are the day trip now</strong> — waterfalls, a totally different valley, and none of the Rohtang permit circus.</td></tr>
+        <tr><td><strong>Rohtang Pass</strong></td><td>51 km N, 3,978 m</td><td>Permit ₹550 + ₹50 congestion; NGT-capped daily vehicles</td><td><strong>Requires an online permit obtained days ahead</strong> (rohtangpermits.nic.in), capped by court order, closed Tuesdays for maintenance. Honestly: since the tunnel opened, Rohtang is a nostalgia trip. Sissu is better and needs no permit.</td></tr>
+        <tr><td><strong>Kasol &amp; the Parvati river</strong></td><td>75 km SE of Manali</td><td>Free</td><td>The valley's café hub. Kasol itself is small and busy — <strong>stay in Chalal (20-min walk across the river, no road) or Katagla</strong> and use Kasol for dinner.</td></tr>
+        <tr><td><strong>Kheerganga trek</strong></td><td>From Barshaini, 12 km round</td><td>Free; camps ₹800–1,500</td><td>4–5 hours up through pine forest to a meadow with natural hot springs at 2,960 m. <strong>Sleep up there</strong> — the day-trippers leave by 3pm and the springs under stars are the point.</td></tr>
+        <tr><td><strong>Tosh &amp; Kalga</strong></td><td>End of the Parvati road</td><td>Free</td><td>Tosh is the village everyone photographs; <strong>Kalga is the one to actually stay in</strong> — a 20-minute walk from the road, apple orchards, no vehicles, wooden houses.</td></tr>
+        <tr><td><strong>Manikaran Sahib</strong></td><td>4 km from Kasol</td><td>Free</td><td>A gurudwara and Shiva temple over boiling sulphur springs where langar rice is cooked in the spring water. Free food, free stay, extraordinary atmosphere. Cover your head; leave shoes outside.</td></tr>
+        <tr><td>Naggar Castle &amp; Roerich Gallery</td><td>22 km S of Manali</td><td>₹30–100</td><td>A 15th-century timber-bonded castle and the estate of the Russian painter Nicholas Roerich, whose Himalayan canvases are worth the detour alone. The quietest good half-day in the valley.</td></tr>
+        <tr><td>Jana Falls &amp; Naggar's villages</td><td>Near Naggar</td><td>Free</td><td>Local trout, apple orchards, and roads where you can still hear the river.</td></tr>
+        <tr><td>Vashisht hot springs</td><td>3 km from Manali</td><td>Free</td><td>Natural sulphur baths in an old village. Free public tanks, separate for men and women; go at 7am.</td></tr>
+        <tr><td>Bijli Mahadev</td><td>Near Kullu, 2,460 m</td><td>Free</td><td>A 3 km climb to a ridge temple with a 60-foot staff that legend says lightning strikes. 360° views over the Kullu and Parvati valleys and almost no tourists.</td></tr>
+      </tbody>
+    </table>
+    <div class="grid2" style="margin-top: var(--space-4);">
+      <div class="card blueprint keep">
+        <div class="card-kicker">The 6-day itinerary that works</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>D1</strong> Arrive Bhuntar → straight to Old Manali; Hadimba at dusk. <strong>D2</strong> Solang early, then the Atal Tunnel to Sissu for the afternoon. <strong>D3</strong> Naggar: castle, Roerich gallery, a slow lunch, back by river road. <strong>D4</strong> Drive to the Parvati (2.5 h); stay Chalal or Kalga. <strong>D5</strong> Barshaini → Kheerganga, sleep at the top. <strong>D6</strong> Down by 11am, Manikaran langar, drive to Bhuntar and out. <strong>Do not</strong> attempt Rohtang and Kheerganga in the same trip unless you have eight days — the permit day is a day.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Where to actually stay</div>
+        <div class="card-body" style="line-height: 1.7;">This chapter lives or dies on this decision. <strong>Old Manali</strong> (₹1,500–4,000): stone guesthouses, cafés, walkable, quiet after 10pm. <strong>Naggar</strong> (₹2,000–6,000): heritage stays in orchards, 40 minutes from the noise, the connoisseur's choice. <strong>Vashisht</strong> (₹1,200–3,000): hot springs, backpackers, great views. <strong>Chalal / Katagla</strong> in the Parvati (₹1,000–2,500): riverside, no road, five minutes from Kasol. <strong>Kalga / Pulga</strong> (₹800–2,000): orchard villages, no vehicles. <strong>Avoid:</strong> Mall Road hotels and the Kullu–Manali highway strip, which is where package tours sleep and where you will spend your evenings in traffic.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">02</span><h2 class="stitle">Experiences</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>Experience</th><th>Cost</th><th>The insider line</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Kheerganga overnight</strong></td><td>₹800–1,500 camp + meals</td><td>The valley's signature. Hot springs at 2,960 m, no vehicles, stars. Carry a torch; the last hour is steep.</td></tr>
+        <tr><td>Paragliding, Solang or Dobhi</td><td>₹1,800–4,500</td><td>Short flights at Solang; the longer Dobhi/Bir-style flights are the real ones. Check the pilot's certification, not the price.</td></tr>
+        <tr><td>Rafting the Beas (Pirdi–Jhiri)</td><td>₹700–1,500, 7–14 km</td><td>Grade II–III, best April–June and September–October. Government-registered operators only; the river is genuinely pushy in melt season.</td></tr>
+        <tr><td>Hampta Pass trek</td><td>₹9,000–15,000, 4–5 days</td><td>The classic crossover: green Kullu on one side, desert Lahaul on the other, in a single day's walk. Mid-June to September.</td></tr>
+        <tr><td>Bhrigu Lake trek</td><td>₹6,000–10,000, 3 days</td><td>A high alpine lake at 4,235 m reachable in a weekend — the best short trek from Manali.</td></tr>
+        <tr><td>Malana village</td><td>Free; guide ₹800–1,500</td><td>An ancient self-governing village with its own polity and strict rules about outsiders touching people, walls and temple property. <strong>Go respectfully or don't go</strong> — and understand it is not a "trip" destination.</td></tr>
+        <tr><td>Skiing / snow at Solang</td><td>₹1,000–3,000</td><td>January–February. Beginner terrain and a lot of rented snow suits; Gulmarg and Auli are the serious mountains.</td></tr>
+        <tr><td>Apple-orchard homestay, Naggar</td><td>₹2,000–5,000</td><td>September–October harvest. The valley's best food and its most unhurried version.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">03</span><h2 class="stitle">Transportation</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>Mode</th><th>2026 fare</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Fly to Bhuntar (KUU)</strong></td><td>₹6,000–12,000 one way from Mumbai via Delhi</td><td>Tiny airport, weather-dependent, frequently cancelled. Fine when it works; never book it with a tight onward connection.</td></tr>
+        <tr><td><strong>Fly to Chandigarh + drive</strong></td><td>₹4,000–8,000 + 8 h road</td><td>The reliable option. Volvo buses and taxis leave Chandigarh through the day.</td></tr>
+        <tr><td><strong>Delhi–Manali Volvo (HRTC/HPTDC)</strong></td><td>₹1,200–2,200, 12–14 h overnight</td><td>The classic. Book HRTC's own site rather than aggregators; the government buses are better maintained than the private ones.</td></tr>
+        <tr><td>Local taxi (union)</td><td>Solang return ₹1,500–2,500; Sissu ₹3,500–5,000; Manali–Kasol ₹4,000–5,500</td><td>Union rates, printed card at the stand. No Uber/Ola.</td></tr>
+        <tr><td>Scooter / bike rental</td><td>₹700–1,500/day</td><td>Great for Naggar and the river road. <strong>Helmet, licence and papers get checked</strong>, and Himachal enforces it.</td></tr>
+        <tr><td>Local bus</td><td>₹30–200</td><td>HRTC buses run everywhere including Kasol and Barshaini. Cheap, frequent, and the fastest way to feel like you're actually here.</td></tr>
+        <tr><td>Rohtang permit</td><td>₹550 + ₹50, online only</td><td>Daily cap by NGT order, closed Tuesdays. Apply 3–5 days ahead; permits sell out in season.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">04</span><h2 class="stitle">Traveller's secrets</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">Free, actually free</div>
+        <div class="card-body" style="line-height: 1.7;">The Vashisht public hot-spring tanks. Hadimba at dawn. The Chalal river walk. Manikaran's langar — free food and free beds at a gurudwara over boiling springs, and one of the most generous institutions in India. The Old Manali–Goshal orchard path. Bijli Mahadev's ridge. The Beas riverbank anywhere above the town. And the whole Parvati valley, which charges nothing for the only thing it's famous for: sitting by a river in a pine forest doing nothing.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Money mechanics</div>
+        <div class="card-body" style="line-height: 1.7;">Cards and UPI work in Manali and Kasol; carry cash for villages, trek camps, buses and Kheerganga. ATMs in Manali, Kullu, Bhuntar and Kasol. <strong>Prices swing violently by season</strong>: an Old Manali room is ₹1,200 in September and ₹5,000 on a December long weekend. <strong>Book nothing for a long weekend</strong> — Diwali, Christmas–New Year and the May–June school break turn the Kullu highway into a 6-hour crawl and triple every rate. September–October and March are the value windows and also the prettiest.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">The trap roster</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Mall Road package hotels.</strong> <strong>"Snow point" taxi deals</strong> in winter that drive you to a slush patch with rented boots. <strong>Solang's activity touts</strong> quoting per-person then per-item. <strong>Rohtang without a permit</strong> (you will be turned back at Gulaba). <strong>Rented gear and quad bikes with no insurance.</strong> <strong>Charas.</strong> The Parvati's cannabis economy is real, it is illegal, and possession carries serious jail time under the NDPS Act — police checks on the Kasol road are routine and non-negotiable. <strong>And the biggest one: the "Manali–Leh in 2 days" bike deal</strong> sold in Old Manali, which is the altitude-sickness pipeline described in chapter I-01.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Etiquette that matters</div>
+        <div class="card-body" style="line-height: 1.7;">In <strong>Malana</strong>, do not touch villagers, walls, or temple structures without permission — the rules are posted, they are ancient, and they are not a performance. Cover your head at Manikaran and Hadimba. Ask before photographing local women, especially in the Parvati villages. Take your rubbish off the Kheerganga trail; the meadow's carrying capacity is already exceeded. <strong>Don't fly a drone over villages or temples.</strong> And a broader one: this valley's residents live alongside a very large tourist economy — treating a village as a backdrop rather than a place is the most common visible discourtesy here.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">05</span><h2 class="stitle">Food guide</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">Must eat · must drink</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Siddu</strong> — steamed stuffed wheat bread with ghee, Himachal's great regional dish and criminally under-served to tourists; ask a homestay. <strong>Dham</strong>, the Himachali festive thali served on leaf plates. <strong>Trout</strong> from the Beas and its farms (Kullu's is excellent, grilled with butter). <strong>Babru</strong>, <strong>madra</strong>, <strong>chana madra</strong>. In Old Manali and Kasol: the Israeli-café inheritance means genuinely good <strong>shakshuka, hummus and pita</strong>, plus wood-fired pizza and endless banana pancakes. Drink <strong>local apple cider</strong>, <strong>sea-buckthorn</strong>, and Himachali <strong>rhododendron squash</strong> in spring.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Where · vegetarian · protocol</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Where:</strong> Old Manali's café strip (Café 1947 for the riverside, the German bakeries for breakfast), Johnson's Café for trout, Drifters' and Evergreen in Kasol, and — the best meal in the chapter — <strong>langar at Manikaran Sahib</strong>, cooked in the hot spring, free, served to everyone. <strong>Vegetarian:</strong> effortless; Himachali cuisine is largely vegetarian and every café caters. <strong>Vegan</strong> is easy in the Parvati and harder in a Himachali home, where ghee and curd are structural. <strong>Protocol:</strong> at a dham, eat with your hands, sit on the floor, and don't rush; at langar, cover your head and help clear plates if you can.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">06</span><h2 class="stitle">Shopping by budget</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th style="width: 120px;">Band</th><th>Buy this</th><th>Where</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Under ₹1,500</strong></td><td>Himachali apple products (cider, jam, dried), rajma from the valleys, walnuts, sea-buckthorn juice, a Kullu topi</td><td>Bhuttico outlets, Manali market</td></tr>
+        <tr><td><strong>Under ₹5,000</strong></td><td><strong>Kullu shawl</strong> — geometric-bordered, GI-tagged, handwoven. Buy from the Bhuttico cooperative or a registered weaver, not a highway shop</td><td>Bhuttico (Kullu), Shawl weaving centres</td></tr>
+        <tr><td><strong>Under ₹12,000</strong></td><td>Pure pashmina-blend and angora shawls, hand-knitted woollens, Kinnauri-pattern stoles, silver tribal jewellery</td><td>Kullu, Naggar</td></tr>
+        <tr><td><strong>Under ₹30,000</strong></td><td>Heavy handloom blankets and pattu, antique-style Himachali woodwork, Roerich gallery prints</td><td>Naggar, Kullu weaving units</td></tr>
+        <tr><td><strong>Skip</strong></td><td>"Pashmina" on Mall Road at ₹800, mass-produced "Tibetan" trinkets, anything an adventure-gear shop sells as branded</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">07</span><h2 class="stitle">Photography guide</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">Light table</div>
+        <div class="card-body" style="line-height: 1.7;">This is a <strong>forest-and-river</strong> chapter, not a big-landscape one — the light that works is soft: early morning mist in the deodars, overcast afternoons, and the hour after rain. <strong>The icons:</strong> Hadimba's pagoda roof through cedar trunks at 7am; the Beas in long exposure from the Old Manali bridge; Solang's meadow before the stalls open; Sissu's waterfall with Lahaul's bare rock behind; Kheerganga's meadow at first light with steam off the springs; apple orchards at Naggar in late September. <strong>Kit:</strong> a fast wide for forests, an ND filter for river silk, and rain protection from July to September. Golden hour is short — the ridges cut the sun early.</div>
+      </div>
+      <div class="card blueprint keep" style="border-color: var(--color-accent-700);">
+        <div class="card-kicker">Drone law</div>
+        <div class="card-body" style="line-height: 1.7;">Legal in principle under DGCA rules — register, fly under 120 m, visual line of sight, no flying over crowds — and Himachal has no blanket ban. <strong>In practice, restraint is the rule here:</strong> Manali, Solang, Kasol and Kheerganga are dense with people, and flying over villages, temples, Malana or the Manikaran gurudwara will (rightly) get you stopped. The Atal Tunnel portals and any military/border installation in Lahaul are off-limits. Check DGCA Digital Sky for your exact spot, ask the village, and use it for the empty upper valleys rather than the busy meadows.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">08</span><h2 class="stitle">Romance guide</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">The classics, done right</div>
+        <div class="card-body" style="line-height: 1.7;">A stone cottage in Naggar with an orchard outside and nothing scheduled. The Kheerganga hot springs at 10pm under a full sky. Chalal's riverbank with the Parvati loud enough to drown conversation. Snow falling on Old Manali in January with a bukhari going. A Sissu picnic on the Lahaul side, where the landscape changes completely twenty minutes from your hotel. <strong>Proposal spots:</strong> the Kheerganga meadow at dawn; the Naggar castle terrace looking down the Kullu valley; Bijli Mahadev's ridge after the climb; or the deodar grove at Hadimba, early, when it's empty and 500 years old.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Worth the splurge · skip</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Splurge:</strong> a heritage or orchard property at Naggar (₹6,000–15,000 — a completely different trip from the same money spent in Manali town); a private car for the Parvati leg; a guided Hampta or Bhrigu trek with a good outfit. <strong>Skip:</strong> "honeymoon package" hotels on the highway with a rose-petal photo and a Rohtang permit thrown in; Solang's activity bundles; and the Mall Road experience generally — the romance in this chapter is entirely in the villages and the forest, and none of it is sold as a package.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">09</span><h2 class="stitle">Weather &amp; contingency plans</h2></div>
+    <p style="font-family: var(--font-body); font-size: 14px; line-height: 1.6; max-width: 76ch; margin: 0 0 var(--space-4);">Spring (Mar–Apr): 10–22°C, blossom, occasional snow up top — the sweet spot. Summer (May–Jun): 15–28°C and India's peak domestic crowd. <strong>Monsoon (Jul–Sep): the serious caveat</strong> — Himachal's mountain roads see landslides, road closures and flash floods every year, and the Kullu–Manali highway has been cut repeatedly. Autumn (Oct–Nov): clear, gold, cheap, the connoisseur's window. Winter (Dec–Feb): −2 to 12°C, snow from late December, and Rohtang shut. <strong>Contingency rule: never travel this valley in monsoon without a spare day and a flexible booking, and check road status the morning you drive.</strong></p>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">Rain-day circuit</div>
+        <div class="card-body" style="line-height: 1.7;">The Roerich Gallery and Naggar Castle, the Himalayan Nyingmapa monastery in Manali, Vashisht's covered hot tanks (better in rain), a long café afternoon in Old Manali, the Manikaran gurudwara's steaming courtyard, and the Bhuttico weaving units in Kullu where you can watch the shawls being made.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">If it's closed / cancelled</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Rohtang permit unavailable</strong> → Atal Tunnel to Sissu, which is better and free. <strong>Highway landslide</strong> → wait; do not attempt night driving around a closure. <strong>Bhuntar flight cancelled</strong> → the Chandigarh road is the always-available fallback; keep 10 hours in hand. <strong>Kheerganga in bad weather</strong> → don't; the trail is slick and the descent is where people get hurt. Swap to Chalal, Rasol or Naggar. <strong>Everything full on a long weekend</strong> → move to Naggar, Jibhi or Tirthan, an hour away and a different world.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">10</span><h2 class="stitle">The 25 mistakes tourists make</h2></div>
+    <ol class="mistakes">
+      <li>Staying on Mall Road instead of Old Manali or Naggar.</li>
+      <li>Coming on a long weekend and spending it in traffic.</li>
+      <li>Assuming Rohtang can be done on a whim — it needs an online permit, days ahead.</li>
+      <li>Going to Rohtang at all now that the tunnel opens Sissu.</li>
+      <li>Visiting Solang at 11am.</li>
+      <li>Buying an activity bundle from a Solang tout.</li>
+      <li>Doing Kheerganga as a day trip and missing the entire point.</li>
+      <li>Trekking Kheerganga in flip-flops.</li>
+      <li>Leaving rubbish on the Kheerganga trail.</li>
+      <li>Treating Malana as a sightseeing stop.</li>
+      <li>Touching walls or people in Malana.</li>
+      <li>Buying charas. It is a serious criminal offence with mandatory jail terms.</li>
+      <li>Booking the Manali–Leh bike trip that starts tomorrow.</li>
+      <li>Riding without a helmet in a state that fines for it.</li>
+      <li>Travelling in July–August without a buffer day.</li>
+      <li>Driving mountain roads after dark.</li>
+      <li>Booking the Bhuntar flight with a tight onward connection.</li>
+      <li>Skipping Naggar and the Roerich gallery.</li>
+      <li>Never eating siddu or dham because no restaurant offers it.</li>
+      <li>Missing the Manikaran langar.</li>
+      <li>Not covering your head at the gurudwara.</li>
+      <li>Buying a ₹800 "pashmina" on Mall Road.</li>
+      <li>Ignoring Bhuttico and the real Kullu shawl weavers.</li>
+      <li>Flying a drone over Kasol or a village temple.</li>
+      <li>Spending five days in Manali town and concluding the mountains are overrated.</li>
+    </ol>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">11</span><h2 class="stitle">Safety file</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">Threat model</div>
+        <div class="card-body" style="line-height: 1.7;">Violent crime is rare; the real risks are <strong>road accidents (the leading cause of tourist deaths here by a wide margin), river drownings, unroped trekking accidents, and monsoon landslides</strong>. The Beas and Parvati look calm and are not — people are swept away every season posing on rocks; the current is glacier-fed and fast. Adventure operators vary enormously in quality: check registration with HP Tourism, look at the gear, and walk away from anything that feels casual. <strong>The Parvati valley has a long record of missing foreign trekkers</strong> — trek with company, tell someone your route, and don't wander off marked trails. <strong>Women travellers:</strong> generally comfortable; usual caution in Kasol's late-night party scene.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Emergency card</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>112</strong> emergency · <strong>1077</strong> district disaster helpline. Hospitals: Mission Hospital and the civil hospital in Manali; <strong>Kullu Regional Hospital</strong> for anything serious; Chandigarh (PGI) for major trauma, 8 hours away. Take insurance covering adventure activities — standard policies exclude paragliding and rafting. Kit: a headtorch, a rain shell, ORS, and grippy shoes, which prevent more injuries in this valley than anything else. Save your guesthouse's number offline; Parvati signal is patchy above Barshaini.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">12</span><h2 class="stitle">Digital kit</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>App / site</th><th>Job</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>rohtangpermits.nic.in</td><td>Rohtang permit</td><td>The only legitimate source; apply 3–5 days ahead</td></tr>
+        <tr><td>HRTC online (hrtchp.com)</td><td>Volvo &amp; local buses</td><td>Better vehicles than the private aggregators</td></tr>
+        <tr><td>HP Tourism (HPTDC)</td><td>Hotels &amp; road status</td><td>Government hotels are the reliable fallback in peak weeks</td></tr>
+        <tr><td>Google Maps offline</td><td>Navigation</td><td>Parvati signal dies above Barshaini</td></tr>
+        <tr><td>Windy / IMD Shimla</td><td>Weather</td><td>Monsoon landslide and cloudburst warnings</td></tr>
+        <tr><td>AllTrails / Wikiloc</td><td>Trek routes</td><td>Download Kheerganga, Hampta and Bhrigu tracks before you go</td></tr>
+        <tr><td>DGCA Digital Sky</td><td>Drone zones</td><td>Check before flying anywhere near Lahaul</td></tr>
+        <tr><td>Bhuttico</td><td>Real Kullu shawls</td><td>The cooperative's own outlets, not the highway shops</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">13</span><h2 class="stitle">Budget from Mumbai</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>Line item — couple, 6 days</th><th>Comfortable (guesthouses)</th><th>Premium (heritage + Naggar)</th></tr></thead>
+      <tbody>
+        <tr><td>Flights BOM–Bhuntar / Chandigarh × 2</td><td>₹14,000–26,000</td><td>₹24,000–36,000</td></tr>
+        <tr><td>Ground transfers + local taxis</td><td>₹12,000–18,000</td><td>₹25,000–35,000</td></tr>
+        <tr><td>Stay, 5 nights</td><td>₹9,000–18,000</td><td>₹35,000–75,000</td></tr>
+        <tr><td>Food</td><td>₹8,000–13,000</td><td>₹18,000–30,000</td></tr>
+        <tr><td>Activities (rafting, paragliding, Kheerganga)</td><td>₹6,000–10,000</td><td>₹15,000–28,000</td></tr>
+        <tr><td><strong>Total (ex-shopping)</strong></td><td><strong>≈ ₹50,000–80,000</strong></td><td><strong>≈ ₹1.2–2.0 lakh</strong></td></tr>
+      </tbody>
+    </table>
+    <p style="font-family: var(--font-body); font-size: 12.5px; color: var(--color-neutral-700); margin: var(--space-2) 0 0;">By overnight Volvo from Delhi and staying in Parvati village guesthouses, two people can do this for ₹22,000–30,000 — which is why the valley has been India's backpacking capital for forty years.</p>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">14</span><h2 class="stitle">Final scorecard</h2></div>
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); margin-bottom: var(--space-4);">
+      <div class="card blueprint score"><div class="card-kicker">Overall</div><div class="scoren">7.5<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Food</div><div class="scoren">7<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">History</div><div class="scoren">5.5<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Shopping</div><div class="scoren">6<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Nightlife</div><div class="scoren">6<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Nature</div><div class="scoren">8<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Hidden gem</div><div class="scoren">3<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Ease of travel</div><div class="scoren">8.5<small>/10</small></div></div>
+    </div>
+    <div class="card blueprint keep">
+      <div class="card-kicker">Verdict</div>
+      <div class="card-body" style="line-height: 1.7;"><strong>Ideal duration:</strong> 5–6 days, split between a Manali-side base and the Parvati. <strong>Would we revisit?</strong> Yes — but as a base for the harder trips beyond it (Spiti, Lahaul, Hampta) rather than as a destination in itself. The lowest hidden-gem score in Vol. II and the highest ease score: this is the mountain trip you can book on Thursday for Friday, and the one where every good decision is about avoiding the crowd rather than finding the sight.</div>
+    </div>
+  </div>
+</doc-page>
+</x-dc>
+</body>
+</html>

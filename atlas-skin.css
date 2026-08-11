@@ -1,0 +1,224 @@
+/* Atlas LIVE skin — vibrant Gen-Z layer over the chapter documents */
+:root {
+  --font-heading: 'Archivo', 'Helvetica Neue', Helvetica, sans-serif;
+  --font-body: 'Archivo', 'Helvetica Neue', Helvetica, sans-serif;
+
+  --color-bg: #fbf7f2;
+  --color-surface: #ffffff;
+  --color-text: #17131a;
+  --color-divider: #17131a;
+
+  --color-accent: #ff3d2e;
+  --color-accent-100: #fff0e8;
+  --color-accent-200: #ffd9c9;
+  --color-accent-300: #ffb59b;
+  --color-accent-400: #ff8f72;
+  --color-accent-500: #ff3d2e;
+  --color-accent-600: #e8241d;
+  --color-accent-700: #c0170f;
+  --color-accent-800: #7a1230;
+  --color-accent-900: #2a0f3d;
+
+  --color-accent-2: #7b3ff2;
+  --color-accent-2-100: #f1ebff;
+  --color-accent-2-500: #7b3ff2;
+  --color-accent-2-700: #4c1fb0;
+  --color-accent-2-900: #2a0f3d;
+
+  --color-neutral-100: #fbf7f2;
+  --color-neutral-200: #f0e9e1;
+  --color-neutral-300: #ded4c9;
+  --color-neutral-400: #c4b8ab;
+  --color-neutral-500: #9b8d80;
+  --color-neutral-600: #6f6259;
+  --color-neutral-700: #4b4139;
+  --color-neutral-800: #2e2721;
+  --color-neutral-900: #17131a;
+
+  --radius-md: 20px;
+  --shadow-sm: 0 2px 10px rgba(23,19,26,.06);
+  --shadow-md: 0 10px 30px rgba(23,19,26,.10);
+  --shadow-lg: 0 24px 60px rgba(23,19,26,.16);
+
+  --grad-hot: linear-gradient(115deg, #ff3d2e 0%, #ff7a3d 48%, #ffb03a 100%);
+  --grad-night: linear-gradient(120deg, #2a0f3d 0%, #4c1fb0 55%, #7b3ff2 100%);
+  --grad-cool: linear-gradient(120deg, #00c2a8 0%, #2bd4c9 60%, #8ef0d8 100%);
+}
+
+body { background: var(--color-bg); }
+doc-page { background: var(--color-bg); }
+
+/* kill the blueprint registration marks + hairline frames */
+i.corner { display: none !important; }
+
+/* headline type gets loud */
+doc-page h1 {
+  font-weight: 900 !important;
+  letter-spacing: -0.035em !important;
+  line-height: 0.88 !important;
+  background: var(--grad-hot);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-bottom: 6px;
+}
+
+/* section bands: rich gradient, rounded, floating */
+doc-page div[style*="var(--color-accent-900)"],
+doc-page .shead {
+  background: var(--grad-night) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--shadow-md);
+  padding: 16px 20px !important;
+  border: none !important;
+}
+doc-page .shead h2, doc-page div[style*="var(--color-accent-900)"] h2 {
+  font-weight: 900 !important;
+  letter-spacing: -0.01em !important;
+  color: #fff !important;
+}
+doc-page .snum,
+doc-page .shead span[style*="border"],
+doc-page div[style*="var(--color-accent-900)"] > span:first-child {
+  border: none !important;
+  background: rgba(255,255,255,.16) !important;
+  color: #fff !important;
+  border-radius: 999px !important;
+  padding: 7px 14px !important;
+  font-weight: 800 !important;
+  backdrop-filter: blur(6px);
+}
+
+/* cards: solid surfaces, soft radius, coloured edge on hover */
+doc-page .card, doc-page .blueprint {
+  background: var(--color-surface) !important;
+  border: 1.5px solid var(--color-neutral-200) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--shadow-sm);
+  padding: 20px !important;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+doc-page .card:hover, doc-page .blueprint:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-accent-300) !important;
+}
+doc-page .card-kicker {
+  font-weight: 800 !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase;
+  font-size: 10.5px !important;
+  color: var(--color-accent-700) !important;
+}
+doc-page .card-title { font-weight: 900 !important; letter-spacing: -0.015em !important; }
+doc-page .card-body { color: var(--color-neutral-800) !important; }
+
+/* the quick-stat + scorecard tiles glow */
+doc-page .stat, doc-page .score,
+doc-page div[style*="var(--color-accent-100)"] {
+  background: var(--grad-hot) !important;
+  border: none !important;
+  border-radius: 20px !important;
+  color: #fff !important;
+  box-shadow: 0 8px 24px rgba(255,61,46,.22);
+}
+doc-page .stat .card-kicker, doc-page .score .card-kicker,
+doc-page div[style*="var(--color-accent-100)"] .card-kicker { color: rgba(255,255,255,.85) !important; }
+doc-page .statv, doc-page .scoren,
+doc-page div[style*="var(--color-accent-100)"] div { color: #fff !important; }
+doc-page .scoren small { color: rgba(255,255,255,.7) !important; }
+doc-page .stat .card-meta, doc-page div[style*="var(--color-accent-100)"] .card-meta { color: rgba(255,255,255,.82) !important; }
+
+/* tables read like an app, not a spec sheet */
+doc-page table.table {
+  border-collapse: separate !important;
+  border-spacing: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-neutral-200);
+}
+doc-page table.table thead th {
+  background: var(--grad-night) !important;
+  color: #fff !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase;
+  font-size: 10.5px !important;
+  border: none !important;
+  padding: 13px 14px !important;
+}
+doc-page table.table td {
+  border: none !important;
+  border-top: 1px solid var(--color-neutral-200) !important;
+  padding: 12px 14px !important;
+  vertical-align: top;
+}
+doc-page table.table tbody tr:nth-child(even) td { background: var(--color-accent-100); }
+doc-page table.table tbody tr:hover td { background: var(--color-accent-200); }
+doc-page table.table strong { color: var(--color-accent-700); }
+
+/* photographs: rounded, full colour, lifted */
+doc-page figure { border: none !important; padding: 0 !important; }
+doc-page figure img, doc-page img {
+  border-radius: 22px !important;
+  box-shadow: var(--shadow-lg);
+  filter: saturate(1.12) contrast(1.04);
+}
+doc-page figcaption {
+  font-weight: 700 !important;
+  letter-spacing: 0.14em !important;
+  color: var(--color-neutral-600) !important;
+}
+
+/* the 25-mistakes list */
+doc-page ol.mistakes, doc-page ol[style*="columns"] {
+  list-style: none;
+  counter-reset: m;
+  padding-left: 0 !important;
+}
+doc-page ol.mistakes li, doc-page ol[style*="columns"] li {
+  counter-increment: m;
+  position: relative;
+  padding: 0 0 12px 34px;
+  break-inside: avoid;
+}
+doc-page ol.mistakes li::before, doc-page ol[style*="columns"] li::before {
+  content: counter(m);
+  position: absolute; left: 0; top: 1px;
+  width: 24px; height: 24px; border-radius: 999px;
+  background: var(--grad-hot); color: #fff;
+  font: 800 11px/24px var(--font-heading);
+  text-align: center;
+}
+
+/* intro paragraph gets editorial weight */
+doc-page > p:first-of-type, doc-page p[style*="font-size: 16px"] {
+  font-size: 18px !important;
+  line-height: 1.55 !important;
+  font-weight: 500;
+}
+
+/* links */
+doc-page a { color: var(--color-accent-700) !important; font-weight: 700; }
+doc-page a:hover { color: var(--color-accent) !important; }
+
+/* the chapter kicker line */
+doc-page span[style*="letter-spacing: 0.24em"] {
+  color: var(--color-accent-2-700) !important;
+  font-weight: 800 !important;
+}
+
+@media print {
+  doc-page .card:hover, doc-page .blueprint:hover { transform: none; }
+  doc-page figure img, doc-page img { box-shadow: none; }
+}
+
+/* full-colour photography override — neutralise design-system image treatments */
+.grayscale, .grayscale img { filter: none !important; -webkit-filter: none !important; }
+.duotone::after, .halftone::after, .plate::after { content: none !important; display: none !important; background: none !important; mix-blend-mode: normal !important; }
+.duotone, .halftone, .plate { filter: none !important; }
+figure.photo img, doc-page figure img, doc-page img {
+  filter: saturate(1.06) contrast(1.02) !important;
+  -webkit-filter: saturate(1.06) contrast(1.02) !important;
+}

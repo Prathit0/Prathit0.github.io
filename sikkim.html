@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<div style="position:sticky;top:0;z-index:99;display:flex;gap:14px;align-items:center;justify-content:space-between;padding:13px 20px;background:linear-gradient(115deg,#2a0f3d 0%,#4c1fb0 55%,#7b3ff2 100%);color:#fff;font:800 11px/1 Archivo,Helvetica,sans-serif;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 6px 24px rgba(42,15,61,.28);">
+<a href="india.html" style="color:#fff;text-decoration:none;background:rgba(255,255,255,.16);padding:9px 14px;border-radius:999px;backdrop-filter:blur(6px);">&#8592; India LIVE</a>
+<span style="background:linear-gradient(115deg,#ffb03a,#ff7a3d 55%,#ff3d2e);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:900;letter-spacing:.14em;">The Traveller's Atlas</span>
+<a href="contents.html" style="color:#fff;text-decoration:none;background:rgba(255,255,255,.16);padding:9px 14px;border-radius:999px;backdrop-filter:blur(6px);">Contents</a>
+</div>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/industry-538b43af-66f3-4b59-a996-aa8df05d5c72/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="atlas-skin.css">
+  <script src="_ds/industry-538b43af-66f3-4b59-a996-aa8df05d5c72/_ds_bundle.js"></script>
+  <script src="./doc-page.js"></script>
+  <script>
+    window.atlasImg = function (el) {
+      var l = (el.dataset.alts || '').split('|').filter(Boolean);
+      if (l.length) { el.dataset.alts = l.slice(1).join('|'); el.src = 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(l[0]) + '?width=1400'; }
+      else { el.style.display = 'none'; el.parentElement.style.background = 'linear-gradient(115deg,#ff3d2e,#ff7a3d 48%,#ffb03a)'; el.parentElement.style.minHeight = '340px'; el.parentElement.style.borderRadius = '22px'; }
+    };
+  </script>
+  <style>
+    doc-page:not(:defined) { visibility: hidden; }
+    a { color: var(--color-accent-700); text-decoration: none; }
+    a:hover { color: var(--color-accent-600); text-decoration: underline; }
+    .sec { break-before: page; }
+    .keep { break-inside: avoid; }
+    .shead { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4); background: var(--color-accent-900); padding: var(--space-2) var(--space-3); }
+    .snum { font-family: var(--font-heading); font-size: 15px; font-weight: 600; border: 1px solid var(--color-accent-400); color: var(--color-accent-100); padding: 4px 10px; }
+    .stitle { font-family: var(--font-heading); font-size: 34px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin: 0; color: var(--color-neutral-100); }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+    .score { text-align: center; padding: var(--space-3); background: var(--color-accent-100); }
+    .scoren { font-family: var(--font-heading); font-size: 34px; font-weight: 600; }
+    .scoren small { font-size: 16px; color: var(--color-neutral-600); }
+    .stat { padding: var(--space-3); background: var(--color-accent-100); }
+    .statv { font-family: var(--font-heading); font-size: 22px; font-weight: 600; }
+    .mistakes { font-family: var(--font-body); font-size: 13px; line-height: 1.75; columns: 2; column-gap: var(--space-6); padding-left: 18px; margin: 0; }
+  </style>
+</helmet>
+<doc-page margin="0.85in">
+  <div slot="footer" style="display: flex; justify-content: space-between; font-family: var(--font-heading); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-neutral-600); padding: 0 0.85in 0.35in;">
+    <span>The Traveller's Atlas · Vol. II</span><span>I-24 · Gangtok &amp; North Sikkim</span>
+  </div>
+  <div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--color-neutral-400); padding-bottom: var(--space-2); margin-bottom: calc(var(--space-4) * 1.25);">
+    <span style="font-family: var(--font-heading); font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--color-accent-700);">Vol. II — The India Book · Chapter I-24</span>
+    <a href="contents.html" style="font-family: var(--font-heading); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;">← Contents</a>
+  </div>
+  <h1 style="font-family: var(--font-heading); font-weight: 600; font-size: 58px; line-height: 0.95; text-transform: uppercase; margin: 0 0 var(--space-2);">Gangtok &amp; North Sikkim</h1>
+  <p style="font-family: var(--font-body); font-size: 16px; line-height: 1.6; color: var(--color-neutral-800); max-width: 70ch; margin: 0 0 calc(var(--space-4) * 1.25);">A former Himalayan kingdom that joined India in 1975, wedged between Nepal, Tibet and Bhutan, with the world's third-highest mountain on its border and India's first fully organic-farming state policy on its books. Sikkim is clean, orderly, Buddhist-Hindu, and unusually well governed — and it hands you Kanchenjunga at 8,586 m from a hotel balcony. North Sikkim, beyond Lachen and Lachung, is high-altitude permit country and among the most spectacular road travel in the country.</p>
+  <figure class="blueprint keep photo" style="position: relative; margin: 0 0 calc(var(--space-4) * 1.25); border: 1px solid var(--color-neutral-400);">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Gurudongmar_Lake.jpg?width=1400" data-alts="Tsomgo_Lake.jpg|Kanchenjunga.jpg|Gangtok.jpg" onerror="atlasImg(this)" alt="Gurudongmar Lake, North Sikkim" style="display: block; width: 100%; height: 340px; object-fit: cover;">
+    <figcaption style="font-family: var(--font-heading); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-neutral-600); padding: var(--space-2) 0 0;">Fig. 01 — Gurudongmar, at roughly 5,180 m, one of the highest lakes on earth.</figcaption>
+  </figure>
+  <div class="keep" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); margin-bottom: var(--space-4);">
+    <div class="card blueprint stat"><div class="card-kicker">Altitude</div><div class="statv">1,650–5,180 m</div><div class="card-meta">Gangtok 1,650 · Lachen 2,750 · Gurudongmar ~5,180</div></div>
+    <div class="card blueprint stat"><div class="card-kicker">Ideal stay</div><div class="statv">6–7 days</div><div class="card-meta">Gangtok 2 · North Sikkim 3 · Pelling/West 2 if extending</div></div>
+    <div class="card blueprint stat"><div class="card-kicker">Best months</div><div class="statv">Oct–Nov · Mar–May</div><div class="card-meta">October is the clearest month for Kanchenjunga</div></div>
+    <div class="card blueprint stat"><div class="card-kicker">From Mumbai</div><div class="statv">1 stop to IXB/PYG</div><div class="card-meta">₹12–26k return · Bagdogra + 4–5 h road</div></div>
+  </div>
+  <p style="font-family: var(--font-body); font-size: 12px; color: var(--color-neutral-600); margin: 0;">Prices researched August 2026. <strong>North Sikkim and Tsomgo Lake require permits that only a registered Sikkim operator can obtain, for a group, with a vehicle</strong> — solo self-drive to Gurudongmar is not permitted. Plan around that from the start.</p>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">01</span><h2 class="stitle">Must-see attractions</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>Attraction</th><th>Where</th><th>2026 price</th><th>Insider play</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Kanchenjunga at dawn</strong></td><td>Gangtok, Pelling, Tashi View Point</td><td>Free</td><td>The world's third-highest peak, visible from a balcony. <strong>October and November are the clearest weeks of the year</strong>; the mountain is usually out at 5:30–7am and gone by 9. <strong>Book a north-facing room and set an alarm</strong> — this is the single best free thing in the chapter, and most visitors sleep through it.</td></tr>
+        <tr><td><strong>Gurudongmar Lake</strong></td><td>North Sikkim, ~5,180 m</td><td>Permit + package</td><td>A sacred glacial lake near the Tibetan border, part of which is said never to freeze. <strong>Reached only on an operator-run permit trip from Lachen, leaving around 4am.</strong> Extreme altitude: you go from 2,750 m to 5,180 m and back in a morning, which is why the Lachen night matters. <strong>Foreign nationals are generally not permitted here</strong> — check current rules.</td></tr>
+        <tr><td><strong>Yumthang Valley &amp; Zero Point</strong></td><td>North Sikkim, from Lachung</td><td>Permit + package</td><td>The "valley of flowers" — rhododendron in April–May, snow in winter, hot springs, and yaks. <strong>Zero Point (~4,700 m)</strong> is the end of the civilian road. Yumthang is gentler than Gurudongmar and the better choice if altitude worries you.</td></tr>
+        <tr><td><strong>Tsomgo (Changu) Lake &amp; Baba Mandir</strong></td><td>38 km E of Gangtok, 3,780 m</td><td>Permit ₹200–500 + shared jeep ₹1,000–2,000</td><td>A glacial lake on the old Silk Road to Tibet, frozen in winter. <strong>Requires a protected-area permit arranged through a Gangtok operator</strong>; day trips leave at 7am. <strong>Nathu La</strong> (the Indo-China border pass) needs a separate, harder permit, is open only certain days, and is closed to foreign nationals.</td></tr>
+        <tr><td><strong>Rumtek Monastery</strong></td><td>24 km from Gangtok</td><td>₹10–50</td><td>The largest monastery in Sikkim and seat of the Karma Kagyu lineage, with a golden stupa and a serious security presence. <strong>Carry photo ID.</strong> Go for the 6am prayers; the courtyard at that hour is the reason to come.</td></tr>
+        <tr><td><strong>Pemayangtse &amp; Rabdentse ruins</strong></td><td>Pelling, West Sikkim</td><td>₹20–50 · ruins free</td><td>A 1705 Nyingma monastery with an extraordinary seven-tiered wooden model of a Buddhist heaven built by a single monk, and the ruined second capital of Sikkim on a ridge behind it. <strong>The best history in the chapter</strong> and almost nobody goes.</td></tr>
+        <tr><td><strong>Yuksom &amp; Dubdi</strong></td><td>West Sikkim</td><td>Free–₹20</td><td>Where Sikkim's first Chogyal was crowned in 1642, and the trailhead for the Goecha La trek. Dubdi (1701) is Sikkim's oldest monastery, a 45-minute walk uphill through forest.</td></tr>
+        <tr><td><strong>Lachen &amp; Lachung villages</strong></td><td>North Sikkim, 2,600–2,750 m</td><td>Package accommodation</td><td>The two overnight bases for North Sikkim, run by the traditional <strong>Dzumsa</strong> village councils. Simple guesthouses, wood stoves, and the reason the high lakes are reachable at all.</td></tr>
+        <tr><td><strong>Namchi &amp; the Char Dham / Buddha Park</strong></td><td>South Sikkim</td><td>₹50–100</td><td>Two enormous modern religious complexes — a 43 m Guru Padmasambhava statue at Samdruptse and a 39 m Buddha at Ravangla. Contemporary rather than historic, and set against Kanchenjunga.</td></tr>
+        <tr><td>Gangtok: MG Marg, Enchey, Do Drul Chorten, Ranka</td><td>Gangtok</td><td>Free–₹50</td><td><strong>MG Marg is a pedestrianised, litter-free, spit-free high street</strong> — genuinely pleasant and a reminder of how well this state is run. The Namgyal Institute of Tibetology's museum is excellent.</td></tr>
+        <tr><td>Temi Tea Garden</td><td>South Sikkim</td><td>Free–₹100</td><td>Sikkim's only tea estate, fully organic, with Kanchenjunga behind it. A better stop than most of the Gangtok circuit.</td></tr>
+        <tr><td>Goecha La / Dzongri trek</td><td>From Yuksom</td><td>₹25,000–50,000, 8–10 days</td><td>The classic Sikkim trek to the Kanchenjunga base area. Permits and a registered operator are mandatory. Apr–May and Oct–Nov.</td></tr>
+      </tbody>
+    </table>
+    <div class="grid2" style="margin-top: var(--space-4);">
+      <div class="card blueprint keep">
+        <div class="card-kicker">Permits — the whole logistics of this chapter</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Indian nationals</strong> need a <strong>Protected Area Permit</strong> for North Sikkim (Lachen, Lachung, Yumthang, Gurudongmar) and Tsomgo Lake/Nathu La. <strong>These are issued only through registered Sikkim travel agents, for a group with a designated vehicle and driver, against ID</strong> — you cannot obtain them yourself, and you cannot self-drive the route. <strong>Foreign nationals</strong> additionally require an <strong>Inner Line Permit</strong> for Sikkim itself (issued free at Rangpo on entry, or with your Indian visa), and are <strong>barred from several areas including Gurudongmar and Nathu La</strong>, with permits typically requiring a minimum of two travellers through an agent. Carry <strong>multiple photocopies of ID and passport-size photographs</strong>; checkposts keep them. <strong>Practical consequence:</strong> book a North Sikkim package with a Gangtok operator 2–4 weeks ahead, and treat the permit as the fixed point your dates bend around.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">The 7-day itinerary that works</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>D1</strong> Fly to Bagdogra, drive to Gangtok (4–5 h); rest — you have gained altitude. <strong>D2</strong> Rumtek at 6am; Namgyal Institute; MG Marg; <strong>Tsomgo Lake day trip</strong> if the permit's ready. <strong>D3</strong> Drive to <strong>Lachen</strong> (7 h, 2,750 m); sleep early, no alcohol. <strong>D4</strong> <strong>4am departure for Gurudongmar</strong>; back to Lachen for lunch; transfer to <strong>Lachung</strong>. <strong>D5</strong> <strong>Yumthang and Zero Point</strong> in the morning; drive back to Gangtok (7 h). <strong>D6</strong> Transfer west to <strong>Pelling</strong> (5 h); Pemayangtse and Rabdentse at 4pm. <strong>D7</strong> <strong>Kanchenjunga at dawn from Pelling</strong>; Yuksom or the Temi tea garden; drive to Bagdogra. <strong>The altitude rule: Gurudongmar is a 5,180 m day trip from 2,750 m. Sleep at Lachen, drink water, skip alcohol, and turn back if anyone is unwell.</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">02</span><h2 class="stitle">Experiences</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>Experience</th><th>Cost</th><th>The insider line</th></tr></thead>
+      <tbody>
+        <tr><td><strong>North Sikkim permit circuit</strong></td><td>₹18,000–35,000 for two, 3D/2N incl. everything</td><td>The defining trip: Lachen, Gurudongmar, Lachung, Yumthang. Operator-run, permit-bound, and one of the great Himalayan road journeys.</td></tr>
+        <tr><td><strong>Kanchenjunga at dawn</strong></td><td>Free</td><td>From Gangtok's Tashi View Point, Pelling's ridge, or your own balcony. October mornings; 5:30am.</td></tr>
+        <tr><td>Monastery morning prayers</td><td>Free / donation</td><td>Rumtek, Pemayangtse, Enchey. Horns, chanting, butter lamps, no tourists at 6am.</td></tr>
+        <tr><td>Goecha La trek</td><td>₹25,000–50,000, 8–10 days</td><td>Rhododendron forest to a 4,940 m pass facing Kanchenjunga's south wall. Registered operator and permits mandatory.</td></tr>
+        <tr><td>Singalila / Varsey rhododendron trek</td><td>₹8,000–18,000, 3–4 days</td><td>April–May, when the rhododendron forests flower. Far easier than Goecha La and nearly as beautiful.</td></tr>
+        <tr><td>Rafting the Teesta / Rangit</td><td>₹1,200–2,500</td><td>Grade II–III near Melli and Sirwani. Best Oct–Nov and Mar–May.</td></tr>
+        <tr><td>Ropeway &amp; paragliding, Gangtok</td><td>₹120 / ₹3,000–5,500</td><td>The Damovar ropeway is a cheap 15-minute city view; paragliding launches above Gangtok with Kanchenjunga behind on clear days.</td></tr>
+        <tr><td>Losar &amp; Pang Lhabsol festivals</td><td>Free</td><td>Tibetan New Year (Feb/Mar) and Sikkim's own Kanchenjunga-worship festival (Aug/Sep) with masked warrior dances at Tsuklakhang. Genuine, and not staged for visitors.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">03</span><h2 class="stitle">Transportation</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>Mode</th><th>2026 fare</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Fly to Bagdogra (IXB) + 4–5 h road</strong></td><td>₹6,000–13,000 one way (1 stop) + taxi ₹3,500–5,000</td><td>The reliable route. <strong>Pakyong (PYG)</strong>, Sikkim's own airport near Gangtok, has limited and weather-affected services — check rather than assume. Shared jeeps from Siliguri ₹400–600.</td></tr>
+        <tr><td><strong>Train to New Jalpaiguri (NJP) + road</strong></td><td>₹500–2,500 + taxi ₹3,500–5,000</td><td>Well connected from Kolkata and Delhi. NJP and Bagdogra are 15 km apart.</td></tr>
+        <tr><td><strong>Operator vehicle for North Sikkim</strong></td><td>Included in package</td><td><strong>Mandatory</strong> — permits are issued to a specific vehicle and driver. Expect a shared Sumo or Innova with 6–9 people, or pay for a private vehicle.</td></tr>
+        <tr><td>Shared jeeps (within Sikkim)</td><td>₹150–800 per sector</td><td>Gangtok–Pelling, Gangtok–Ravangla, Gangtok–Siliguri. Efficient, cheap, and how the state moves.</td></tr>
+        <tr><td>Private car + driver</td><td>₹3,500–5,000/day</td><td>Worth it for the West Sikkim leg and the Bagdogra transfers.</td></tr>
+        <tr><td>Gangtok taxis</td><td>₹150–500</td><td>No app-based cabs; fixed points and negotiated fares. MG Marg is pedestrianised — you walk.</td></tr>
+        <tr><td>Motorcycle</td><td>₹1,000–1,800/day</td><td>Popular for South and West Sikkim. <strong>Not usable for permit areas</strong>, where a registered vehicle is required.</td></tr>
+        <tr><td>Road conditions</td><td>—</td><td>The North Sikkim road is rough, landslide-prone and slow: <strong>Gangtok–Lachen is 6–8 hours for about 130 km.</strong> Plan by hours, never by distance.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">04</span><h2 class="stitle">Traveller's secrets</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">Free, actually free</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Kanchenjunga at dawn</strong>, from anywhere north-facing — the chapter's best experience, unticketed. Every monastery's morning prayers. The Rabdentse ruins. MG Marg, which is a genuinely pleasant free evening. Tashi View Point at 5:30am. The Dubdi walk at Yuksom. Rhododendron forests in April. And a Sikkim-specific one: <strong>the state's cleanliness</strong> — banned single-use plastics, no spitting, working bins — is itself worth noticing, because it makes walking anywhere here more pleasant than in almost any comparable Indian hill state.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Money mechanics</div>
+        <div class="card-body" style="line-height: 1.7;">Moderate and mostly packaged. <strong>Gangtok hotels ₹2,000–8,000; Pelling ₹1,800–7,000; North Sikkim guesthouses are bundled into packages (₹18,000–35,000 for two, 3D/2N all-in).</strong> Meals ₹150–500. Cards and UPI work in Gangtok and Pelling; <strong>carry cash for North Sikkim, where there are no ATMs beyond Mangan</strong> — budget ₹10,000–12,000 in notes. <strong>Peak is October–November and April–May</strong>, when Kanchenjunga is clearest and permits are hardest to get; book 3–4 weeks ahead. <strong>Sikkim bans single-use plastic water bottles in many areas</strong> — carry a refillable bottle, which is both required and useful.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">The trap roster</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Assuming you can drive yourself to Gurudongmar.</strong> You cannot; the permit is vehicle-bound. <strong>Booking a 2-night North Sikkim trip that reaches Gurudongmar the day after leaving Gangtok</strong> — this is the standard package and it is an aggressive altitude profile; the Lachen night is the safeguard. <strong>Foreign nationals booking Gurudongmar or Nathu La</strong> without checking eligibility. <strong>Forgetting ID photocopies and photographs.</strong> <strong>Trusting map drive times.</strong> <strong>Coming in monsoon (Jun–Sep)</strong>, when landslides regularly close the North Sikkim road for days. <strong>"Kanchenjunga view" hotel rooms facing a hillside.</strong> And: <strong>expecting mountain views in the afternoon</strong> — the clouds arrive by 9am most days.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Etiquette that matters</div>
+        <div class="card-body" style="line-height: 1.7;">Walk <strong>clockwise</strong> around stupas, mani walls and monastery courtyards; shoes and hats off in prayer halls; ask before photographing monks, and don't photograph inside where signs prohibit it. <strong>Gurudongmar and several lakes are sacred</strong> — do not swim, wash, or throw anything in, and follow the posted conduct rules. Lachen and Lachung are governed by their own <strong>Dzumsa</strong> councils whose rules (on waste, movement and behaviour) carry local legal weight — follow them. <strong>Respect the plastic ban.</strong> Near the Tibetan and Nepalese borders, carry ID and do not photograph military installations or convoys, of which there are many.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">05</span><h2 class="stitle">Food guide</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">Must eat · must drink</div>
+        <div class="card-body" style="line-height: 1.7;">A three-way Nepali–Bhutia–Lepcha kitchen. <strong>Momos</strong> (the real benchmark — pork, and steamed), <strong>thukpa</strong> and <strong>thenthuk</strong>, <strong>phagshapa</strong> (pork with radish and dried chilli), <strong>gundruk</strong> and <strong>sinki</strong> (fermented greens and radish — the Sikkimese flavour), <strong>sel roti</strong>, <strong>churpi</strong> (hard yak cheese) and <strong>churpi-ningro</strong> soup with fiddlehead fern, <strong>kinema</strong> (fermented soybean), and Nepali <strong>dal-bhat-tarkari</strong> at any local place. Drink <strong>tongba</strong> — warm millet beer sipped through a bamboo straw from a wooden vessel, refilled with hot water, and the single most convivial drink in this book — plus <strong>chhang</strong>, butter tea, and Temi's organic tea.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Where · vegetarian · protocol</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Where:</strong> Gangtok's MG Marg and the lanes behind it — Taste of Tibet, Roll House and the momo counters; local Nepali <strong>bhat bhanchha</strong> places for ₹120 thalis; homestays in West Sikkim for the best Sikkimese cooking; and North Sikkim guesthouses, where dinner is whatever the kitchen made. <strong>Vegetarian:</strong> straightforward — Nepali dal-bhat, veg momos, fermented greens, fern and cheese dishes are all standard. <strong>Vegan is harder</strong> (dairy and churpi are structural). <strong>Protocol:</strong> at altitude eat light and drink constantly; <strong>skip alcohol on the Lachen night</strong> however tempting the tongba is; and note Sikkim observes occasional dry days.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">06</span><h2 class="stitle">Shopping by budget</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th style="width: 120px;">Band</th><th>Buy this</th><th>Where</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Under ₹1,500</strong></td><td><strong>Temi organic tea</strong>, Sikkim large cardamom (the state is India's biggest producer), churpi, dalle chilli pickle, prayer flags, incense, a bamboo tongba vessel</td><td>MG Marg, Lal Bazar, Temi estate</td></tr>
+        <tr><td><strong>Under ₹5,000</strong></td><td>Handwoven <strong>Lepcha</strong> textiles and bamboo craft, Bhutia woollen shawls, thangka prints, carved wooden <strong>choktse</strong> folding tables (small), silver jewellery</td><td>Government Institute of Cottage Industries, Gangtok</td></tr>
+        <tr><td><strong>Under ₹20,000</strong></td><td>A proper hand-painted <strong>thangka</strong>, larger choktse tables, fine carpets from the Tibetan refugee handicraft centres</td><td>Cottage Industries Institute, Tibetan centres</td></tr>
+        <tr><td><strong>The best buys</strong></td><td>Temi tea and Sikkim cardamom — the state's organic-farming policy is real, and these are genuinely superior products at local prices</td><td>Temi, Lal Bazar</td></tr>
+        <tr><td><strong>Skip</strong></td><td>"Yak wool" that is acrylic, mass-produced Nepal-import trinkets on MG Marg, and anything claimed to be an antique religious object (export is restricted)</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">07</span><h2 class="stitle">Photography guide</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">Light table</div>
+        <div class="card-body" style="line-height: 1.7;">One rule governs everything: <strong>the mountains are out at dawn and gone by 9am.</strong> Plan every big-view morning for 5–7am and treat afternoons as travel time. <strong>The icons:</strong> Kanchenjunga's massif turning pink from Tashi View Point or a Pelling ridge at 5:40am; Gurudongmar's blue water against bare 5,000 m slopes at 7am; Yumthang's rhododendron in April; a Lachen guesthouse's wood-stove kitchen; Rumtek's courtyard at 6am; the Teesta's blue-green water from the Gangtok road. <strong>Kit:</strong> a telephoto (100–400) matters more than a wide — Kanchenjunga is 70 km away and needs compression; plus a polariser, spare batteries kept warm, and rain protection. At 5,180 m expect thin cold air, wind, and about ten minutes before your hands stop working.</div>
+      </div>
+      <div class="card blueprint keep" style="border-color: var(--color-accent-700);">
+        <div class="card-kicker">Drone law — border state, assume no</div>
+        <div class="card-body" style="line-height: 1.7;">Sikkim borders <strong>China, Nepal and Bhutan</strong>, and its northern and eastern districts are heavily militarised. <strong>Drone flying in the protected/permit areas — North Sikkim, Tsomgo, Nathu La — is prohibited</strong>, equipment is confiscated at checkposts, and the matter is treated as a security offence rather than a fine. Monasteries and sacred lakes prohibit it independently. Pakyong airport's CTR covers part of the Gangtok area. There is no realistic tourist permit route for the areas worth flying. <strong>Leave it at home</strong>, and do not photograph military installations, convoys or checkposts from the ground either.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">08</span><h2 class="stitle">Romance guide</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">The classics, done right</div>
+        <div class="card-body" style="line-height: 1.7;">A north-facing room in Pelling with the curtains open and an alarm for 5:30am — Kanchenjunga arriving is genuinely one of the great sights on earth and you can watch it from bed. A tongba shared in a Lachen guesthouse with a wood stove going. Yumthang's rhododendron valley in late April. Rumtek's courtyard at 6am with horns starting. The Rabdentse ruins at sunset with nobody there. <strong>Proposal spots:</strong> a Pelling ridge at first light with the massif out; Gurudongmar's shore (thin air, huge silence — brief and unforgettable); the Rabdentse ruins at dusk; or Yumthang in flower.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Worth the splurge · skip</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Splurge:</strong> a genuinely <strong>Kanchenjunga-facing room</strong> in Pelling or Gangtok (₹6,000–20,000 — verify the view with recent photographs, because "mountain view" is used loosely); a <strong>private vehicle</strong> for the North Sikkim permit trip rather than a shared nine-seater, which transforms the two long driving days; a good West Sikkim heritage stay. <strong>Skip:</strong> Gangtok's "amusement" attractions and the ropeway-plus-viewpoint taxi circuit; yak rides at Tsomgo, on welfare grounds; and shared jeeps to North Sikkim if you can afford otherwise — eight hours on that road with strangers is the chapter's least romantic experience.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">09</span><h2 class="stitle">Weather &amp; contingency plans</h2></div>
+    <p style="font-family: var(--font-body); font-size: 14px; line-height: 1.6; max-width: 76ch; margin: 0 0 var(--space-4);"><strong>Oct–Nov:</strong> 5–20°C in Gangtok, sub-zero at the high lakes, and <strong>the clearest mountain views of the year</strong> — the best window. <strong>Dec–Feb:</strong> cold, clear, lakes frozen; <strong>the North Sikkim road and Gurudongmar are often closed by snow.</strong> <strong>Mar–May:</strong> 10–24°C, rhododendron season, occasional haze — the second-best window. <strong>Jun–Sep (monsoon):</strong> very heavy rain, <strong>frequent landslides that close the North Sikkim road for days at a time</strong>, leeches, and no mountain views. Prices fall; reliability collapses. <strong>Contingency rule: two buffer days for any North Sikkim itinerary, and never book the Bagdogra flight for the same day you come down from Lachung.</strong></p>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">Cloud / rain-day circuit</div>
+        <div class="card-body" style="line-height: 1.7;">The Namgyal Institute of Tibetology (excellent Tibetological museum and library), Do Drul Chorten, Enchey and Rumtek monasteries, the Cottage Industries Institute, the Flower Exhibition Centre, MG Marg's cafés, and Temi tea estate. In Pelling: Pemayangtse's wooden model of Zangdok Palri, which is worth an hour on its own.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">If it's closed / cancelled</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Gurudongmar closed (snow, road, or army decision)</strong> → this happens often and without notice; Yumthang and Zero Point usually still run, and no refund is customary. <strong>Landslide on the North Sikkim road</strong> → you wait where you are, sometimes overnight; this is exactly what the buffer days are for. <strong>Tsomgo permit refused or Nathu La closed</strong> → Nathu La opens only on certain days and is closed to foreign nationals; Tsomgo alone is still worth the trip. <strong>Kanchenjunga in cloud</strong> → try again tomorrow at 5:30am; October gives you the best odds. <strong>Someone gets AMS at Lachen</strong> → skip Gurudongmar and descend. The lake is not worth a hospital in Siliguri.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">10</span><h2 class="stitle">The 25 mistakes tourists make</h2></div>
+    <ol class="mistakes">
+      <li>Planning to self-drive to Gurudongmar.</li>
+      <li>Not booking the North Sikkim permit through a registered operator weeks ahead.</li>
+      <li>Foreign nationals booking Gurudongmar or Nathu La without checking eligibility.</li>
+      <li>Arriving without ID photocopies and passport photos.</li>
+      <li>Taking the fastest package and hitting 5,180 m on day two.</li>
+      <li>Drinking alcohol the night before Gurudongmar.</li>
+      <li>Ignoring headache and nausea because the trip is paid for.</li>
+      <li>Trusting map drive times — Gangtok to Lachen is 7 hours.</li>
+      <li>Booking the flight home for the day you descend from Lachung.</li>
+      <li>No buffer days on a landslide-prone road.</li>
+      <li>Travelling June to September.</li>
+      <li>Expecting mountain views after 9am.</li>
+      <li>Sleeping through 5:30am in October.</li>
+      <li>Booking a "Kanchenjunga view" room facing a hill.</li>
+      <li>Carrying no cash past Mangan.</li>
+      <li>Bringing single-use plastic bottles into a state that bans them.</li>
+      <li>Swimming or washing in a sacred lake.</li>
+      <li>Walking anticlockwise around a mani wall.</li>
+      <li>Photographing inside prayer halls where prohibited.</li>
+      <li>Photographing army convoys or checkposts.</li>
+      <li>Bringing a drone to a tri-border state.</li>
+      <li>Ignoring Dzumsa council rules in Lachen and Lachung.</li>
+      <li>Skipping West Sikkim — Pemayangtse, Rabdentse and Yuksom are the state's real history.</li>
+      <li>Riding yaks at Tsomgo.</li>
+      <li>Doing Gangtok's taxi-viewpoint circuit instead of a 6am monastery.</li>
+    </ol>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">11</span><h2 class="stitle">Safety file</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">Threat model</div>
+        <div class="card-body" style="line-height: 1.7;">Sikkim is one of the safest and best-administered states in India, with very low crime. The risks are all environmental. <strong>Altitude:</strong> Gurudongmar at ~5,180 m, reached from 2,750 m in a morning, is a genuine AMS risk and people are evacuated from it every season — hydrate, don't drink, ascend slowly, and turn back on symptoms. <strong>Roads:</strong> the North Sikkim route is narrow, unpaved in stretches, and above serious drops; <strong>landslides are the leading hazard</strong> and have been fatal. <strong>Cold</strong> at the high lakes in any month. Add leeches in monsoon and slippery trails year-round. Medical facilities beyond Gangtok are minimal — Lachen and Lachung have basic clinics only. <strong>Women travellers:</strong> among the most comfortable states in India; Sikkim's social indicators are high and harassment is rare.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Emergency card</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>112</strong> emergency · <strong>108</strong> ambulance. Hospitals: <strong>STNM and Central Referral Hospital, Gangtok</strong> are the state's main facilities; anything major means <strong>Siliguri (4–5 h)</strong>. Take insurance covering <strong>high-altitude travel and evacuation</strong>. Carry: warm layers well beyond what Gangtok's climate suggests, SPF 50 (UV at 5,000 m is severe), ORS, paracetamol, a pulse oximeter, and Diamox if your doctor prescribes it. Keep ID on you at all times — permit checkposts are frequent. Tell your operator about any medical condition before the North Sikkim trip; the driver is your only evacuation option up there.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">12</span><h2 class="stitle">Digital kit</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>App / site</th><th>Job</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>Sikkim Tourism (sikkimtourism.gov.in)</td><td>Permits, registered operators, park rules</td><td>The list of agents authorised to obtain PAPs</td></tr>
+        <tr><td>Registered Gangtok operator (by email/WhatsApp)</td><td><strong>North Sikkim permits &amp; vehicle</strong></td><td>The critical path — book 2–4 weeks ahead</td></tr>
+        <tr><td>Offline maps (whole state)</td><td>Navigation</td><td>Signal fails past Chungthang</td></tr>
+        <tr><td>Landslide / road-status updates (local groups, BRO)</td><td>North Sikkim road</td><td>Conditions change daily in and after monsoon</td></tr>
+        <tr><td>IMD Gangtok / mountain-forecast</td><td>Kanchenjunga visibility</td><td>Plan the dawn you'll actually get a view</td></tr>
+        <tr><td>DGCA Digital Sky</td><td>Drone zones</td><td>The permit areas are prohibited regardless</td></tr>
+        <tr><td>Refillable water bottle</td><td>Plastic ban compliance</td><td>Required in much of the state, and useful everywhere</td></tr>
+        <tr><td>Cash</td><td>₹10–12k per couple</td><td>No ATMs beyond Mangan</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">13</span><h2 class="stitle">Budget from Mumbai</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>Line item — couple, 7 days</th><th>Comfortable (mid hotels + shared North package)</th><th>Premium (view rooms + private vehicle)</th></tr></thead>
+      <tbody>
+        <tr><td>Return flights BOM–IXB × 2</td><td>₹24,000–48,000</td><td>₹36,000–60,000</td></tr>
+        <tr><td>Bagdogra transfers + West Sikkim car</td><td>₹14,000–20,000</td><td>₹24,000–34,000</td></tr>
+        <tr><td>North Sikkim package, 3D/2N for two (permits, vehicle, stay, meals)</td><td>₹18,000–28,000</td><td>₹35,000–55,000</td></tr>
+        <tr><td>Stay, 4 nights (Gangtok + Pelling)</td><td>₹9,000–20,000</td><td>₹32,000–80,000</td></tr>
+        <tr><td>Food</td><td>₹7,000–12,000</td><td>₹18,000–32,000</td></tr>
+        <tr><td>Tsomgo permit, entries, activities</td><td>₹5,000–9,000</td><td>₹12,000–20,000</td></tr>
+        <tr><td><strong>Total (ex-shopping)</strong></td><td><strong>≈ ₹78,000–1.35 lakh</strong></td><td><strong>≈ ₹1.6–2.8 lakh</strong></td></tr>
+      </tbody>
+    </table>
+    <p style="font-family: var(--font-body); font-size: 12.5px; color: var(--color-neutral-700); margin: var(--space-2) 0 0;">By train to NJP and on shared jeeps with a shared North Sikkim package, two people can do this for ₹45,000–60,000. Note that the permit trip is a fixed cost you cannot shop around much — the variable is whether you share the vehicle.</p>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">14</span><h2 class="stitle">Final scorecard</h2></div>
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); margin-bottom: var(--space-4);">
+      <div class="card blueprint score"><div class="card-kicker">Overall</div><div class="scoren">8.5<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Food</div><div class="scoren">7.5<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">History</div><div class="scoren">7<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Shopping</div><div class="scoren">5.5<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Nightlife</div><div class="scoren">4<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Nature</div><div class="scoren">9.5<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Hidden gem</div><div class="scoren">6.5<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Ease of travel</div><div class="scoren">6<small>/10</small></div></div>
+    </div>
+    <div class="card blueprint keep">
+      <div class="card-kicker">Verdict</div>
+      <div class="card-body" style="line-height: 1.7;"><strong>Ideal duration:</strong> 7 days — Gangtok, the North Sikkim permit circuit, and West Sikkim. <strong>Would we revisit?</strong> Yes, for West Sikkim and the Goecha La trek, which is the part almost nobody does. Sikkim is the best-run state in this volume — clean, orderly, organic, courteous — and its ease-of-travel score reflects only the permit machinery and the roads. It is also the one chapter where you can see the third-highest mountain on earth from a bed, provided you set an alarm for 5:30 in October.</div>
+    </div>
+  </div>
+</doc-page>
+</x-dc>
+</body>
+</html>

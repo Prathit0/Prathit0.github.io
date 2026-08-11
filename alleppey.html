@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<div style="position:sticky;top:0;z-index:99;display:flex;gap:14px;align-items:center;justify-content:space-between;padding:13px 20px;background:linear-gradient(115deg,#2a0f3d 0%,#4c1fb0 55%,#7b3ff2 100%);color:#fff;font:800 11px/1 Archivo,Helvetica,sans-serif;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 6px 24px rgba(42,15,61,.28);">
+<a href="india.html" style="color:#fff;text-decoration:none;background:rgba(255,255,255,.16);padding:9px 14px;border-radius:999px;backdrop-filter:blur(6px);">&#8592; India LIVE</a>
+<span style="background:linear-gradient(115deg,#ffb03a,#ff7a3d 55%,#ff3d2e);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:900;letter-spacing:.14em;">The Traveller's Atlas</span>
+<a href="contents.html" style="color:#fff;text-decoration:none;background:rgba(255,255,255,.16);padding:9px 14px;border-radius:999px;backdrop-filter:blur(6px);">Contents</a>
+</div>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/industry-538b43af-66f3-4b59-a996-aa8df05d5c72/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="atlas-skin.css">
+  <script src="_ds/industry-538b43af-66f3-4b59-a996-aa8df05d5c72/_ds_bundle.js"></script>
+  <script src="./doc-page.js"></script>
+  <script>
+    window.atlasImg = function (el) {
+      var l = (el.dataset.alts || '').split('|').filter(Boolean);
+      if (l.length) { el.dataset.alts = l.slice(1).join('|'); el.src = 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(l[0]) + '?width=1400'; }
+      else { el.style.display = 'none'; el.parentElement.style.background = 'linear-gradient(115deg,#ff3d2e,#ff7a3d 48%,#ffb03a)'; el.parentElement.style.minHeight = '340px'; el.parentElement.style.borderRadius = '22px'; }
+    };
+  </script>
+  <style>
+    doc-page:not(:defined) { visibility: hidden; }
+    a { color: var(--color-accent-700); text-decoration: none; }
+    a:hover { color: var(--color-accent-600); text-decoration: underline; }
+    .sec { break-before: page; }
+    .keep { break-inside: avoid; }
+    .shead { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4); background: var(--color-accent-900); padding: var(--space-2) var(--space-3); }
+    .snum { font-family: var(--font-heading); font-size: 15px; font-weight: 600; border: 1px solid var(--color-accent-400); color: var(--color-accent-100); padding: 4px 10px; }
+    .stitle { font-family: var(--font-heading); font-size: 34px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin: 0; color: var(--color-neutral-100); }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+    .score { text-align: center; padding: var(--space-3); background: var(--color-accent-100); }
+    .scoren { font-family: var(--font-heading); font-size: 34px; font-weight: 600; }
+    .scoren small { font-size: 16px; color: var(--color-neutral-600); }
+    .stat { padding: var(--space-3); background: var(--color-accent-100); }
+    .statv { font-family: var(--font-heading); font-size: 22px; font-weight: 600; }
+    .mistakes { font-family: var(--font-body); font-size: 13px; line-height: 1.75; columns: 2; column-gap: var(--space-6); padding-left: 18px; margin: 0; }
+  </style>
+</helmet>
+<doc-page margin="0.85in">
+  <div slot="footer" style="display: flex; justify-content: space-between; font-family: var(--font-heading); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-neutral-600); padding: 0 0.85in 0.35in;">
+    <span>The Traveller's Atlas · Vol. II</span><span>I-18 · Alleppey &amp; Kumarakom</span>
+  </div>
+  <div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--color-neutral-400); padding-bottom: var(--space-2); margin-bottom: calc(var(--space-4) * 1.25);">
+    <span style="font-family: var(--font-heading); font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--color-accent-700);">Vol. II — The India Book · Chapter I-18</span>
+    <a href="contents.html" style="font-family: var(--font-heading); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;">← Contents</a>
+  </div>
+  <h1 style="font-family: var(--font-heading); font-weight: 600; font-size: 58px; line-height: 0.95; text-transform: uppercase; margin: 0 0 var(--space-2);">Alleppey &amp; Kumarakom</h1>
+  <p style="font-family: var(--font-body); font-size: 16px; line-height: 1.6; color: var(--color-neutral-800); max-width: 70ch; margin: 0 0 calc(var(--space-4) * 1.25);">Nine hundred kilometres of interconnected canals, lakes, rivers and paddy polders behind the Kerala coast — a landscape farmed below sea level, moved around by boat, and lived in as densely as a suburb. The houseboat is what everyone books; the actual destination is the two hours after the boat anchors, when you get off and walk a canal bund past houses, ducks, toddy shops and children coming home from school by ferry.</p>
+  <figure class="blueprint keep photo" style="position: relative; margin: 0 0 calc(var(--space-4) * 1.25); border: 1px solid var(--color-neutral-400);">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kerala_Backwaters.jpg?width=1400" data-alts="Alappuzha.jpg" onerror="atlasImg(this)" alt="Kerala backwaters" style="display: block; width: 100%; height: 340px; object-fit: cover;">
+    <figcaption style="font-family: var(--font-heading); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-neutral-600); padding: var(--space-2) 0 0;">Fig. 01 — The Kuttanad backwaters, farmed up to two metres below sea level.</figcaption>
+  </figure>
+  <div class="keep" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); margin-bottom: var(--space-4);">
+    <div class="card blueprint stat"><div class="card-kicker">The network</div><div class="statv">~900 km</div><div class="card-meta">Kuttanad: among the world's few below-sea-level farming regions</div></div>
+    <div class="card blueprint stat"><div class="card-kicker">Ideal stay</div><div class="statv">3 days</div><div class="card-meta">1 night houseboat + 2 in a village homestay</div></div>
+    <div class="card blueprint stat"><div class="card-kicker">Best months</div><div class="statv">Sep–Mar</div><div class="card-meta">Aug for the snake-boat races · monsoon is cheap and green</div></div>
+    <div class="card blueprint stat"><div class="card-kicker">From Mumbai</div><div class="statv">Fly COK + 1.5 h</div><div class="card-meta">₹7–16k return · Kochi 55 km, Trivandrum 155 km</div></div>
+  </div>
+  <p style="font-family: var(--font-body); font-size: 12px; color: var(--color-neutral-600); margin: 0;">Prices researched August 2026. The one fact that shapes every booking: <strong>houseboats must anchor by around 5:30pm and cannot cruise at night</strong> — so a one-night boat gives you roughly five hours of moving water, not twenty-four.</p>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">01</span><h2 class="stitle">Must-see attractions</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>Attraction</th><th>Where</th><th>2026 price</th><th>Insider play</th></tr></thead>
+      <tbody>
+        <tr><td><strong>A houseboat night (kettuvallam)</strong></td><td>Alleppey or Kumarakom jetties</td><td>1-bed ₹7,000–14,000 · 2-bed ₹11,000–22,000 · premium ₹25,000–60,000, all incl. meals</td><td>Board at noon, cruise 1–5:30pm, anchor, dinner, sleep, cruise 7:30–9am, disembark. <strong>Look for the government "Green Palm"/eco certification</strong> and ask specifically: does it have a <strong>bio-toilet or a holding tank</strong>? Many older boats still discharge into the water. Also ask <strong>where it anchors</strong> — a boat that ties up beside twenty others in a wide lake is a different night from one on a narrow canal.</td></tr>
+        <tr><td><strong>A canoe or shikara through the narrow canals</strong></td><td>Everywhere; Alleppey's village routes</td><td>Canoe ₹600–1,500 · shikara ₹1,000–2,500 for 2–4 h</td><td><strong>This is the better experience and half the price.</strong> Houseboats are too big for the small canals where the actual life is — a punted canoe goes down two-metre channels past kitchens, shrines and lily beds. <strong>Do this even if you also book a houseboat.</strong> Early morning is best.</td></tr>
+        <tr><td><strong>Alappuzha–Kottayam public ferry</strong></td><td>Alleppey State Water Transport jetty</td><td><strong>₹20–40</strong></td><td>The single best-value thing in this chapter: a 2.5–3 hour <strong>government ferry</strong> across Vembanad Lake and up the canals, used by commuters, for the price of a chai. Same water as the houseboats. Timetables are posted at the jetty and change; check on the day.</td></tr>
+        <tr><td><strong>Kuttanad by bicycle or foot</strong></td><td>Around Champakulam, Nedumudi</td><td>Free; cycle ₹200–400</td><td>The bunds between paddy polders are walkable and rideable for kilometres — below-sea-level fields on one side, canal on the other. <strong>The most underrated activity in the backwaters</strong> and the reason to stay in a village rather than only on a boat.</td></tr>
+        <tr><td><strong>Champakulam &amp; the Syrian Christian churches</strong></td><td>15 km SE of Alleppey</td><td>Free</td><td>St Mary's Forane Church, traditionally dated to the 4th century in local accounts and one of Kerala's oldest Christian sites — with Kerala-style architecture rather than colonial. The village also builds the <strong>chundan vallam</strong> snake boats. Reach it by canoe.</td></tr>
+        <tr><td><strong>Vembanad Lake &amp; Kumarakom Bird Sanctuary</strong></td><td>Kumarakom</td><td>₹50–100</td><td>India's longest lake. The 14-acre sanctuary is best <strong>Nov–Feb at 6am</strong> — Siberian stork, darter, heron, kingfisher; go with a guide or you'll see a garden. Kumarakom is the resort end of the backwaters: fewer boats, more luxury, less street life.</td></tr>
+        <tr><td><strong>Nehru Trophy Boat Race</strong></td><td>Punnamada Lake, Alleppey</td><td>Free bank space · seats ₹500–5,000</td><td>Held on the second Saturday of August: 100-plus rowers per <strong>chundan vallam</strong>, and among the largest team sporting events on water anywhere. <strong>Book accommodation two to three months ahead.</strong> The Champakulam Moolam race (June/July) is the older, more local one.</td></tr>
+        <tr><td><strong>Alleppey town: the lighthouse, pier &amp; canals</strong></td><td>Alleppey</td><td>Lighthouse ₹25–50</td><td>A 19th-century canal town built as a port — coir warehouses, an 1862 lighthouse, and the ruined sea pier. Fifteen minutes of genuine history that houseboat passengers never see.</td></tr>
+        <tr><td>Marari &amp; Alleppey beach</td><td>10–15 km W</td><td>Free</td><td>Mararikulam is a genuinely lovely, quiet fishing beach with a handful of good properties — the beach-plus-backwater combination most itineraries miss.</td></tr>
+        <tr><td>Pathiramanal island</td><td>Vembanad Lake</td><td>Boat ₹1,000–2,500</td><td>An uninhabited island bird haven between Alleppey and Kumarakom. Dawn.</td></tr>
+        <tr><td>Coir-making villages</td><td>Around Alleppey</td><td>Free</td><td>Alleppey is India's coir capital — retting pits, hand-spinning, and looms weaving mats. Ask a homestay to arrange a visit; it is the region's economic story.</td></tr>
+        <tr><td>Toddy shop (kallu shaappu)</td><td>Canal-side, everywhere</td><td>₹150–400 a meal</td><td>Fresh palm toddy and fiery accompaniments — <strong>karimeen pollichathu, duck roast, kappa</strong>. The best food in Kerala is served in sheds with plastic chairs beside canals.</td></tr>
+      </tbody>
+    </table>
+    <div class="grid2" style="margin-top: var(--space-4);">
+      <div class="card blueprint keep">
+        <div class="card-kicker">The 3-day itinerary that works</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>D1</strong> Arrive Alleppey by 11am; <strong>board the houseboat at noon</strong>; cruise; anchor by 5:30 — then <strong>get off and walk the bund for an hour</strong>, which is the part people skip; dinner on board; sleep to frogs. <strong>D2</strong> Morning cruise 7:30–9am; disembark; move to a <strong>village homestay near Champakulam or Nedumudi</strong>; afternoon <strong>canoe through the narrow canals</strong>; toddy-shop dinner. <strong>D3</strong> <strong>The ₹30 public ferry to Kottayam</strong> or a dawn cycle on the polder bunds; coir village; late lunch; onward to Munnar, Varkala or Kochi. <strong>The core advice: one night on the boat, not two.</strong> The second night is the same five hours of cruising for the same money, and the village is more interesting.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Booking a houseboat without being fleeced</div>
+        <div class="card-body" style="line-height: 1.7;">There are well over a thousand boats and quality varies enormously at identical prices. <strong>Get in writing:</strong> air-conditioning hours (most run the AC only from ~9pm to ~6am on a generator — assume this), which route/canals, where it anchors overnight, all meals, whether fish is included or charged extra, and the exact boarding and disembarking times. <strong>Ask for the classification</strong> — Kerala Tourism grades boats (Silver/Gold/Diamond/Platinum) and issues eco "Green Palm" certification; a certified boat means a holding tank rather than the lake. <strong>Book through the boat owner, Kerala Tourism's DTPC counter or a known agency</strong>, never from a man at the bus stand. <strong>Avoid the peak-season jetty scrum at Finishing Point</strong> — smaller operators from Champakulam or Kainakary board away from the crowd and cruise better water.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">02</span><h2 class="stitle">Experiences</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>Experience</th><th>Cost</th><th>The insider line</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Dawn canoe through the small canals</strong></td><td>₹600–1,500</td><td>Punted, silent, two metres wide, 6am. The best two hours in the backwaters and a fraction of a houseboat's cost.</td></tr>
+        <tr><td><strong>The public ferry</strong></td><td>₹20–40</td><td>Three hours of Vembanad and canals with schoolchildren and vegetable sellers. Unbeatable.</td></tr>
+        <tr><td><strong>Toddy shop lunch</strong></td><td>₹150–400</td><td>Karimeen (pearl spot) fried in banana leaf, duck mappas, tapioca, and toddy tapped that morning. Ask a local which shop; the good ones have no sign.</td></tr>
+        <tr><td>Village homestay with cooking</td><td>₹1,500–4,500 with meals</td><td>Kuttanad families run superb homestays. Learn to make a fish moilee and a thoran; eat on a banana leaf.</td></tr>
+        <tr><td>Snake-boat rowing session</td><td>₹1,500–4,000</td><td>Some clubs let visitors row a smaller chundan or a training boat. Physically humbling and genuinely memorable.</td></tr>
+        <tr><td>Ayurveda (proper, not spa)</td><td>Consultation ₹500–1,500 · programme ₹3,000/day up</td><td>Kerala's monsoon (Jun–Aug) is the traditional season for treatment. Choose a clinic with a registered physician.</td></tr>
+        <tr><td>Kathakali or Kalaripayattu in Kochi</td><td>₹350–800</td><td>Not in Alleppey — but 1.5 h away, and worth building into the trip's start or end.</td></tr>
+        <tr><td>Kayaking Vembanad at sunrise</td><td>₹1,200–2,500</td><td>Several operators run guided kayak routes into channels no motorboat enters.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">03</span><h2 class="stitle">Transportation</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>Mode</th><th>2026 fare</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Fly to Kochi (COK) + 1.5 h road</strong></td><td>₹3,500–8,000 + taxi ₹2,500–3,500</td><td>55 km. Trivandrum (TRV) is 155 km / 3.5 h and useful if pairing with Varkala.</td></tr>
+        <tr><td><strong>Train to Alappuzha</strong></td><td>₹300–1,800</td><td>On the coastal line; good connections from Kochi, Trivandrum, Bengaluru and Mumbai. The station is 4 km from the jetties.</td></tr>
+        <tr><td><strong>State Water Transport ferries</strong></td><td>₹20–40</td><td><strong>The backwaters' actual public transport.</strong> Alappuzha–Kottayam, Alappuzha–Changanassery and local village routes. Timetables at the jetty; services reduce in high water.</td></tr>
+        <tr><td>Houseboat</td><td>₹7,000–60,000/night</td><td>Includes crew and meals. <strong>Noon boarding, ~9am disembark, anchored overnight by regulation.</strong></td></tr>
+        <tr><td>Shikara (small motorboat)</td><td>₹1,000–2,500 for 2–4 h</td><td>The hourly alternative — goes where houseboats can't, and no overnight commitment.</td></tr>
+        <tr><td>Canoe (punted)</td><td>₹600–1,500</td><td>The narrow-canal option. Silent, and the reason to come.</td></tr>
+        <tr><td>Auto-rickshaw</td><td>₹50–350</td><td>Alleppey town and the jetties. Agree fares; the jetty area is where the touting concentrates.</td></tr>
+        <tr><td>Onward: Munnar / Varkala / Kochi</td><td>Car ₹3,000–6,000</td><td>Munnar 5 h, Varkala 3 h, Kochi 1.5 h. Trains to Varkala and Kochi are cheaper and about as fast.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">04</span><h2 class="stitle">Traveller's secrets</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">Free, actually free</div>
+        <div class="card-body" style="line-height: 1.7;">Walking the <strong>polder bunds</strong> of Kuttanad — kilometres of paddy below sea level with canals above it, and no ticket. The canal-side lanes of Alleppey town. Champakulam's churches. Watching a snake-boat crew train at dusk. The coir retting pits and hand-spinners. Sunset over Vembanad from any western bund. And the almost-free one that beats most paid options: <strong>the ₹30 public ferry</strong>, which is three hours on exactly the water a houseboat charges ₹12,000 for. Kerala's backwaters are the clearest case in this volume of the cheap version being the better one.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Money mechanics</div>
+        <div class="card-body" style="line-height: 1.7;">The houseboat dominates the budget and is the one place to be careful. <strong>Village homestays ₹1,500–4,500 with meals; heritage and lakeside hotels ₹4,000–12,000; Kumarakom luxury resorts ₹18,000–70,000.</strong> Meals ₹150–500; toddy-shop feasts ₹150–400. Cards and UPI widely accepted; carry cash for canoes, ferries and toddy shops. <strong>Peak is mid-December to mid-January</strong> (houseboat rates roughly double and the jetty is chaos) and <strong>Nehru Trophy weekend in August</strong>; <strong>June–September is 40–60% cheaper</strong>, greener and, for the canals, lovely. Kerala's alcohol retail is state-run and limited — houseboats will usually source beer if asked in advance.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">The trap roster</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Booking two nights on a houseboat</strong> for ten hours of cruising. <strong>Booking from a tout at the bus stand or railway station.</strong> <strong>Not asking about the anchoring spot</strong> — the classic disappointment is a "private backwater night" spent rafted to fifteen other boats in a lake. <strong>Assuming AC runs all night</strong> — it usually doesn't. <strong>"Fish included"</strong> that becomes a ₹1,500 add-on at dinner. <strong>Uncertified boats</strong> discharging sewage into the water you're photographing. <strong>Peak-season Finishing Point</strong>, where a hundred boats board at once. <strong>Skipping the canoe</strong> because you already paid for a boat. And: <strong>swimming in the backwaters</strong>, which are polluted in places and have strong lake currents.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Etiquette that matters</div>
+        <div class="card-body" style="line-height: 1.7;">The canals are <strong>front gardens</strong> — people bathe, wash clothes, brush their teeth and worship a few metres from your boat. <strong>Do not photograph people bathing</strong>, and lower your voice and your music when passing houses; the noise from houseboat sound systems is a long-standing local grievance. <strong>Never throw anything into the water</strong>, including food and cigarette ends. Cover shoulders and knees in villages and churches; Kerala is liberal but not coastal-resort casual once you're off the boat. Tip the crew (₹500–1,000 for a night is normal and they're on modest wages). And if a homestay family cooks for you, eat what's served and sit with them — that's the arrangement.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">05</span><h2 class="stitle">Food guide</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">Must eat · must drink</div>
+        <div class="card-body" style="line-height: 1.7;">Kuttanad cooking is duck, freshwater fish, coconut and tapioca. <strong>Karimeen pollichathu</strong> — pearl spot marinated, wrapped in banana leaf and grilled — is the region's signature and should be eaten at least twice. <strong>Duck roast (tharavu ularthiyathu)</strong> and <strong>duck mappas</strong>, which are Kuttanad specialities you won't find elsewhere. <strong>Kappa</strong> (tapioca) with fish curry. <strong>Meen pollichathu</strong>, <strong>chemmeen (prawn) moilee</strong>, <strong>appam and stew</strong>, <strong>puttu</strong>, <strong>Kerala sadya</strong> on a banana leaf. Drink <strong>toddy</strong> (fresh, in the morning; it ferments through the day), <strong>tender coconut</strong>, and <strong>sambharam</strong> (spiced buttermilk).</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Where · vegetarian · protocol</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Where:</strong> the <strong>toddy shops</strong> first — canal-side, unmarked, and the best food in the chapter; then Thaff and the Alleppey town restaurants; Hotel Aryaas and the local "meals" places for ₹150 banana-leaf lunches; and your houseboat's crew, who cook well and to order. <strong>Vegetarian:</strong> entirely easy — the sadya repertoire (avial, olan, thoran, erissery, pachadi) is one of India's best vegetarian traditions, and every homestay does it. Say so when booking a boat, since the default menu is fish-heavy. <strong>Protocol:</strong> lunch is the main meal; toddy shops open midday and are informal, male-dominated and entirely welcoming; and ask the boat crew to cook the fish <strong>they</strong> would buy, not the one on the laminated menu.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">06</span><h2 class="stitle">Shopping by budget</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th style="width: 120px;">Band</th><th>Buy this</th><th>Where</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Under ₹1,500</strong></td><td><strong>Coir mats and rope</strong> from an Alleppey workshop (this is the world's coir capital), banana chips, Kerala coconut oil, jackfruit and tapioca chips, kudampuli (Garcinia) for fish curry, bell-metal spoons</td><td>Alleppey coir units, Mullackal Bazaar</td></tr>
+        <tr><td><strong>Under ₹5,000</strong></td><td>Handwoven <strong>kasavu</strong> cotton with gold border, coir floor coverings and rugs, brass and bell-metal <strong>uruli</strong> and lamps, spice sets</td><td>Mullackal, Kochi on the way out</td></tr>
+        <tr><td><strong>Under ₹20,000</strong></td><td>Large bell-metal vessels, an <strong>Aranmula kannadi</strong> (the metal-alloy mirror, made 40 km away and a genuinely singular object), antique-style rosewood and teak</td><td>Aranmula, Kochi antique dealers</td></tr>
+        <tr><td><strong>Under ₹1,00,000</strong></td><td>Antique Kerala woodwork — carved doors, granary panels, nettipattam elephant caparisons. Reputable dealers arrange shipping and export papers</td><td>Established dealers, Kochi/Ernakulam</td></tr>
+        <tr><td><strong>Skip</strong></td><td>"Ayurvedic" oils sold on the jetty, mass-printed "Kathakali" masks, and spice packets bought anywhere a driver took you</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">07</span><h2 class="stitle">Photography guide</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">Light table</div>
+        <div class="card-body" style="line-height: 1.7;">Water, palms and haze: <strong>the backwaters photograph well only at the ends of the day</strong>, when the light is warm and low and the water is still. Midday is white sky and flat green. <strong>The icons:</strong> a punted canoe in a two-metre canal at 6:30am with mist; a chundan vallam crew training at dusk; paddy polders from a bund with a canal above field level (the image that explains Kuttanad); Chinese-style dip nets and stilt fishers in silhouette; a toddy tapper up a palm; the houseboat fleet from the shore at sunset. <strong>Kit:</strong> a fast standard zoom, a polariser for the water, and <strong>a dry bag — you are on and beside water for three days</strong>, in the most humid chapter of this volume. Silica gel in the camera bag, and let lenses acclimatise leaving the AC.</div>
+      </div>
+      <div class="card blueprint keep" style="border-color: var(--color-accent-700);">
+        <div class="card-kicker">Drone law &amp; the manners problem</div>
+        <div class="card-body" style="line-height: 1.7;">DGCA rules apply — register, under 120 m, VLOS, never over people. The specific issue in the backwaters is not law but density: <strong>the canals are lined with houses, and flying over them is flying over people's bathrooms and courtyards.</strong> The Kumarakom bird sanctuary and other protected wetlands prohibit drones outright, and the Kochi airport CTR affects the northern approach. If you fly, do it over open lake away from boats and homes, with your host's knowledge, after a Digital Sky check. Most of the aerial backwater footage you have seen was shot with permission from operators who live here.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">08</span><h2 class="stitle">Romance guide</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">The classics, done right</div>
+        <div class="card-body" style="line-height: 1.7;">A single-bedroom houseboat with a crew of three, anchored on a narrow canal rather than a crowded lake, with dinner cooked on board and frogs after dark. A dawn canoe with mist on the water and no engine. A toddy-shop lunch beside a canal. A homestay veranda in the rain. Sunset over Vembanad from a bund with nobody else on it. <strong>Proposal spots:</strong> the houseboat's upper deck at sunset; a canoe stopped in a lily channel at 6:30am; the lakeside lawn of a Kumarakom property at dusk. <strong>The practical advice: pay for the smallest boat with the best anchorage</strong> rather than the biggest boat on the busiest water.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Worth the splurge · skip</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Splurge:</strong> a <strong>certified premium single-bedroom houseboat</strong> (₹18,000–35,000) — the difference in food, crew, cleanliness and anchoring is large and it is a once-in-a-trip night; or a lakeside Kumarakom heritage property (₹20,000–70,000), several of which are among India's best hotels; a serious Ayurvedic programme. <strong>Skip:</strong> the second houseboat night; multi-bedroom party boats; "candlelight dinner on deck" upsells (you are already having dinner on deck); and Kumarakom resorts booked <em>instead</em> of a village stay — the resort is lovely and shows you nothing of the backwaters.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">09</span><h2 class="stitle">Weather &amp; contingency plans</h2></div>
+    <p style="font-family: var(--font-body); font-size: 14px; line-height: 1.6; max-width: 76ch; margin: 0 0 var(--space-4);"><strong>Nov–Feb:</strong> 22–32°C, humid, dry, calm water — the season, with peak crowding and pricing at Christmas and New Year. <strong>Mar–May:</strong> 26–36°C and very humid; the water is low and the heat on an un-air-conditioned deck is significant. <strong>Jun–Sep (monsoon):</strong> heavy rain in bursts, 24–30°C, the paddy at its greenest, <strong>the snake-boat season, Onam, and Ayurveda's traditional treatment window</strong> — and <strong>real flood risk</strong>: Kuttanad lies below sea level and has flooded severely in recent monsoons, occasionally suspending boat operations. <strong>Oct:</strong> clearing, green, cheap and excellent. <strong>Contingency rule: monsoon here is beautiful and legitimate, but check flood advisories before travelling and keep the itinerary loose.</strong></p>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">Rain-day circuit</div>
+        <div class="card-body" style="line-height: 1.7;">Rain is not a problem in the backwaters — a covered houseboat deck or a homestay veranda in a downpour is arguably the best version of the place. Add: a coir workshop, the Alleppey lighthouse and canal-town walk, a Champakulam church, an Ayurvedic treatment, a cooking session, and the <strong>public ferry</strong>, which runs regardless and is covered.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">If it's closed / cancelled</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Boats suspended (flood or high water)</strong> → village homestays, bund walks and the Kumarakom sanctuary continue; consider shifting to Kochi. <strong>Peak-season jetty chaos</strong> → board from Champakulam, Kainakary or Kumarakom instead of Finishing Point. <strong>Nehru Trophy and nothing available</strong> → stay in Kottayam or Cherthala and come in for the day. <strong>Houseboat not as described</strong> → refuse to board and call the Kerala Tourism/DTPC helpline before paying the balance; this is the one moment you have leverage. <strong>Ferry timetable changed</strong> → they do, seasonally; ask at the jetty the day before.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">10</span><h2 class="stitle">The 25 mistakes tourists make</h2></div>
+    <ol class="mistakes">
+      <li>Booking two nights on a houseboat.</li>
+      <li>Expecting the boat to cruise at night. It can't.</li>
+      <li>Not asking where it anchors.</li>
+      <li>Assuming the air-conditioning runs all night.</li>
+      <li>Not getting meals and fish charges in writing.</li>
+      <li>Booking from a tout at the station or bus stand.</li>
+      <li>Choosing an uncertified boat that discharges into the water.</li>
+      <li>Boarding at Finishing Point at Christmas.</li>
+      <li>Never taking a punted canoe into the narrow canals.</li>
+      <li>Never discovering the ₹30 public ferry.</li>
+      <li>Staying only on the boat and never in a village.</li>
+      <li>Not walking the polder bunds.</li>
+      <li>Photographing people bathing in the canals.</li>
+      <li>Playing loud music through a residential canal.</li>
+      <li>Throwing anything into the water.</li>
+      <li>Swimming in the backwaters.</li>
+      <li>Never eating at a toddy shop.</li>
+      <li>Missing karimeen pollichathu entirely.</li>
+      <li>Not telling the crew you're vegetarian in advance.</li>
+      <li>Not tipping a three-person crew who cooked for you.</li>
+      <li>Visiting in April and cooking on an open deck.</li>
+      <li>Travelling in monsoon without checking flood advisories.</li>
+      <li>Turning up for the Nehru Trophy without a bed booked.</li>
+      <li>Treating Kumarakom resort grounds as "the backwaters".</li>
+      <li>Giving the whole region one night in transit between Kochi and Munnar.</li>
+    </ol>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">11</span><h2 class="stitle">Safety file</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">Threat model</div>
+        <div class="card-body" style="line-height: 1.7;">Low crime, high water. The real risks: <strong>drowning</strong> — Vembanad is large with real currents, the canals are deeper than they look, and <strong>boats are legally required to carry life jackets; check that yours does before boarding</strong>; <strong>waterborne illness</strong> (do not swim, and drink only sealed or filtered water); <strong>mosquitoes</strong>, which here are a genuine dengue and chikungunya vector — repellent and nets matter; and <strong>monsoon flooding</strong> in a region below sea level. Overloaded tourist boats have capsized in Kerala in the past; refuse a boat that looks crowded or lacks jackets. <strong>Women travellers:</strong> Kerala is among the most comfortable states in India — high literacy, responsive police, and a strong homestay culture; the specific caution is being alone overnight on a boat with an unknown crew, which is why booking a certified operator matters.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Emergency card</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>112</strong> emergency · <strong>1077</strong> district disaster helpline · Kerala Tourism / DTPC Alappuzha for houseboat disputes, which they do act on. Hospitals: Alappuzha's district and medical-college hospitals are good; <strong>Kochi (1.5 h)</strong> for anything major. Carry strong repellent, an antihistamine, ORS, and a dry bag. Confirm life jackets and a fire extinguisher on the boat. Note the crew's phone number and share your boat's name with someone on shore — boats look identical at a jetty of two hundred.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">12</span><h2 class="stitle">Digital kit</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>App / site</th><th>Job</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>Kerala Tourism (keralatourism.org) &amp; DTPC Alappuzha</td><td>Classified houseboats &amp; complaints</td><td>Boat grading and eco certification; the place to complain</td></tr>
+        <tr><td>Kerala State Water Transport Dept</td><td>Public ferry timetables</td><td>Confirm at the jetty; schedules shift seasonally</td></tr>
+        <tr><td>IRCTC</td><td>Alappuzha trains</td><td>Coastal line; cheap and frequent</td></tr>
+        <tr><td>IMD Kerala + district flood alerts</td><td>Monsoon safety</td><td>Kuttanad is below sea level; alerts matter</td></tr>
+        <tr><td>Nehru Trophy dates</td><td>August race</td><td>Second Saturday of August; book 2–3 months out</td></tr>
+        <tr><td>eBird</td><td>Kumarakom &amp; Pathiramanal</td><td>Nov–Feb migratory season</td></tr>
+        <tr><td>Written booking confirmation</td><td>Your actual protection</td><td>Route, anchorage, AC hours, meals, times — all in writing</td></tr>
+        <tr><td>Repellent &amp; a dry bag</td><td>The two physical essentials</td><td>More useful here than any app</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">13</span><h2 class="stitle">Budget from Mumbai</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>Line item — couple, 3 days</th><th>Comfortable (1 boat night + homestay)</th><th>Premium (premium boat + Kumarakom resort)</th></tr></thead>
+      <tbody>
+        <tr><td>Return flights BOM–COK × 2</td><td>₹12,000–26,000</td><td>₹22,000–38,000</td></tr>
+        <tr><td>Houseboat, 1 night (incl. all meals)</td><td>₹9,000–16,000</td><td>₹25,000–55,000</td></tr>
+        <tr><td>Homestay / resort, 2 nights</td><td>₹4,000–10,000</td><td>₹40,000–1,40,000</td></tr>
+        <tr><td>Canoe, ferry, shikara, entries</td><td>₹2,500–4,500</td><td>₹6,000–12,000</td></tr>
+        <tr><td>Food off the boat</td><td>₹3,000–6,000</td><td>₹12,000–25,000</td></tr>
+        <tr><td>Transfers</td><td>₹5,000–8,000</td><td>₹10,000–16,000</td></tr>
+        <tr><td><strong>Total (ex-shopping)</strong></td><td><strong>≈ ₹36,000–70,000</strong></td><td><strong>≈ ₹1.15–2.85 lakh</strong></td></tr>
+      </tbody>
+    </table>
+    <p style="font-family: var(--font-body); font-size: 12.5px; color: var(--color-neutral-700); margin: var(--space-2) 0 0;">Skip the houseboat entirely — homestay, canoes and public ferries — and two people can do three excellent days here for ₹18,000–25,000. It is the only chapter in Vol. II where the headline attraction is genuinely optional.</p>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">14</span><h2 class="stitle">Final scorecard</h2></div>
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); margin-bottom: var(--space-4);">
+      <div class="card blueprint score"><div class="card-kicker">Overall</div><div class="scoren">8.5<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Food</div><div class="scoren">9<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">History</div><div class="scoren">5.5<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Shopping</div><div class="scoren">5.5<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Nightlife</div><div class="scoren">1.5<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Nature</div><div class="scoren">8<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Hidden gem</div><div class="scoren">5<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Ease of travel</div><div class="scoren">8.5<small>/10</small></div></div>
+    </div>
+    <div class="card blueprint keep">
+      <div class="card-kicker">Verdict</div>
+      <div class="card-body" style="line-height: 1.7;"><strong>Ideal duration:</strong> 3 days — one houseboat night, two in a village. <strong>Would we revisit?</strong> Yes, and without booking a boat at all. The backwaters score highly on food and comfort and are the volume's clearest illustration of a destination whose marketing has replaced its substance: the houseboat is a pleasant hotel room that moves for five hours, and the thing it's parked in front of — a below-sea-level farming society that gets around by canoe — is free, endless, and reached by getting off.</div>
+    </div>
+  </div>
+</doc-page>
+</x-dc>
+</body>
+</html>

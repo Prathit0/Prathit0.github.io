@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/modernist-2a780c35-45eb-4ade-b4c6-fd091c39597d/styles.css">
+  <script src="_ds/modernist-2a780c35-45eb-4ade-b4c6-fd091c39597d/_ds_bundle.js"></script>
+  <style>
+    @keyframes marq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @keyframes pop { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--color-bg); }
+    a { color: var(--color-accent-700); text-decoration: none; }
+    a:hover { color: var(--color-accent-600); }
+    * { -webkit-tap-highlight-color: transparent; }
+    ::selection { background: var(--color-accent); color: #fff; }
+    /* full-colour photos */
+    .grayscale, .grayscale img { filter: none !important; -webkit-filter: none !important; }
+    img { filter: saturate(1.06) contrast(1.02); }
+  </style>
+</helmet>
+<div style="max-width: 1180px; margin: 0 auto; padding: 0 24px 120px; font-family: var(--font-body); color: var(--color-text);">
+
+  <div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 2px solid var(--color-divider); padding: 20px 0 12px; position: sticky; top: 0; background: var(--color-bg); z-index: 20;">
+    <span style="font-family: var(--font-heading); font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 700;">Atlas <span style="color: var(--color-accent);">LIVE</span></span>
+    <span style="font-family: var(--font-heading); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-neutral-600);">25 places · pick your vibe</span>
+  </div>
+
+  <div style="overflow: hidden; border-bottom: 2px solid var(--color-divider); padding: 10px 0;">
+    <div style="display: flex; gap: 40px; width: max-content; animation: marq 32s linear infinite; font-family: var(--font-heading); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-accent);">
+      <span>₹18k flights to Bangkok</span><span>·</span><span>Balloons at 5:45 in Cappadocia</span><span>·</span><span>Free museums in London</span><span>·</span><span>The ₹24 abra in Dubai</span><span>·</span><span>Aurora season Sep–Mar</span><span>·</span><span>Japan is 30% cheaper now</span><span>·</span>
+      <span>₹18k flights to Bangkok</span><span>·</span><span>Balloons at 5:45 in Cappadocia</span><span>·</span><span>Free museums in London</span><span>·</span><span>The ₹24 abra in Dubai</span><span>·</span><span>Aurora season Sep–Mar</span><span>·</span><span>Japan is 30% cheaper now</span><span>·</span>
+    </div>
+  </div>
+
+  <div style="padding: 56px 0 40px; border-bottom: 2px solid var(--color-divider);">
+    <div style="font-family: var(--font-heading); font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--color-accent-700); font-weight: 700;">The Traveller's Atlas · Vol. I</div>
+    <h1 style="font-family: var(--font-heading); font-weight: 800; font-size: clamp(46px, 9vw, 104px); line-height: 0.92; letter-spacing: -0.03em; text-transform: uppercase; margin: 14px 0 0;">Where to<br>next?</h1>
+    <p style="font-size: 17px; line-height: 1.55; max-width: 58ch; margin: 24px 0 0; color: var(--color-neutral-800);">Twenty-five destinations, real 2026 prices, budgets from Mumbai. Tap a vibe, sort by what you actually care about, and find the month that fits your leave.</p>
+    <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px;">
+      <a href="#picker" style="font-family: var(--font-heading); font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; background: var(--color-accent); color: #fff; padding: 14px 20px; border: 2px solid var(--color-accent);">Find my trip →</a>
+      <a href="#calendar" style="font-family: var(--font-heading); font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; border: 2px solid var(--color-text); padding: 14px 20px; color: var(--color-text);">Month by month</a>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border-bottom: 2px solid var(--color-divider);">
+    <div style="padding: 22px 0; border-right: 2px solid var(--color-divider);"><div style="font-family: var(--font-heading); font-size: 40px; font-weight: 800; line-height: 1;">25</div><div style="font-family: var(--font-heading); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-neutral-600); margin-top: 4px;">Destinations</div></div>
+    <div style="padding: 22px 0 22px 22px; border-right: 2px solid var(--color-divider);"><div style="font-family: var(--font-heading); font-size: 40px; font-weight: 800; line-height: 1;">₹1.0L</div><div style="font-family: var(--font-heading); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-neutral-600); margin-top: 4px;">Cheapest trip</div></div>
+    <div style="padding: 22px 0 22px 22px; border-right: 2px solid var(--color-divider);"><div style="font-family: var(--font-heading); font-size: 40px; font-weight: 800; line-height: 1;">14</div><div style="font-family: var(--font-heading); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-neutral-600); margin-top: 4px;">Sections each</div></div>
+    <div style="padding: 22px 0 22px 22px;"><div style="font-family: var(--font-heading); font-size: 40px; font-weight: 800; line-height: 1;">100</div><div style="font-family: var(--font-heading); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-neutral-600); margin-top: 4px;">Lifetime trips</div></div>
+  </div>
+
+  <div id="picker" style="padding: 48px 0 0;">
+    <h2 style="font-family: var(--font-heading); font-size: clamp(28px, 5vw, 46px); font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; margin: 0;">Pick your vibe</h2>
+    <p style="font-size: 14px; color: var(--color-neutral-700); margin: 8px 0 20px;">Filters stack with sort. Everything's live — no page reloads.</p>
+    {{ filterBar }}
+    {{ sortBar }}
+    <div style="font-family: var(--font-heading); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-700); font-weight: 700; margin: 22px 0 12px;">{{ countLabel }}</div>
+    {{ cards }}
+  </div>
+
+  <div id="calendar" style="padding: 72px 0 0;">
+    <div style="border-top: 2px solid var(--color-divider); padding-top: 40px;">
+      <div style="font-family: var(--font-heading); font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--color-accent-700); font-weight: 700;">The calendar</div>
+      <h2 style="font-family: var(--font-heading); font-size: clamp(30px, 6vw, 58px); font-weight: 800; text-transform: uppercase; letter-spacing: -0.025em; margin: 12px 0 0; line-height: 0.95;">Go here, this month</h2>
+      <p style="font-size: 16px; line-height: 1.55; max-width: 62ch; margin: 18px 0 0; color: var(--color-neutral-800);">Weather, prices and crowds move together. This is the twelve-month map of where the good version of each place actually happens — tap a month.</p>
+    </div>
+    {{ monthTabs }}
+    {{ monthPanel }}
+    {{ calendarGrid }}
+  </div>
+
+  <div style="border-top: 2px solid var(--color-divider); margin-top: 72px; padding-top: 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: baseline; justify-content: space-between;">
+    <div style="font-family: var(--font-heading); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-neutral-600);">The Traveller's Atlas · Edition 2026 · Prices researched Aug 2026</div>
+    <span style="display: flex; gap: 20px;">
+      <a href="india.html" style="font-family: var(--font-heading); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; border-bottom: 2px solid var(--color-accent);">Vol. II — India LIVE →</a>
+      <a href="contents.html" style="font-family: var(--font-heading); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; border-bottom: 2px solid var(--color-accent);">Open the full book →</a>
+    </span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1180}}">
+const IMG = n => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(n)}?width=900`;
+
+const DEST = [
+  ['Paris','France','paris.html','Tour_Eiffel_Wikimedia_Commons.jpg',['romance','culture','food'],270,5,9.5,'Bakery croissant at 8am beats every restaurant in the city.','Apr–Jun · Sep–Oct'],
+  ['Rome','Italy','rome.html','Colosseo_2020.jpg',['culture','food','romance'],250,4,9,'Colosseum tickets drop exactly 30 days out. Set an alarm.','Apr–May · Oct'],
+  ['Santorini','Greece','santorini.html','Oia_Santorini_Greece.jpg',['romance','beach'],290,4,8.5,'Skip the Oia sunset scrum — Imerovigli has the same sky, no crowd.','May · Oct'],
+  ['Interlaken','Switzerland','interlaken.html','Lauterbrunnen_valley.jpg',['nature','adventure'],330,5,9,'Half Fare Card pays for itself in two mountain trips.','Jun–Sep'],
+  ['London','UK','london.html','Palace_of_Westminster,_London_-_Feb_2007.jpg',['culture','food','city'],300,5,9,'Every major museum is free. Every single one.','May–Sep'],
+  ['Amsterdam','Netherlands','amsterdam.html','Canal_in_Amsterdam.jpg',['city','culture'],240,4,8.5,'Anne Frank tickets release Tuesdays, 13:30 IST. They vanish in minutes.','Apr · Sep'],
+  ['Prague','Czechia','prague.html','Charles_Bridge,_Prague.jpg',['culture','budget','romance'],200,4,9,'Charles Bridge at 6:15am is empty. At 10am it is a mall corridor.','Apr–May · Sep–Oct'],
+  ['Istanbul','Türkiye','istanbul.html','Hagia_Sophia_Mars_2013.jpg',['culture','food','budget'],200,5,9.5,'The ₹95 commuter ferry IS the Bosphorus cruise.','Apr–Jun · Sep–Nov'],
+  ['Cappadocia','Türkiye','cappadocia.html','Cappadocia_balloons.jpg',['adventure','nature','romance'],150,3,9,'Book the balloon for your FIRST morning. 1 in 4 gets cancelled.','Apr–Jun · Sep–Oct'],
+  ['Dubai','UAE','dubai.html','Dubai_skyline_2015.jpg',['city','shopping','luxury'],190,4,8,'The AED 1 abra across the Creek is the best value on earth.','Nov–Mar'],
+  ['Bali','Indonesia','bali.html','Tegallalang_Rice_Terrace.jpg',['beach','nature','budget'],190,7,9,'Two bases, never one. Traffic makes 40km a two-hour trip.','Apr–Oct'],
+  ['Singapore','Singapore','singapore.html','Marina_Bay_Sands.jpg',['food','city','family'],180,4,8.5,'Both nightly light shows are free. Nobody tells you this.','Feb–Apr'],
+  ['Bangkok','Thailand','bangkok.html','Wat_Arun_Bangkok.jpg',['food','budget','city'],100,4,9,'Visa-free, 4.5 hours, ₹150 street food. The easiest yes in the book.','Nov–Feb'],
+  ['Phuket & Krabi','Thailand','phuket-krabi.html','Phi_Phi_Islands.jpg',['beach','adventure','budget'],140,6,8.5,'Take the 7am boat to Maya Bay. You beat the entire armada.','Nov–Apr'],
+  ['Hanoi & Ha Long','Vietnam','hanoi-halong.html','Ha_Long_Bay,_Vietnam.jpg',['food','nature','budget'],120,6,9,'Lan Ha Bay over classic Ha Long: same karsts, quarter the boats.','Oct–Dec · Mar–Apr'],
+  ['Tokyo & Kyoto','Japan','tokyo-kyoto.html','Lake_Kawaguchiko_Sakura_Mount_Fuji_3.JPG',['food','culture','city'],310,9,10,'The weak yen has made Japan 30% cheaper than 2021. Go now.','Mar–Apr · Oct–Nov'],
+  ['Sri Lanka','Sri Lanka','sri-lanka.html','Sigiriya_Rock.jpg',['nature','budget','culture'],80,9,9,'Two monsoons means somewhere on the island is always in season.','Dec–Mar'],
+  ['Maldives','Maldives','maldives.html','Maldives_-_Kurumba_Island.jpg',['beach','romance','luxury'],110,5,8.5,'Guesthouse islands swim the same reefs at a tenth the price.','Dec–Apr'],
+  ['Masai Mara','Kenya','masai-mara.html','Masai_Mara_National_Reserve.jpg',['nature','adventure','luxury'],520,5,9.5,'Stay in a conservancy: 3 vehicles at a sighting, not 20.','Jul–Oct'],
+  ['Cairo & Luxor','Egypt','cairo-luxor.html','Kheops-Pyramid.jpg',['culture','budget'],250,7,9,'The world\u2019s cheapest great balloon flight is over the Valley of the Kings.','Oct–Apr'],
+  ['New York','USA','new-york.html','New_york_times_square-terabass.jpg',['city','food','shopping'],440,6,9.5,'Enter five Broadway lotteries daily. You\u2019ll win twice a week.','Sep–Oct · Apr–May'],
+  ['Cusco & Machu Picchu','Peru','cusco-machu-picchu.html','Machu_Picchu,_Peru_(2018).jpg',['adventure','nature','culture'],440,8,9.5,'Sleep in the Sacred Valley first. Cusco at 3,400m will flatten you.','May–Sep'],
+  ['Iceland','Iceland','iceland.html','Kirkjufellsfoss.jpg',['nature','adventure'],430,9,9.5,'You don\u2019t need an aurora tour. You need a dark pullout and patience.','Jun–Aug · Sep–Mar'],
+  ['Sydney','Australia','sydney.html','Sydney_Opera_House_and_Harbour_Bridge_Dusk_(2)_2019-06-21.jpg',['beach','city','family'],370,6,9,'The ₹640 Manly ferry outclasses every paid harbour cruise.','Oct–Nov · Mar–Apr'],
+  ['Queenstown','New Zealand','queenstown.html','Queenstown,_New_Zealand_(Unsplash).jpg',['adventure','nature'],450,6,9.5,'Bungy was invented here. So was the excuse not to.','Mar–Apr · Dec–Feb']
+];
+
+const VIBES = [
+  ['all','Everything'],['budget','Budget'],['beach','Beaches'],['adventure','Adrenaline'],
+  ['romance','Romance'],['food','Food'],['nature','Nature'],['culture','Culture'],
+  ['city','Big city'],['luxury','Splurge'],['family','Family'],['shopping','Shopping']
+];
+const SORTS = [['rank','Top rated'],['cheap','Cheapest'],['short','Shortest trip']];
+
+const MONTHS = [
+  ['JAN','January','Dry-season Asia and the Gulf are at their absolute best; Europe is cheap and cold.',[['Bangkok','Peak cool-dry season — 24–32°C, zero rain'],['Sri Lanka','South-west coast in full sun'],['Dubai','Perfect 22°C days, desert-camp weather'],['Maldives','Peak dry season, flat seas'],['Queenstown','Southern summer, 21:30 sunsets']]],
+  ['FEB','February','The sweet spot for South-East Asia and the Gulf before the heat lands.',[['Singapore','Least-wet month of the year'],['Phuket & Krabi','Calm Andaman seas, no monsoon'],['Bangkok','Still cool, still cheap'],['Cairo & Luxor','25°C in Luxor instead of 45°C'],['Maldives','Dry, bright, honeymoon season']]],
+  ['MAR','March','Cherry blossom starts, Europe wakes up, the Andes dry out.',[['Tokyo & Kyoto','Sakura from late March — book 6 months out'],['Sydney','Autumn: warm sea, clear light, no crowds'],['Queenstown','Golden poplars, the photographer\u2019s month'],['Sri Lanka','Last of the perfect south-coast weather'],['Hanoi & Ha Long','Spring mist on the karsts']]],
+  ['APR','April','Peak-quality Europe before peak-price Europe. The best all-round travel month.',[['Paris','Chestnut blossom, 18°C, terraces open'],['Istanbul','Tulip festival — Istanbul\u2019s before Amsterdam\u2019s'],['Amsterdam','Tulip season, King\u2019s Day energy'],['Cappadocia','Clear balloon mornings, green valleys'],['Prague','Cheap, warm, pre-summer crowds']]],
+  ['MAY','May','Shoulder-season gold: Mediterranean warmth at 40% off, Andes open.',[['Santorini','Warm sea, half the price, no cruise crush'],['Rome','Before the July furnace, after the rain'],['Cusco & Machu Picchu','Dry season opens, trail permits live'],['London','Chelsea in bloom, 20°C, long evenings'],['New York','Blossom, Manhattanhenge late in the month']]],
+  ['JUN','June','Alpine season starts, the midnight sun arrives, monsoon hits India.',[['Interlaken','Trails clear, cable cars all running'],['Iceland','Midnight sun — golden hour till 1am'],['Paris','Fête de la Musique on the 21st, free, everywhere'],['Istanbul','Long evenings on the Bosphorus'],['Masai Mara','Shoulder pricing before migration peak']]],
+  ['JUL','July','Migration begins. Europe is hot and full; go north or go on safari.',[['Masai Mara','The Great Migration river crossings start'],['Iceland','Puffins, whales, 24-hour light'],['Interlaken','Peak alpine hiking'],['Bali','Dry-season best, before August peak'],['Queenstown','Ski season, Southern Hemisphere powder']]],
+  ['AUG','AUGUST — the honest warning','Europe is at maximum price and minimum locals. Go east or south instead.',[['Masai Mara','Migration at full volume'],['Bali','Dry, bright, busy'],['Iceland','Still bright, warmest month'],['Sri Lanka','East coast in season while the south rains'],['Queenstown','Late-season snow']]],
+  ['SEP','September','The connoisseur\u2019s month. Everything good, nothing crowded.',[['Rome','Warm stone, thin crowds, harvest food'],['New York','The city\u2019s best self — 24°C and electric'],['Prague','Golden light, empty bridge mornings'],['Iceland','Aurora season opens with mild weather'],['Amsterdam','Canal light at its best']]],
+  ['OCT','October','Autumn colour, aurora nights, and the last of the Mediterranean.',[['Tokyo & Kyoto','Momiji foliage from late October'],['Santorini','Last warm week, half-price hotels'],['Cairo & Luxor','Season opens — sightseeing without heatstroke'],['Masai Mara','Final migration weeks'],['Hanoi & Ha Long','The gold window: dry, 25°C']]],
+  ['NOV','NOVEMBER','Aurora, autumn foliage and the Gulf reopening. Underrated all round.',[['Tokyo & Kyoto','Peak momiji, the year\u2019s best light'],['Dubai','Season opens, 26°C, desert nights'],['Iceland','Aurora + few tourists + cheap cars'],['Bangkok','Cool-dry season begins'],['Sydney','Jacaranda purple, whale season ends']]],
+  ['DEC','December','Christmas-market Europe, or flip hemispheres for summer.',[['Prague','Christmas markets, snow on the spires'],['London','Lights, theatre, museum season'],['Maldives','Peak dry season begins'],['Sri Lanka','South-west coast reopens'],['Queenstown','Long summer evenings, lake swims']]]
+];
+
+class Component extends DCLogic {
+  state = { vibe: 'all', sort: 'rank', month: new Date().getMonth(), open: null };
+
+  chip(label, active, onClick, key) {
+    return React.createElement('button', {
+      key, onClick,
+      style: {
+        font: '700 12px/1 var(--font-heading)', letterSpacing: '0.1em', textTransform: 'uppercase',
+        padding: '11px 14px', cursor: 'pointer',
+        border: '2px solid ' + (active ? 'var(--color-accent)' : 'var(--color-text)'),
+        background: active ? 'var(--color-accent)' : 'transparent',
+        color: active ? '#fff' : 'var(--color-text)',
+        transition: 'transform .12s ease, background .12s ease, color .12s ease'
+      },
+      onMouseEnter: e => { e.currentTarget.style.transform = 'translateY(-2px)'; if (!active) e.currentTarget.style.background = 'var(--color-accent-100)'; },
+      onMouseLeave: e => { e.currentTarget.style.transform = 'none'; if (!active) e.currentTarget.style.background = 'transparent'; }
+    }, label);
+  }
+
+  bar(v, max) {
+    return React.createElement('div', { style: { height: 6, background: 'var(--color-neutral-200)', marginTop: 5 } },
+      React.createElement('div', { style: { height: '100%', width: (v / max * 100) + '%', background: 'var(--color-accent)', transition: 'width .5s ease' } }));
+  }
+
+  card(d, i) {
+    const [name, country, href, img, tags, cost, days, score, secret, when] = d;
+    const open = this.state.open === name;
+    return React.createElement('div', {
+      key: name,
+      style: {
+        border: '2px solid var(--color-text)', background: 'var(--color-surface, #fff)',
+        animation: `pop .4s ease ${Math.min(i, 10) * 0.03}s both`, display: 'flex', flexDirection: 'column'
+      }
+    },
+      React.createElement('div', { style: { position: 'relative', borderBottom: '2px solid var(--color-text)', overflow: 'hidden' } },
+        React.createElement('img', {
+          src: IMG(img), alt: name, loading: 'lazy',
+          style: { display: 'block', width: '100%', height: 190, objectFit: 'cover', transition: 'transform .6s ease' },
+          onMouseEnter: e => e.currentTarget.style.transform = 'scale(1.06)',
+          onMouseLeave: e => e.currentTarget.style.transform = 'none'
+        }),
+        React.createElement('div', { style: { position: 'absolute', top: 0, left: 0, background: 'var(--color-accent)', color: '#fff', font: '700 12px/1 var(--font-heading)', letterSpacing: '0.1em', padding: '8px 11px' } }, score.toFixed(1))
+      ),
+      React.createElement('div', { style: { padding: '16px 16px 0' } },
+        React.createElement('div', { style: { font: '700 10px/1 var(--font-heading)', letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--color-accent-700)' } }, country),
+        React.createElement('div', { style: { font: '800 25px/1.05 var(--font-heading)', letterSpacing: '-0.02em', textTransform: 'uppercase', marginTop: 5 } }, name),
+        React.createElement('div', { style: { display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 10 } },
+          tags.map(t => React.createElement('span', { key: t, style: { font: '700 10px/1 var(--font-heading)', letterSpacing: '0.1em', textTransform: 'uppercase', border: '2px solid var(--color-neutral-300)', padding: '5px 7px', color: 'var(--color-neutral-700)' } }, t))),
+        React.createElement('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginTop: 16 } },
+          React.createElement('div', null,
+            React.createElement('div', { style: { font: '700 10px/1 var(--font-heading)', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--color-neutral-600)' } }, 'From Mumbai'),
+            React.createElement('div', { style: { font: '800 19px/1 var(--font-heading)', marginTop: 4 } }, '₹' + (cost / 100).toFixed(1) + 'L'),
+            this.bar(cost, 520)),
+          React.createElement('div', null,
+            React.createElement('div', { style: { font: '700 10px/1 var(--font-heading)', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--color-neutral-600)' } }, 'Give it'),
+            React.createElement('div', { style: { font: '800 19px/1 var(--font-heading)', marginTop: 4 } }, days + ' days'),
+            this.bar(days, 9)))
+      ),
+      React.createElement('div', { style: { padding: '14px 16px 0' } },
+        React.createElement('div', { style: { font: '700 10px/1 var(--font-heading)', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--color-neutral-600)' } }, 'Go when'),
+        React.createElement('div', { style: { fontSize: 13.5, marginTop: 4, fontWeight: 600 } }, when)),
+      open ? React.createElement('div', { style: { margin: '14px 16px 0', padding: 13, background: 'var(--color-accent-100)', borderLeft: '4px solid var(--color-accent)', animation: 'pop .25s ease both' } },
+        React.createElement('div', { style: { font: '700 10px/1 var(--font-heading)', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--color-accent-700)' } }, 'The one thing nobody tells you'),
+        React.createElement('div', { style: { fontSize: 14, lineHeight: 1.5, marginTop: 6 } }, secret)) : null,
+      React.createElement('div', { style: { display: 'flex', marginTop: 16, borderTop: '2px solid var(--color-text)' } },
+        React.createElement('button', {
+          onClick: () => this.setState(s => ({ open: s.open === name ? null : name })),
+          style: { flex: 1, font: '700 12px/1 var(--font-heading)', letterSpacing: '0.1em', textTransform: 'uppercase', padding: '14px 10px', border: 'none', borderRight: '2px solid var(--color-text)', background: open ? 'var(--color-text)' : 'transparent', color: open ? 'var(--color-bg)' : 'var(--color-text)', cursor: 'pointer' }
+        }, open ? 'Hide' : 'Secret'),
+        React.createElement('a', {
+          href: href,
+          style: { flex: 1, font: '700 12px/1 var(--font-heading)', letterSpacing: '0.1em', textTransform: 'uppercase', padding: '14px 10px', textAlign: 'center', background: 'var(--color-accent)', color: '#fff' }
+        }, 'Chapter →'))
+    );
+  }
+
+  filtered() {
+    const { vibe, sort } = this.state;
+    let list = vibe === 'all' ? DEST.slice() : DEST.filter(d => d[4].includes(vibe));
+    if (sort === 'cheap') list.sort((a, b) => a[5] - b[5]);
+    else if (sort === 'short') list.sort((a, b) => a[6] - b[6]);
+    else list.sort((a, b) => b[7] - a[7] || a[5] - b[5]);
+    return list;
+  }
+
+  renderVals() {
+    const list = this.filtered();
+    const m = MONTHS[this.state.month];
+
+    return {
+      countLabel: `${list.length} ${list.length === 1 ? 'match' : 'matches'} · sorted by ${SORTS.find(s => s[0] === this.state.sort)[1].toLowerCase()}`,
+
+      filterBar: React.createElement('div', { style: { display: 'flex', gap: 8, flexWrap: 'wrap' } },
+        VIBES.map(([k, label]) => this.chip(label, this.state.vibe === k, () => this.setState({ vibe: k, open: null }), k))),
+
+      sortBar: React.createElement('div', { style: { display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 10, alignItems: 'center' } },
+        React.createElement('span', { style: { font: '700 11px/1 var(--font-heading)', letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--color-neutral-600)', marginRight: 4 } }, 'Sort'),
+        SORTS.map(([k, label]) => this.chip(label, this.state.sort === k, () => this.setState({ sort: k }), 's-' + k))),
+
+      cards: React.createElement('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 20 } },
+        list.map((d, i) => this.card(d, i))),
+
+      monthTabs: React.createElement('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: 8, marginTop: 28 } },
+        MONTHS.map((mm, i) => React.createElement('button', {
+          key: mm[0], onClick: () => this.setState({ month: i }),
+          style: {
+            font: '800 13px/1 var(--font-heading)', letterSpacing: '0.08em', padding: '14px 4px', cursor: 'pointer',
+            border: '2px solid ' + (this.state.month === i ? 'var(--color-accent)' : 'var(--color-text)'),
+            background: this.state.month === i ? 'var(--color-accent)' : 'transparent',
+            color: this.state.month === i ? '#fff' : 'var(--color-text)', transition: 'all .12s ease'
+          }
+        }, mm[0]))),
+
+      monthPanel: React.createElement('div', { key: m[0], style: { border: '2px solid var(--color-text)', marginTop: 20, animation: 'pop .3s ease both' } },
+        React.createElement('div', { style: { background: 'var(--color-accent)', color: '#fff', padding: '20px 22px' } },
+          React.createElement('div', { style: { font: '800 clamp(26px,5vw,42px)/1 var(--font-heading)', textTransform: 'uppercase', letterSpacing: '-0.02em' } }, m[1]),
+          React.createElement('div', { style: { fontSize: 15, lineHeight: 1.5, marginTop: 8, maxWidth: '60ch' } }, m[2])),
+        React.createElement('div', null,
+          m[3].map(([place, why], i) => {
+            const d = DEST.find(x => x[0] === place);
+            return React.createElement('a', {
+              key: place, href: d ? d[2] : '#',
+              style: { display: 'grid', gridTemplateColumns: '58px 1fr', alignItems: 'center', gap: 16, padding: '15px 22px', borderTop: i ? '2px solid var(--color-divider)' : 'none', color: 'var(--color-text)', transition: 'background .12s ease' },
+              onMouseEnter: e => e.currentTarget.style.background = 'var(--color-accent-100)',
+              onMouseLeave: e => e.currentTarget.style.background = 'transparent'
+            },
+              React.createElement('div', { style: { width: 58, height: 58, overflow: 'hidden', border: '2px solid var(--color-text)' } },
+                d ? React.createElement('img', { src: IMG(d[3]), alt: place, loading: 'lazy', style: { width: '100%', height: '100%', objectFit: 'cover' } }) : null),
+              React.createElement('div', null,
+                React.createElement('div', { style: { font: '800 19px/1.1 var(--font-heading)', textTransform: 'uppercase', letterSpacing: '-0.01em' } }, place),
+                React.createElement('div', { style: { fontSize: 13.5, color: 'var(--color-neutral-700)', marginTop: 3 } }, why)));
+          }))),
+
+      calendarGrid: React.createElement('div', { style: { marginTop: 40 } },
+        React.createElement('div', { style: { font: '700 12px/1 var(--font-heading)', letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--color-neutral-600)', marginBottom: 12 } }, 'The whole year at a glance'),
+        React.createElement('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(168px, 1fr))', border: '2px solid var(--color-text)', borderRight: 0, borderBottom: 0 } },
+          MONTHS.map((mm, i) => React.createElement('button', {
+            key: mm[0], onClick: () => { this.setState({ month: i }); },
+            style: { textAlign: 'left', cursor: 'pointer', border: 'none', borderRight: '2px solid var(--color-text)', borderBottom: '2px solid var(--color-text)', background: this.state.month === i ? 'var(--color-accent-100)' : 'transparent', padding: '14px 14px 16px', font: 'inherit', transition: 'background .12s ease' },
+            onMouseEnter: e => e.currentTarget.style.background = 'var(--color-accent-100)',
+            onMouseLeave: e => { if (this.state.month !== i) e.currentTarget.style.background = 'transparent'; }
+          },
+            React.createElement('div', { style: { font: '800 15px/1 var(--font-heading)', letterSpacing: '0.1em', color: 'var(--color-accent-700)' } }, mm[0]),
+            React.createElement('div', { style: { marginTop: 8, display: 'flex', flexDirection: 'column', gap: 3 } },
+              mm[3].slice(0, 3).map(([p]) => React.createElement('div', { key: p, style: { fontSize: 12.5, fontWeight: 600 } }, p)),
+              React.createElement('div', { style: { fontSize: 11.5, color: 'var(--color-neutral-600)', marginTop: 2 } }, '+' + (mm[3].length - 3) + ' more'))))))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<div style="position:sticky;top:0;z-index:99;display:flex;gap:14px;align-items:center;justify-content:space-between;padding:13px 20px;background:linear-gradient(115deg,#2a0f3d 0%,#4c1fb0 55%,#7b3ff2 100%);color:#fff;font:800 11px/1 Archivo,Helvetica,sans-serif;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 6px 24px rgba(42,15,61,.28);">
+<a href="india.html" style="color:#fff;text-decoration:none;background:rgba(255,255,255,.16);padding:9px 14px;border-radius:999px;backdrop-filter:blur(6px);">&#8592; India LIVE</a>
+<span style="background:linear-gradient(115deg,#ffb03a,#ff7a3d 55%,#ff3d2e);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:900;letter-spacing:.14em;">The Traveller's Atlas</span>
+<a href="contents.html" style="color:#fff;text-decoration:none;background:rgba(255,255,255,.16);padding:9px 14px;border-radius:999px;backdrop-filter:blur(6px);">Contents</a>
+</div>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/industry-538b43af-66f3-4b59-a996-aa8df05d5c72/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="atlas-skin.css">
+  <script src="_ds/industry-538b43af-66f3-4b59-a996-aa8df05d5c72/_ds_bundle.js"></script>
+  <script src="./doc-page.js"></script>
+  <script>
+    window.atlasImg = function (el) {
+      var l = (el.dataset.alts || '').split('|').filter(Boolean);
+      if (l.length) { el.dataset.alts = l.slice(1).join('|'); el.src = 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(l[0]) + '?width=1400'; }
+      else { el.style.display = 'none'; el.parentElement.style.background = 'linear-gradient(115deg,#ff3d2e,#ff7a3d 48%,#ffb03a)'; el.parentElement.style.minHeight = '340px'; el.parentElement.style.borderRadius = '22px'; }
+    };
+  </script>
+  <style>
+    doc-page:not(:defined) { visibility: hidden; }
+    a { color: var(--color-accent-700); text-decoration: none; }
+    a:hover { color: var(--color-accent-600); text-decoration: underline; }
+    .sec { break-before: page; }
+    .keep { break-inside: avoid; }
+    .shead { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4); background: var(--color-accent-900); padding: var(--space-2) var(--space-3); }
+    .snum { font-family: var(--font-heading); font-size: 15px; font-weight: 600; border: 1px solid var(--color-accent-400); color: var(--color-accent-100); padding: 4px 10px; }
+    .stitle { font-family: var(--font-heading); font-size: 34px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin: 0; color: var(--color-neutral-100); }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+    .score { text-align: center; padding: var(--space-3); background: var(--color-accent-100); }
+    .scoren { font-family: var(--font-heading); font-size: 34px; font-weight: 600; }
+    .scoren small { font-size: 16px; color: var(--color-neutral-600); }
+    .stat { padding: var(--space-3); background: var(--color-accent-100); }
+    .statv { font-family: var(--font-heading); font-size: 22px; font-weight: 600; }
+    .mistakes { font-family: var(--font-body); font-size: 13px; line-height: 1.75; columns: 2; column-gap: var(--space-6); padding-left: 18px; margin: 0; }
+  </style>
+</helmet>
+<doc-page margin="0.85in">
+  <div slot="footer" style="display: flex; justify-content: space-between; font-family: var(--font-heading); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-neutral-600); padding: 0 0.85in 0.35in;">
+    <span>The Traveller's Atlas · Vol. II</span><span>I-16 · Coorg</span>
+  </div>
+  <div style="display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--color-neutral-400); padding-bottom: var(--space-2); margin-bottom: calc(var(--space-4) * 1.25);">
+    <span style="font-family: var(--font-heading); font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--color-accent-700);">Vol. II — The India Book · Chapter I-16</span>
+    <a href="contents.html" style="font-family: var(--font-heading); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;">← Contents</a>
+  </div>
+  <h1 style="font-family: var(--font-heading); font-weight: 600; font-size: 58px; line-height: 0.95; text-transform: uppercase; margin: 0 0 var(--space-2);">Coorg</h1>
+  <p style="font-family: var(--font-body); font-size: 16px; line-height: 1.6; color: var(--color-neutral-800); max-width: 70ch; margin: 0 0 calc(var(--space-4) * 1.25);">Kodagu — a district of the Western Ghats that grows most of India's coffee under shade trees, and belongs to the Kodava people, who have their own language, their own cuisine, an unusual martial history and a distinctive licence to keep firearms. There is no single sight here worth a photograph queue; the destination is the smell of a coffee estate at 6am, a river you can hear from bed, and food that exists nowhere else in India.</p>
+  <figure class="blueprint keep photo" style="position: relative; margin: 0 0 calc(var(--space-4) * 1.25); border: 1px solid var(--color-neutral-400);">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Abbey_Falls_Coorg.jpg?width=1400" data-alts="Abbey_Falls.jpg|Coorg.jpg" onerror="atlasImg(this)" alt="Abbey Falls, Coorg" style="display: block; width: 100%; height: 340px; object-fit: cover;">
+    <figcaption style="font-family: var(--font-heading); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-neutral-600); padding: var(--space-2) 0 0;">Fig. 01 — Abbey Falls in the coffee country above Madikeri.</figcaption>
+  </figure>
+  <div class="keep" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); margin-bottom: var(--space-4);">
+    <div class="card blueprint stat"><div class="card-kicker">Altitude</div><div class="statv">900–1,750 m</div><div class="card-meta">Madikeri 1,170 m · Tadiandamol 1,748 m</div></div>
+    <div class="card blueprint stat"><div class="card-kicker">Ideal stay</div><div class="statv">4 days</div><div class="card-meta">On one estate, not moving between three towns</div></div>
+    <div class="card blueprint stat"><div class="card-kicker">Best months</div><div class="statv">Oct–Mar</div><div class="card-meta">Jun–Aug for full monsoon green at half price</div></div>
+    <div class="card blueprint stat"><div class="card-kicker">From Mumbai</div><div class="statv">Fly + 3–4 h</div><div class="card-meta">₹7–16k · Mangaluru (3.5 h) or Bengaluru (6 h)</div></div>
+  </div>
+  <p style="font-family: var(--font-body); font-size: 12px; color: var(--color-neutral-600); margin: 0;">Prices researched August 2026. Coorg's roads are narrow, winding and slow — every distance here takes about twice as long as the map says, and that is the main planning constraint.</p>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">01</span><h2 class="stitle">Must-see attractions</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>Attraction</th><th>Where</th><th>2026 price</th><th>Insider play</th></tr></thead>
+      <tbody>
+        <tr><td><strong>A working coffee estate</strong></td><td>Everywhere; stay on one</td><td>Estate stay ₹3,000–12,000; tour ₹300–800</td><td><strong>This is the destination, not an activity.</strong> Arabica and robusta under shade trees, with pepper vines climbing them and cardamom below — a three-layer agroforest. Walk it at 6am with the manager; if you visit in <strong>November–January you'll see the harvest</strong>, and in <strong>March–April the flowering</strong>, when the whole district smells of jasmine for four days.</td></tr>
+        <tr><td><strong>Talakaveri &amp; Bhagamandala</strong></td><td>44 km W of Madikeri</td><td>Free</td><td>The source of the Kaveri, at 1,276 m on Brahmagiri hill, and the confluence temple below it. <strong>Go early and on a clear day</strong> — it's often in cloud. Tula Sankramana (mid-October) is when the spring is said to well up and tens of thousands come.</td></tr>
+        <tr><td><strong>Abbey Falls</strong></td><td>8 km from Madikeri</td><td>₹30–50</td><td>A 21 m fall in a coffee-and-cardamom estate, reached by a hanging bridge. <strong>Spectacular July–November, a trickle by March.</strong> Go at 8am; it's small, the viewing platform is smaller, and by 11 it's a queue.</td></tr>
+        <tr><td><strong>Tadiandamol trek</strong></td><td>Kakkabe, 35 km SW</td><td>₹200–500 permit + guide ₹800–1,500</td><td>Kodagu's highest peak at 1,748 m — a 7 km round trek through shola forest and grassland with a summit view to the Arabian Sea on a clear morning. <strong>The best half-day in the chapter.</strong> Start at 6:30am; check whether forest-department permits/registration are required that season.</td></tr>
+        <tr><td><strong>Nagarhole (Rajiv Gandhi) National Park</strong></td><td>90 km SE</td><td>₹300–1,200 + jeep/bus safari</td><td>A tiger reserve with genuinely high elephant density and a good chance of wild dog, gaur and leopard. Safaris at 6am and 3:30pm, <strong>book at the Nagarhole/Veeranahosahalli gate or through your resort</strong>. Closed during monsoon peak in parts.</td></tr>
+        <tr><td><strong>Dubare Elephant Camp</strong></td><td>30 km E, on the Kaveri</td><td>₹500–1,500</td><td>A forest-department camp of former timber elephants. <strong>Interaction protocols have tightened and rides have been curtailed</strong> — go for the feeding-and-observation session and skip anything involving riding or bathing that puts weight or stress on the animals. Check current rules at the gate.</td></tr>
+        <tr><td><strong>Namdroling Monastery (Golden Temple), Bylakuppe</strong></td><td>34 km E of Madikeri</td><td>Free</td><td>The largest Nyingma teaching centre outside Tibet, with thousands of monks and three 12 m gilded statues in a vast prayer hall. <strong>Genuinely extraordinary and entirely free.</strong> Note: <strong>foreign nationals technically require a Protected Area Permit</strong> for the Tibetan settlement — check current requirements before going.</td></tr>
+        <tr><td><strong>Iruppu Falls &amp; Brahmagiri</strong></td><td>Kutta, 48 km S</td><td>₹50–100</td><td>A 20 m fall on the Kerala border with a Rama-legend temple, in the Brahmagiri Wildlife Sanctuary. Quieter than Abbey and prettier.</td></tr>
+        <tr><td>Madikeri: Raja's Seat &amp; the Fort</td><td>Madikeri town</td><td>₹10–30</td><td>Raja's Seat is the town's sunset garden — pleasant, crowded, and famous mostly for being convenient. The fort's small museum and the Omkareshwara temple are the better twenty minutes.</td></tr>
+        <tr><td>Nisargadhama &amp; Kaveri Nisargadhama</td><td>Kushalnagar, 28 km</td><td>₹20–100</td><td>A river island of bamboo groves reached by a hanging bridge. Family-friendly, and the coracle rides are pleasant.</td></tr>
+        <tr><td>Mandalpatti / Kote Abbi</td><td>20 km from Madikeri</td><td>Jeep ₹1,800–2,800 (mandatory)</td><td>Grassland ridges above the cloud line, reached only by hired 4×4 over a very rough track. <strong>Sunrise here beats every named viewpoint in Coorg</strong> — arrange the jeep the night before for a 5:30am start.</td></tr>
+        <tr><td>Kodava ainmane (ancestral homes)</td><td>Various, by arrangement</td><td>Free / donation</td><td>Traditional Kodava clan houses — courtyard plans, ancestor shrines, and a family history going back centuries. Ask your estate host; several families welcome respectful visitors.</td></tr>
+      </tbody>
+    </table>
+    <div class="grid2" style="margin-top: var(--space-4);">
+      <div class="card blueprint keep">
+        <div class="card-kicker">The 4-day itinerary that works</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>D1</strong> Arrive; check into a homestay on a working estate; estate walk at 5pm; Kodava dinner with the family. <strong>D2</strong> <strong>Mandalpatti jeep at 5:30am</strong> for sunrise above the clouds; back for breakfast; Abbey Falls at 9am; Madikeri fort and market; afternoon on the veranda. <strong>D3</strong> <strong>Tadiandamol trek at 6:30am</strong>; late lunch at Kakkabe; Namdroling Monastery at 4pm (it's beautiful in evening light). <strong>D4</strong> Either <strong>Nagarhole safari at 6am</strong> (early start, 90 min drive) or Talakaveri and Bhagamandala on a clear morning; slow afternoon; leave next day. <strong>The rule: pick one estate and stay put.</strong> Coorg is 4,100 km² of hairpins; hopping between Madikeri, Virajpet and Kushalnagar wastes the trip in a car.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Homestay, not hotel — and where</div>
+        <div class="card-body" style="line-height: 1.7;">Coorg invented the Indian homestay and it remains the right way to do it. <strong>A working-estate homestay (₹3,000–7,000 for two with meals)</strong> gives you the plantation, the family's cooking, and someone who can tell you which bird you just heard — for less than a mediocre resort room. <strong>Where:</strong> around <strong>Madikeri</strong> for access to the falls and Mandalpatti; around <strong>Kakkabe/Virajpet</strong> for Tadiandamol and the quietest estates; around <strong>Siddapur/Kushalnagar</strong> for the river, Dubare and Bylakuppe; near <strong>Kutta</strong> for Nagarhole safaris at dawn. <strong>Luxury:</strong> Coorg has genuinely excellent high-end plantation resorts (₹15,000–45,000) and they are beautiful — but the ₹4,000 homestay next door often has the better food and the same view.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">02</span><h2 class="stitle">Experiences</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>Experience</th><th>Cost</th><th>The insider line</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Coffee-estate walk with the grower</strong></td><td>Free–₹800</td><td>Arabica vs robusta, shade trees, pepper vines, pulping and drying yards. Ask about the crop year and the price they got; you'll learn more about India in an hour than any monument teaches.</td></tr>
+        <tr><td><strong>Mandalpatti sunrise jeep</strong></td><td>₹1,800–2,800/jeep</td><td>Above the cloud layer at 6am with the Ghats as islands below. The best single experience in Coorg.</td></tr>
+        <tr><td><strong>A Kodava meal cooked by the family</strong></td><td>Included in homestay</td><td>Pandi curry, kadambuttu, akki roti, bamboo shoot. This cuisine is not served in restaurants outside Kodagu and barely inside it — the homestay is the only reliable access.</td></tr>
+        <tr><td>Tadiandamol trek</td><td>₹1,000–2,000 with guide</td><td>Shola forest, grassland, and sea views on a clear day. Register/permit as required.</td></tr>
+        <tr><td>Nagarhole safari</td><td>₹300–2,500</td><td>Elephants in numbers, plus gaur, dhole and a real leopard chance. Jeep over bus if available.</td></tr>
+        <tr><td>River rafting on the Barapole</td><td>₹1,500–2,500</td><td>Grade III–IV in monsoon season (June–September) near Kutta — genuinely good whitewater, and the reason to visit in the rain.</td></tr>
+        <tr><td>Birding in the shola forests</td><td>Free–₹1,500 with a guide</td><td>Malabar trogon, great hornbill, racket-tailed drongo, Malabar whistling thrush. Coorg is one of the best birding districts in south India.</td></tr>
+        <tr><td>Namdroling monastery at prayer time</td><td>Free</td><td>Hundreds of monks chanting in a gilded hall in rural Karnataka. Ask about timings; it is the chapter's quiet astonishment.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">03</span><h2 class="stitle">Transportation</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>Mode</th><th>2026 fare</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Fly to Mangaluru (IXE) + 3.5 h road</strong></td><td>₹4,000–9,000 + car ₹4,000–5,500</td><td>The shortest road leg, through the Ghats. <strong>Bengaluru (BLR)</strong> is the bigger, cheaper airport but 5.5–6.5 hours away; <strong>Mysuru</strong> is the nearest rail head at 3 hours.</td></tr>
+        <tr><td><strong>Train to Mysuru + 3 h road</strong></td><td>₹400–1,600 + taxi ₹3,000–4,000</td><td>Good connections into Mysuru; there is no rail into Kodagu itself.</td></tr>
+        <tr><td>Bus from Bengaluru / Mysuru / Mangaluru</td><td>₹300–1,200</td><td>KSRTC and private sleepers to Madikeri, Kushalnagar and Virajpet. Overnight from Bengaluru is 6–7 h.</td></tr>
+        <tr><td><strong>Car + driver</strong></td><td>₹2,500–4,000/day</td><td><strong>The right choice.</strong> Roads are narrow, steep, wet and unlit; distances are short and slow; and the good estates are down unsigned tracks.</td></tr>
+        <tr><td>Self-drive</td><td>₹1,500–3,000/day</td><td>Fine for confident hill drivers in the dry season. In monsoon the roads are slick and landslip-prone.</td></tr>
+        <tr><td>Scooter</td><td>₹500–800/day</td><td>Pleasant in dry weather for short hops; genuinely unwise in the rain on these gradients.</td></tr>
+        <tr><td>Mandalpatti jeeps</td><td>₹1,800–2,800</td><td><strong>Mandatory</strong> — private vehicles can't do that track. Book the night before through your homestay.</td></tr>
+        <tr><td>Local buses</td><td>₹20–100</td><td>Serve the towns well and the estates not at all. Fine for Madikeri–Kushalnagar–Virajpet.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">04</span><h2 class="stitle">Traveller's secrets</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">Free, actually free</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Namdroling Monastery</strong> — thousands of monks, gilded halls, no ticket. Talakaveri and Bhagamandala. Every estate walk your host offers. The Madikeri market at 7am (coffee, honey, wild pepper, jackfruit). Birdsong at dawn, which in a shola-shaded plantation is genuinely something people travel for. Kodava ainmane visits by arrangement. The roadside <strong>coffee-drying yards</strong> in December, where the whole crop is spread out on concrete. And the thing that defines Coorg: <strong>sitting on a veranda in the rain with a filter coffee, doing nothing at all.</strong></div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Money mechanics</div>
+        <div class="card-body" style="line-height: 1.7;">Mid-priced and honest. <strong>Estate homestays ₹3,000–7,000 for two with all meals</strong> is the value sweet spot and better than most ₹10,000 resorts. Luxury plantation resorts ₹15,000–45,000. Meals out ₹200–600. Cards and UPI in towns; <strong>carry cash for homestays, jeeps and estate purchases.</strong> ATMs in Madikeri, Kushalnagar, Virajpet — not on the estates. <strong>Peak is mid-December to mid-January and long weekends</strong>, when Bengaluru empties into Coorg and rates double; <strong>monsoon (Jun–Aug) is 40–60% cheaper</strong> and, for the green and the waterfalls, arguably better.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">The trap roster</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Booking a "resort" that is a concrete hotel in Madikeri town</strong> with "estate view" meaning a distant hill. <strong>Trying to see six sights a day</strong> — the roads will beat you. <strong>Long weekends</strong>, when the Bengaluru traffic makes Madikeri a car park. <strong>Coffee sold as "Coorg estate" in tourist shops</strong> at four times the estate-gate price — buy from the grower you stayed with. <strong>Elephant rides and bathing sessions</strong> marketed as authentic; welfare standards vary and the practice is being restricted for good reason. <strong>Homestay listings with no estate</strong>. And the specific one: <strong>going in March expecting waterfalls</strong>, when Abbey and Iruppu are reduced to a dribble.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Etiquette that matters</div>
+        <div class="card-body" style="line-height: 1.7;">A homestay is <strong>someone's house</strong>: keep to meal times, take shoes off, don't wander into private rooms, and don't treat the family as staff. Kodava culture has strong traditions — <strong>ask before photographing an ainmane's ancestor shrine or a family ceremony</strong>, and never touch the ritual objects. At Namdroling: shoes off, walk clockwise, no photography during prayers, and dress covered. In the estates, <strong>stay on the paths</strong> — you are walking through a crop worth someone's year, and pepper vines are easily damaged. And be aware that <strong>Kodava households are legally permitted firearms</strong> for historical reasons; the polite response to a rifle on a wall is no response at all.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">05</span><h2 class="stitle">Food guide</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">Must eat · must drink</div>
+        <div class="card-body" style="line-height: 1.7;">Kodava cuisine is one of India's genuinely distinct regional kitchens and the strongest reason to book a homestay. <strong>Pandi curry</strong> — pork slow-cooked with <strong>kachampuli</strong>, a dark sour vinegar made from Garcinia, which gives it a flavour found nowhere else in Indian food. <strong>Kadambuttu</strong> (steamed rice dumplings), <strong>paputtu</strong>, <strong>akki roti</strong>, <strong>noolputtu</strong>. <strong>Koli curry</strong> (chicken), <strong>baimbale curry</strong> (bamboo shoot), <strong>kumm curry</strong> (wild mushroom, monsoon only), <strong>therme thoran</strong> (colocasia leaf). <strong>Coorg honey</strong> and wild <strong>pepper</strong>. To drink: estate <strong>filter coffee</strong> at 6am, and <strong>wines from the local fruit</strong> — passionfruit, ginger, plum — which are a Coorg cottage industry and better than they sound.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Where · vegetarian · protocol</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Where:</strong> your homestay, primarily. In Madikeri: East End Hotel and Coorg Cuisine for the Kodava dishes cooked properly, and the local "military hotels" for pork. Kushalnagar has good Tibetan food thanks to Bylakuppe — momos and thukpa made by people from Lhasa. <strong>Vegetarian:</strong> Kodava cuisine is meat-centred, but the vegetarian side is excellent and under-ordered — bamboo shoot, wild mushroom, colocasia, mango curry. <strong>Tell your homestay when you book</strong> and they'll cook a full veg Kodava spread. <strong>Protocol:</strong> homestay dinner is at 8pm and it's what the family made; eat with your hands; and try the pandi curry even if pork isn't your habit — it is the single most distinctive dish in this volume.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">06</span><h2 class="stitle">Shopping by budget</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th style="width: 120px;">Band</th><th>Buy this</th><th>Where</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Under ₹1,500</strong></td><td><strong>Coffee direct from the estate you stayed on</strong> (whole bean, roasted to order — a fraction of tourist-shop prices), wild forest honey, Coorg pepper and cardamom, <strong>kachampuli</strong> vinegar (the essential souvenir — you cannot cook pandi curry without it), bird's-eye chilli</td><td>Your homestay, Madikeri market</td></tr>
+        <tr><td><strong>Under ₹4,000</strong></td><td>Home-made fruit wines (passionfruit, ginger, plum), spice hampers, Kodava-style bamboo and cane work, handmade chocolates with local cardamom</td><td>Estate shops, Madikeri</td></tr>
+        <tr><td><strong>Under ₹15,000</strong></td><td>Tibetan thangkas and singing bowls from the Bylakuppe workshops, Kodava silver jewellery, a good coffee grinder-and-bean set</td><td>Bylakuppe, Madikeri jewellers</td></tr>
+        <tr><td><strong>The right purchase</strong></td><td>Buy your coffee from the grower and ask them to ship more later. Most estates will post it, and India's specialty-coffee scene now sells single-estate Coorg beans nationally — you can keep the relationship going</td><td>—</td></tr>
+        <tr><td><strong>Skip</strong></td><td>"Coorg coffee" tins in highway shops (blended, stale, marked up), mass-produced "spice packs", and anything sold as a home-made wine without a label</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">07</span><h2 class="stitle">Photography guide</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">Light table</div>
+        <div class="card-body" style="line-height: 1.7;">Coorg is a <strong>soft-light, low-contrast, humid-air</strong> destination — the images that work are misty, layered and green, not sharp and blue. <strong>Dawn is everything:</strong> valley fog in the folds of the hills, backlit through shade trees. <strong>The icons:</strong> Mandalpatti at 6:15am with ridges above the cloud sea; a coffee row with red cherries in December; drying yards from above; Abbey Falls in full monsoon flow with a long exposure; Namdroling's gilded statues (available light only — no flash); a shola-forest trail with light shafts; Tadiandamol's grassland ridge at 8am. <strong>Kit:</strong> an ND filter for the falls, a fast lens for forest interiors and the monastery, a rain cover and silica gel — <strong>humidity is the real problem here</strong> and lenses fog for twenty minutes when you step outside an air-conditioned car. Let gear acclimatise before shooting.</div>
+      </div>
+      <div class="card blueprint keep" style="border-color: var(--color-accent-700);">
+        <div class="card-kicker">Drone law</div>
+        <div class="card-body" style="line-height: 1.7;">DGCA rules apply — register, under 120 m, VLOS, not over people. In Coorg the constraints are: <strong>Nagarhole, Brahmagiri and all wildlife sanctuaries prohibit drones absolutely</strong> (national-park rules), Namdroling and Bylakuppe are religious and settlement areas where you should not fly, and coffee estates are <strong>private property</strong> — ask the owner, who will usually say yes on their own land. Check Digital Sky for the district. The plantation-and-mist footage that works here is best shot from the ground anyway; Coorg's beauty is at eye level, in the layers of a shade canopy.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">08</span><h2 class="stitle">Romance guide</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">The classics, done right</div>
+        <div class="card-body" style="line-height: 1.7;">A plantation cottage with a veranda, a coffee at 6am, and mist coming up the valley. Mandalpatti above the clouds at sunrise with a flask. Rain on a tin roof in July with nothing scheduled for two days. A Kodava dinner cooked by a family who keeps refilling your plate. A river-facing bungalow near Dubare with the Kaveri audible all night. <strong>Proposal spots:</strong> Mandalpatti's ridge at first light; the Tadiandamol summit after the walk up; a private estate clearing your host will point you to; or simply the veranda, in the rain, which is the honest answer for this chapter.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Worth the splurge · skip</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Splurge:</strong> one of Coorg's serious plantation resorts (₹15,000–45,000) — they are among India's best-designed hotels and the estates they sit on are enormous; or, better value, a <strong>private cottage on a working estate</strong> (₹6,000–12,000) with the family cooking for you. A Nagarhole safari with a good naturalist. <strong>Skip:</strong> Madikeri town hotels with "valley view"; Raja's Seat at sunset on a weekend (it is a municipal garden with a queue); elephant rides; and "adventure activity" bundles — zip-lines and quad tracks that could be anywhere, in a district whose whole point is that it couldn't.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">09</span><h2 class="stitle">Weather &amp; contingency plans</h2></div>
+    <p style="font-family: var(--font-body); font-size: 14px; line-height: 1.6; max-width: 76ch; margin: 0 0 var(--space-4);"><strong>Oct–Feb:</strong> 15–28°C, dry, clear, coffee harvest from November — the season, and December–January is genuinely cold at dawn (12°C). <strong>Mar–May:</strong> 20–33°C, hazy, waterfalls low, but <strong>coffee flowering in March–April</strong> perfumes the entire district for a few days. <strong>Jun–Sep (monsoon):</strong> Coorg receives very heavy rain — 2,500–4,000 mm in places — with 22–27°C, everything violently green, waterfalls at full roar, rafting at its best, leeches on the trails, and <strong>real landslide risk on hill roads</strong>. Rates fall by half. <strong>Contingency rule: monsoon Coorg is a legitimate and beautiful choice, but bring a buffer day and check road conditions the morning you drive.</strong></p>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">Rain-day circuit</div>
+        <div class="card-body" style="line-height: 1.7;">Namdroling Monastery (indoors, vast, and best in rain), a coffee-processing unit tour, the Madikeri fort museum, a cooking session with your homestay host, a fruit-wine tasting, and the correct monsoon activity: <strong>sitting on a covered veranda watching a plantation get soaked</strong>, which is what people who love Coorg come back for. Barapole rafting also runs precisely because it's raining.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">If it's closed / cancelled</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>Talakaveri in cloud</strong> → very common; go back on a clear morning or skip it, and do Bhagamandala below, which is worthwhile regardless. <strong>Tadiandamol trek closed</strong> (permits/monsoon/fire season) → Kotebetta or Nishani Motte are alternatives; ask locally. <strong>Nagarhole safari full</strong> → book through your resort a day ahead, or shift to the Kutta/Kabini side. <strong>Landslide on the Ghats road</strong> → wait it out; do not drive around a closure at night. <strong>Long-weekend gridlock</strong> → stay on the estate; that's the whole point of being on one.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">10</span><h2 class="stitle">The 25 mistakes tourists make</h2></div>
+    <ol class="mistakes">
+      <li>Staying in a Madikeri town hotel instead of on an estate.</li>
+      <li>Booking a "resort" whose estate view is a distant hill.</li>
+      <li>Moving between three bases in four days.</li>
+      <li>Planning six sights a day on Coorg's roads.</li>
+      <li>Trusting map drive times.</li>
+      <li>Coming on a long weekend.</li>
+      <li>Visiting Abbey Falls in March and wondering where the water is.</li>
+      <li>Reaching Abbey Falls at 11am.</li>
+      <li>Skipping Mandalpatti because it needs a 5:30am jeep.</li>
+      <li>Not booking that jeep the night before.</li>
+      <li>Never going to Namdroling — free, huge, extraordinary.</li>
+      <li>Foreign nationals arriving at Bylakuppe without checking permit rules.</li>
+      <li>Paying for an elephant ride.</li>
+      <li>Buying "Coorg coffee" at a highway shop.</li>
+      <li>Not buying kachampuli, then being unable to cook pandi curry at home.</li>
+      <li>Never eating Kodava food because you only ate in restaurants.</li>
+      <li>Not telling the homestay you're vegetarian in advance.</li>
+      <li>Treating a homestay family like hotel staff.</li>
+      <li>Walking off the paths through someone's crop.</li>
+      <li>Riding a scooter on wet hill roads.</li>
+      <li>Driving Ghats roads at night in monsoon.</li>
+      <li>Forgetting leech protection on monsoon trails.</li>
+      <li>Bringing no cash to a district where estates don't take cards.</li>
+      <li>Flying a drone over Nagarhole.</li>
+      <li>Treating Coorg as a checklist. It has no checklist; that is the product.</li>
+    </ol>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">11</span><h2 class="stitle">Safety file</h2></div>
+    <div class="grid2">
+      <div class="card blueprint keep">
+        <div class="card-kicker">Threat model</div>
+        <div class="card-body" style="line-height: 1.7;">Coorg is safe and low-hassle; the risks are rural and environmental. <strong>Road accidents</strong> on narrow, wet, unlit hairpins are the leading one — particularly on two-wheelers in monsoon. <strong>Landslides</strong> during heavy rain have closed Ghats roads and damaged property in recent years; take official advisories seriously. <strong>Wild elephants</strong> genuinely move through plantations and cross roads at dusk near Dubare, Nagarhole and Kutta — never approach, never drive between a herd and its calves, and heed your host's advice about walking after dark. <strong>Leeches</strong> on monsoon trails (annoying, harmless; salt and closed shoes). Waterfall pools have drowned people; don't swim above a fall. <strong>Women travellers:</strong> comfortable — the homestay culture is family-run and protective, and Coorg is among the easier districts in India for solo travel.</div>
+      </div>
+      <div class="card blueprint keep">
+        <div class="card-kicker">Emergency card</div>
+        <div class="card-body" style="line-height: 1.7;"><strong>112</strong> emergency · <strong>1926</strong> forest/wildlife helpline in Karnataka for elephant conflict. Hospitals: district hospital and private clinics in <strong>Madikeri</strong>; better facilities in <strong>Mysuru (3 h)</strong> or <strong>Mangaluru (3.5 h)</strong> for anything serious. Carry a torch (estates have no street lighting), insect repellent, a rain shell, and grippy shoes. Tell your host where you're walking. Keep the homestay's number and a pinned location saved offline — many estates are on unnamed tracks and app navigation gives up in the last two kilometres.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">12</span><h2 class="stitle">Digital kit</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>App / site</th><th>Job</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>Karnataka Forest Dept (aranya) portal</td><td>Nagarhole safari &amp; trek permits</td><td>Book safaris ahead in season; trek registration varies</td></tr>
+        <tr><td>KSRTC / redBus</td><td>Buses from Bengaluru &amp; Mysuru</td><td>Overnight sleepers are the cheap route in</td></tr>
+        <tr><td>Offline maps + host's pinned location</td><td>Finding the estate</td><td>Signal and navigation both fail on plantation tracks</td></tr>
+        <tr><td>IMD Karnataka / district advisories</td><td>Monsoon &amp; landslides</td><td>Check the morning you drive the Ghats</td></tr>
+        <tr><td>eBird / Merlin</td><td>Western Ghats endemics</td><td>Malabar trogon, great hornbill, whistling thrush</td></tr>
+        <tr><td>Protected Area Permit info</td><td>Foreign nationals, Bylakuppe</td><td>Check current requirements before visiting the Tibetan settlement</td></tr>
+        <tr><td>Homestay WhatsApp</td><td>Jeeps, meals, timings</td><td>Your host is the booking engine for everything local</td></tr>
+        <tr><td>Cash</td><td>ATMs in towns only</td><td>Homestays, jeeps and estate coffee are cash businesses</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">13</span><h2 class="stitle">Budget from Mumbai</h2></div>
+    <table class="table" style="width: 100%; font-size: 12.5px;">
+      <thead><tr><th>Line item — couple, 4 days</th><th>Comfortable (estate homestay)</th><th>Premium (plantation resort)</th></tr></thead>
+      <tbody>
+        <tr><td>Flights BOM–IXE/BLR × 2</td><td>₹12,000–26,000</td><td>₹22,000–38,000</td></tr>
+        <tr><td>Road transfers + car, 4 days</td><td>₹12,000–18,000</td><td>₹20,000–30,000</td></tr>
+        <tr><td>Stay, 3 nights (meals included)</td><td>₹10,000–21,000</td><td>₹50,000–1,35,000</td></tr>
+        <tr><td>Extra meals &amp; coffee</td><td>₹2,500–5,000</td><td>₹10,000–20,000</td></tr>
+        <tr><td>Mandalpatti jeep, trek, safari, entries</td><td>₹5,000–9,000</td><td>₹12,000–22,000</td></tr>
+        <tr><td><strong>Total (ex-shopping)</strong></td><td><strong>≈ ₹42,000–78,000</strong></td><td><strong>≈ ₹1.15–2.4 lakh</strong></td></tr>
+      </tbody>
+    </table>
+    <p style="font-family: var(--font-body); font-size: 12.5px; color: var(--color-neutral-700); margin: var(--space-2) 0 0;">In monsoon the comfortable column drops to roughly ₹28,000–45,000. Driving from Bengaluru rather than flying to Mangaluru saves ₹15,000 and costs three hours.</p>
+  </div>
+
+  <div class="sec">
+    <div class="shead"><span class="snum">14</span><h2 class="stitle">Final scorecard</h2></div>
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); margin-bottom: var(--space-4);">
+      <div class="card blueprint score"><div class="card-kicker">Overall</div><div class="scoren">7.5<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Food</div><div class="scoren">8.5<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">History</div><div class="scoren">5<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Shopping</div><div class="scoren">6<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Nightlife</div><div class="scoren">2<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Nature</div><div class="scoren">8.5<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Hidden gem</div><div class="scoren">5.5<small>/10</small></div></div>
+      <div class="card blueprint score"><div class="card-kicker">Ease of travel</div><div class="scoren">7<small>/10</small></div></div>
+    </div>
+    <div class="card blueprint keep">
+      <div class="card-kicker">Verdict</div>
+      <div class="card-body" style="line-height: 1.7;"><strong>Ideal duration:</strong> 4 days on one estate. <strong>Would we revisit?</strong> Yes, and in monsoon — the season most visitors avoid is the one that shows you what a rainforest district actually is. Coorg scores modestly on sights and highly on the things that decide whether a holiday worked: food you can't get elsewhere, air worth breathing, and a homestay economy that means the money reaches the family whose coffee you drank at six in the morning.</div>
+    </div>
+  </div>
+</doc-page>
+</x-dc>
+</body>
+</html>
