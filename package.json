@@ -1,0 +1,23 @@
+{
+  "name": "sonder",
+  "version": "1.0.0",
+  "description": "Anonymous one-tap voice calls with strangers — warmth-priority matchmaking",
+  "main": "server.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/match.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.2.1",
+    "socket.io": "^4.8.3"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.3"
+  }
+}

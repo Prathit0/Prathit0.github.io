@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Sonder — a stranger who'll listen</title>
+<meta name="description" content="Anonymous one-tap voice calls with a real human. No video, no profiles, nothing stored." />
+<meta name="theme-color" content="#0B0E14" />
+<meta property="og:title" content="Sonder — a stranger who'll listen" />
+<meta property="og:description" content="One tap. One voice. No video, no profiles, nothing stored." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='%23F5B04C'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Karla:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --night:#0B0E14;
+    --night-2:#141A28;
+    --night-3:#1B2334;
+    --voice:#F5B04C;         /* candle amber — the color of a voice */
+    --voice-soft:#F5B04C33;
+    --rose:#E08D79;
+    --danger:#E5684F;
+    --text:#EDE9E0;
+    --muted:#8B93A7;
+    --line:rgba(237,233,224,.09);
+    --radius:18px;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ height:100%; }
+  body{
+    background:
+      radial-gradient(1200px 700px at 50% -10%, #16203A 0%, transparent 60%),
+      var(--night);
+    color:var(--text);
+    font-family:'Karla', system-ui, -apple-system, sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    display:flex;
+    flex-direction:column;
+    min-height:100dvh;
+    overflow-x:hidden;
+  }
+  ::selection{ background:var(--voice-soft); }
+
+  /* ---------- header ---------- */
+  header{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 22px; max-width:680px; width:100%; margin:0 auto;
+  }
+  .wordmark{
+    font-family:'Fraunces', serif; font-style:italic; font-weight:500;
+    font-size:1.35rem; letter-spacing:.01em; color:var(--text); text-decoration:none;
+  }
+  .wordmark span{ color:var(--voice); }
+  .chip{
+    display:inline-flex; align-items:center; gap:6px;
+    background:var(--night-2); border:1px solid var(--line);
+    border-radius:999px; padding:6px 13px;
+    font-size:.86rem; font-weight:700; letter-spacing:.02em;
+    color:var(--text); font-variant-numeric:tabular-nums;
+  }
+  .chip .star{ color:var(--voice); font-weight:400; }
+
+  /* ---------- stage (persistent orb) ---------- */
+  main{
+    flex:1; display:flex; flex-direction:column; align-items:center;
+    width:100%; max-width:680px; margin:0 auto; padding:0 24px 28px;
+  }
+  .stage{
+    position:relative; width:min(64vw,240px); height:min(64vw,240px);
+    margin:2vh auto 26px; flex-shrink:0;
+  }
+  .orb, .orb::before, .orb::after{ position:absolute; inset:0; border-radius:50%; content:""; }
+  .orb{
+    background:radial-gradient(circle at 38% 32%, #FFE3B0 0%, var(--voice) 34%, #B4652E 72%, #5A2E1A 100%);
+    box-shadow:0 0 60px 6px rgba(245,176,76,.28), 0 0 140px 30px rgba(245,176,76,.10);
+    transform:scale(calc(.92 + var(--level,0) * .30));
+    transition:transform .08s linear;
+    animation:breathe 7s ease-in-out infinite;
+  }
+  .orb::before{
+    background:radial-gradient(circle at 62% 70%, rgba(255,255,255,.35), transparent 55%);
+    mix-blend-mode:soft-light;
+  }
+  .halo{
+    position:absolute; inset:-18%; border-radius:50%;
+    border:1px solid rgba(245,176,76,.25);
+    opacity:0; transform:scale(.8);
+  }
+  @keyframes breathe{ 0%,100%{ filter:brightness(.96);} 50%{ filter:brightness(1.06);} }
+  @keyframes ripple{ 0%{ opacity:.7; transform:scale(.8);} 100%{ opacity:0; transform:scale(1.35);} }
+
+  body[data-state="search"] .halo{ animation:ripple 1.9s ease-out infinite; }
+  body[data-state="search"] .halo.h2{ animation-delay:.65s; }
+  body[data-state="search"] .halo.h3{ animation-delay:1.3s; }
+  body[data-state="search"] .orb{ animation-duration:3.2s; }
+  body[data-state="call"] .orb{ animation:none; filter:brightness(1.04); }
+  @keyframes bloom{ 0%{ transform:scale(.9);} 45%{ transform:scale(1.12);} 100%{ transform:scale(1);} }
+  .orb.bloom{ animation:bloom .9s cubic-bezier(.2,.8,.3,1) 1; }
+
+  @media (prefers-reduced-motion: reduce){
+    .orb, .halo{ animation:none !important; transition:none; }
+  }
+
+  /* ---------- screens ---------- */
+  .screen{ display:none; flex-direction:column; align-items:center; text-align:center; width:100%; }
+  .screen.active{ display:flex; }
+
+  h1{
+    font-family:'Fraunces', serif; font-weight:600;
+    font-size:clamp(2rem, 7.5vw, 2.9rem); line-height:1.12; letter-spacing:-.01em;
+    max-width:15ch;
+  }
+  h1 em{ font-style:italic; font-weight:500; color:var(--voice); }
+  .sub{ color:var(--muted); max-width:36ch; margin:14px auto 0; }
+  h2{
+    font-family:'Fraunces', serif; font-weight:600; font-size:1.5rem; letter-spacing:0;
+  }
+
+  .btn{
+    font-family:'Karla', sans-serif; font-weight:700; font-size:1.05rem;
+    border:none; border-radius:999px; cursor:pointer;
+    padding:16px 38px; letter-spacing:.02em;
+    transition:transform .15s ease, box-shadow .15s ease, background .2s;
+  }
+  .btn:focus-visible{ outline:2px solid var(--voice); outline-offset:3px; }
+  .btn-primary{
+    background:var(--voice); color:#2A1706;
+    box-shadow:0 6px 26px rgba(245,176,76,.30);
+  }
+  .btn-primary:hover{ transform:translateY(-1px); box-shadow:0 10px 30px rgba(245,176,76,.38); }
+  .btn-primary:disabled{ opacity:.45; cursor:default; transform:none; box-shadow:none; }
+  .btn-ghost{
+    background:transparent; color:var(--muted);
+    border:1px solid var(--line); font-weight:500;
+  }
+  .btn-ghost:hover{ color:var(--text); border-color:rgba(237,233,224,.25); }
+  .stack{ display:flex; flex-direction:column; gap:12px; align-items:center; margin-top:26px; }
+
+  .presence{ margin-top:18px; font-size:.9rem; color:var(--muted); }
+  .presence b{ color:var(--text); }
+  .hint{
+    margin-top:26px; font-size:.86rem; color:var(--muted); max-width:40ch;
+  }
+  .hint .star{ color:var(--voice); }
+
+  /* ---------- call screen ---------- */
+  .timer{
+    font-size:2.4rem; font-weight:700; font-variant-numeric:tabular-nums;
+    letter-spacing:.04em; margin-top:2px;
+  }
+  .partner-chip{
+    display:inline-flex; align-items:center; gap:7px;
+    background:var(--night-2); border:1px solid var(--line);
+    border-radius:999px; padding:7px 15px; margin-top:12px;
+    font-size:.9rem; color:var(--muted);
+  }
+  .partner-chip b{ color:var(--text); font-variant-numeric:tabular-nums; }
+  .partner-chip .star{ color:var(--voice); }
+  .controls{
+    display:flex; gap:14px; margin-top:30px; flex-wrap:wrap; justify-content:center;
+  }
+  .ctl{
+    display:flex; flex-direction:column; align-items:center; gap:7px;
+    background:none; border:none; cursor:pointer; color:var(--muted);
+    font-family:'Karla'; font-size:.78rem; letter-spacing:.03em;
+  }
+  .ctl .ic{
+    width:58px; height:58px; border-radius:50%;
+    background:var(--night-2); border:1px solid var(--line);
+    display:grid; place-items:center; font-size:1.25rem;
+    transition:background .2s, border-color .2s, transform .1s;
+  }
+  .ctl:hover .ic{ border-color:rgba(237,233,224,.3); transform:translateY(-1px); }
+  .ctl:focus-visible .ic{ outline:2px solid var(--voice); outline-offset:2px; }
+  .ctl.on .ic{ background:var(--voice); color:#2A1706; border-color:transparent; }
+  .ctl.danger:hover .ic{ background:rgba(229,104,79,.15); border-color:var(--danger); }
+  .ctl.end .ic{ background:var(--danger); color:#fff; border-color:transparent; }
+
+  /* ---------- ended ---------- */
+  .summary{
+    display:flex; gap:34px; margin-top:20px; justify-content:center;
+  }
+  .summary div{ display:flex; flex-direction:column; gap:2px; }
+  .summary b{ font-size:1.5rem; font-variant-numeric:tabular-nums; }
+  .summary span{ font-size:.8rem; color:var(--muted); letter-spacing:.05em; text-transform:uppercase; }
+  .summary .star{ color:var(--voice); }
+
+  /* ---------- footer ---------- */
+  footer{
+    text-align:center; padding:16px 24px 26px; font-size:.8rem; color:var(--muted);
+    max-width:680px; margin:0 auto; width:100%;
+  }
+  footer a{ color:var(--muted); text-decoration:underline; text-underline-offset:3px; }
+  footer a:hover{ color:var(--text); }
+  footer .row{ margin-top:6px; opacity:.75; }
+
+  /* ---------- toasts ---------- */
+  .toast-wrap{
+    position:fixed; top:16px; left:50%; transform:translateX(-50%);
+    display:flex; flex-direction:column; gap:8px; z-index:60; pointer-events:none;
+  }
+  .toast{
+    background:var(--night-3); border:1px solid var(--line); color:var(--text);
+    border-radius:999px; padding:10px 20px; font-size:.92rem; font-weight:700;
+    box-shadow:0 8px 30px rgba(0,0,0,.45);
+    animation:toastIn .3s ease, toastOut .4s ease 2.6s forwards;
+  }
+  .toast .star{ color:var(--voice); }
+  @keyframes toastIn{ from{ opacity:0; transform:translateY(-8px);} }
+  @keyframes toastOut{ to{ opacity:0; transform:translateY(-8px);} }
+
+  .banner{
+    position:fixed; bottom:0; left:0; right:0; z-index:50;
+    background:var(--night-3); border-top:1px solid var(--line);
+    text-align:center; font-size:.85rem; color:var(--muted); padding:9px;
+    display:none;
+  }
+  .banner.show{ display:block; }
+
+  /* ---------- modal ---------- */
+  .overlay{
+    position:fixed; inset:0; background:rgba(6,8,12,.72); backdrop-filter:blur(6px);
+    display:none; align-items:flex-end; justify-content:center; z-index:80; padding:16px;
+  }
+  .overlay.show{ display:flex; }
+  .modal{
+    background:var(--night-2); border:1px solid var(--line);
+    border-radius:var(--radius); padding:26px 24px 22px; max-width:420px; width:100%;
+    box-shadow:0 24px 80px rgba(0,0,0,.5);
+  }
+  .modal h2{ margin-bottom:14px; }
+  .modal ul{ list-style:none; display:flex; flex-direction:column; gap:11px; margin:0 0 20px; }
+  .modal li{ display:flex; gap:10px; color:var(--muted); font-size:.94rem; text-align:left; }
+  .modal li::before{ content:"✦"; color:var(--voice); flex-shrink:0; }
+  .modal .btn{ width:100%; }
+  .modal .btn + .btn{ margin-top:10px; }
+  @media (min-width:520px){ .overlay{ align-items:center; } }
+</style>
+</head>
+<body data-state="home">
+
+<header>
+  <a class="wordmark" href="#">sond<span>e</span>r</a>
+  <div class="chip" id="myChip" title="Your warmth — earned by real conversations">
+    <span class="star">✦</span><span id="myPoints">0</span>&nbsp;warmth
+  </div>
+</header>
+
+<main>
+  <div class="stage" aria-hidden="true">
+    <div class="halo h1"></div>
+    <div class="halo h2"></div>
+    <div class="halo h3"></div>
+    <div class="orb" id="orb"></div>
+  </div>
+
+  <!-- HOME -->
+  <section class="screen active" id="screen-home">
+    <h1>Say it <em>out loud.</em></h1>
+    <p class="sub">One tap connects you to another human voice. No video, no profiles, no record of what you said. Just two strangers, actually listening.</p>
+    <div class="stack">
+      <button class="btn btn-primary" id="btnStart">Start talking</button>
+    </div>
+    <p class="presence" id="presence">&nbsp;</p>
+    <p class="hint">Stay on a call past one minute and you both earn <span class="star">✦</span> warmth. Your warmth is shown to the next stranger — and moves you up the line.</p>
+  </section>
+
+  <!-- SEARCHING -->
+  <section class="screen" id="screen-search">
+    <h2>Finding a voice…</h2>
+    <p class="sub" id="searchSub">Hold on. Someone out there is looking too.</p>
+    <div class="stack">
+      <button class="btn btn-ghost" id="btnCancel">Cancel</button>
+    </div>
+  </section>
+
+  <!-- CALL -->
+  <section class="screen" id="screen-call">
+    <div class="timer" id="timer">0:00</div>
+    <div class="partner-chip">A stranger with <span class="star">✦</span><b id="partnerPoints">0</b>&nbsp;warmth</div>
+    <div class="controls">
+      <button class="ctl" id="btnMute"><span class="ic" id="muteIcon">🎙</span>Mute</button>
+      <button class="ctl" id="btnNext"><span class="ic">↻</span>Next</button>
+      <button class="ctl danger" id="btnReport"><span class="ic">⚑</span>Report</button>
+      <button class="ctl end" id="btnEnd"><span class="ic">✕</span>End</button>
+    </div>
+  </section>
+
+  <!-- ENDED -->
+  <section class="screen" id="screen-ended">
+    <h2 id="endedTitle">Call ended</h2>
+    <p class="sub" id="endedSub"></p>
+    <div class="summary">
+      <div><b id="sumTime">0:00</b><span>talked</span></div>
+      <div><b><span class="star">✦</span><span id="sumPoints">0</span></b><span>warmth earned</span></div>
+    </div>
+    <div class="stack">
+      <button class="btn btn-primary" id="btnAgain">Talk to someone else</button>
+      <button class="btn btn-ghost" id="btnHome">Back home</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>Sonder is strangers, not therapists. In crisis, please reach a professional — <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a></div>
+  <div class="row"><a href="#" id="linkGuidelines">Community guidelines</a> · Built with care in India</div>
+</footer>
+
+<div class="toast-wrap" id="toasts" aria-live="polite"></div>
+<div class="banner" id="banner">Reconnecting to Sonder…</div>
+
+<!-- Guidelines modal -->
+<div class="overlay" id="guardOverlay" role="dialog" aria-modal="true" aria-labelledby="guardTitle">
+  <div class="modal">
+    <h2 id="guardTitle">Before you talk</h2>
+    <ul>
+      <li>Be kind. The person on the line may be carrying something heavy.</li>
+      <li>You must be 18 or older to use Sonder.</li>
+      <li>No harassment, hate, or sexual content. A report ends the call instantly; repeated reports pause your access.</li>
+      <li>Calls are voice-only and never recorded. Your warmth points live only on this device.</li>
+    </ul>
+    <button class="btn btn-primary" id="btnAgree">I understand — let's talk</button>
+  </div>
+</div>
+
+<!-- Report confirm modal -->
+<div class="overlay" id="reportOverlay" role="dialog" aria-modal="true" aria-labelledby="repTitle">
+  <div class="modal">
+    <h2 id="repTitle">Report this caller?</h2>
+    <ul>
+      <li>The call ends immediately for both of you.</li>
+      <li>Their device is flagged; repeated flags pause their access.</li>
+    </ul>
+    <button class="btn btn-primary" id="btnReportYes">Yes, report and end</button>
+    <button class="btn btn-ghost" id="btnReportNo">Go back</button>
+  </div>
+</div>
+
+<audio id="remoteAudio" autoplay playsinline></audio>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+(() => {
+  'use strict';
+
+  // ---------- local identity & storage ----------
+  const LS = {
+    get:(k,d)=>{ try{ const v = localStorage.getItem(k); return v===null?d:v; }catch(e){ return d; } },
+    set:(k,v)=>{ try{ localStorage.setItem(k,v); }catch(e){} }
+  };
+  let deviceId = LS.get('sonder_device_id', null);
+  if(!deviceId){
+    deviceId = (crypto.randomUUID ? crypto.randomUUID() : 'dev-' + Math.random().toString(36).slice(2));
+    LS.set('sonder_device_id', deviceId);
+  }
+  let points = parseInt(LS.get('sonder_points','0'),10) || 0;
+  let totalCalls = parseInt(LS.get('sonder_calls','0'),10) || 0;
+  let totalSeconds = parseInt(LS.get('sonder_seconds','0'),10) || 0;
+
+  // ---------- elements ----------
+  const $ = (id)=>document.getElementById(id);
+  const body = document.body;
+  const orb = $('orb');
+  const screens = { home:$('screen-home'), search:$('screen-search'), call:$('screen-call'), ended:$('screen-ended') };
+  const myPointsEl = $('myPoints');
+  const partnerPointsEl = $('partnerPoints');
+  const timerEl = $('timer');
+  const remoteAudio = $('remoteAudio');
+
+  myPointsEl.textContent = points;
+
+  function setState(name){
+    body.dataset.state = name;
+    for(const k in screens) screens[k].classList.toggle('active', k===name);
+  }
+  function toast(html){
+    const t = document.createElement('div');
+    t.className = 'toast'; t.innerHTML = html;
+    $('toasts').appendChild(t);
+    setTimeout(()=>t.remove(), 3100);
+  }
+  function fmt(s){ return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); }
+
+  // ---------- server connection ----------
+  if (typeof io === 'undefined') {
+    $('btnStart').disabled = true;
+    $('presence').innerHTML = 'Server offline — run <b>npm start</b> and open <b>localhost:3000</b>.';
+    return;
+  }
+  const socket = io();
+
+  socket.on('connect', ()=> $('banner').classList.remove('show'));
+  socket.on('disconnect', ()=>{
+    $('banner').classList.add('show');
+    if (body.dataset.state === 'call') endCallUI('drop');
+    if (body.dataset.state === 'search') setState('home');
+  });
+  socket.on('stats', (s)=>{
+    const n = Math.max(1, s.online|0);
+    $('presence').innerHTML = '<b>' + n + '</b> ' + (n===1?'person':'people') + ' here right now';
+    if (body.dataset.state==='search'){
+      $('searchSub').textContent = s.waiting > 1
+        ? 'Someone out there is looking too.'
+        : 'Hold on. You\u2019re first in line — your warmth keeps you there.';
+    }
+  });
+  socket.on('cooldown', ()=>{
+    setState('home');
+    toast('Your access is paused for a few minutes after reports.');
+  });
+
+  // ---------- microphone ----------
+  let localStream = null;
+  async function ensureMic(){
+    if (localStream) return localStream;
+    localStream = await navigator.mediaDevices.getUserMedia({
+      audio:{ echoCancellation:true, noiseSuppression:true, autoGainControl:true }
+    });
+    attachAnalyser(localStream, 'local');
+    return localStream;
+  }
+  function releaseMic(){
+    if (localStream){ localStream.getTracks().forEach(t=>t.stop()); localStream = null; }
+  }
+
+  // ---------- audio-reactive orb ----------
+  let audioCtx = null;
+  const analysers = { local:null, remote:null };
+  function attachAnalyser(stream, which){
+    try{
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const src = audioCtx.createMediaStreamSource(stream);
+      const an = audioCtx.createAnalyser();
+      an.fftSize = 256;
+      src.connect(an);
+      analysers[which] = an;
+    }catch(e){ /* orb just breathes */ }
+  }
+  const buf = new Uint8Array(128);
+  function level(an){
+    if(!an) return 0;
+    an.getByteFrequencyData(buf);
+    let sum = 0; for(let i=0;i<buf.length;i++) sum += buf[i];
+    return sum / buf.length / 255;
+  }
+  (function loop(){
+    if (body.dataset.state === 'call'){
+      const l = Math.max(level(analysers.remote), level(analysers.local) * 0.6);
+      orb.style.setProperty('--level', l.toFixed(3));
+    } else {
+      orb.style.setProperty('--level', 0);
+    }
+    requestAnimationFrame(loop);
+  })();
+
+  // ---------- WebRTC ----------
+  let RTC_CONFIG = {
+    iceServers:[
+      { urls:'stun:stun.l.google.com:19302' },
+      { urls:'stun:stun1.l.google.com:19302' }
+    ]
+  };
+  // Pull ICE config (incl. optional TURN relay) from the server.
+  fetch('/ice').then(r=>r.json()).then(c=>{ if(c && c.iceServers) RTC_CONFIG = c; }).catch(()=>{});
+  let pc = null;
+  let isInitiator = false;
+
+  async function startPeer(){
+    pc = new RTCPeerConnection(RTC_CONFIG);
+    const stream = await ensureMic();
+    stream.getTracks().forEach(t => pc.addTrack(t, stream));
+
+    pc.onicecandidate = (e)=>{ if (e.candidate) socket.emit('signal', { cand:e.candidate }); };
+    pc.ontrack = (e)=>{
+      remoteAudio.srcObject = e.streams[0];
+      remoteAudio.play().catch(()=>{});
+      attachAnalyser(e.streams[0], 'remote');
+    };
+    pc.onconnectionstatechange = ()=>{
+      if (pc && (pc.connectionState==='failed')) endCallUI('drop');
+    };
+    if (isInitiator){
+      const offer = await pc.createOffer();
+      await pc.setLocalDescription(offer);
+      socket.emit('signal', { desc: pc.localDescription });
+    }
+  }
+  socket.on('signal', async (p)=>{
+    if (!pc) return;
+    try{
+      if (p.desc){
+        await pc.setRemoteDescription(p.desc);
+        if (p.desc.type === 'offer'){
+          const answer = await pc.createAnswer();
+          await pc.setLocalDescription(answer);
+          socket.emit('signal', { desc: pc.localDescription });
+        }
+      } else if (p.cand){
+        await pc.addIceCandidate(p.cand);
+      }
+    }catch(e){ console.warn('signal error', e); }
+  });
+  function closePeer(){
+    if (pc){ try{ pc.close(); }catch(e){} pc = null; }
+    analysers.remote = null;
+    remoteAudio.srcObject = null;
+  }
+
+  // ---------- call lifecycle ----------
+  let callStart = 0, pointsThisCall = 0, timerInt = null, muted = false;
+
+  socket.on('queued', ()=> setState('search'));
+
+  socket.on('matched', (m)=>{
+    isInitiator = !!m.initiator;
+    partnerPointsEl.textContent = m.partnerPoints|0;
+    callStart = Date.now();
+    pointsThisCall = 0;
+    muted = false; updateMuteUI();
+    setState('call');
+    orb.classList.remove('bloom'); void orb.offsetWidth; orb.classList.add('bloom');
+    startTimer();
+    startPeer().catch(err=>{
+      console.error(err);
+      socket.emit('hangup');
+      endCallUI('drop');
+    });
+  });
+
+  function startTimer(){
+    clearInterval(timerInt);
+    timerEl.textContent = '0:00';
+    timerInt = setInterval(()=>{
+      timerEl.textContent = fmt(Math.floor((Date.now()-callStart)/1000));
+    }, 500);
+  }
+
+  socket.on('points_awarded', (p)=>{
+    points += p.amount; pointsThisCall += p.amount;
+    LS.set('sonder_points', String(points));
+    myPointsEl.textContent = points;
+    // Both sides earn together, so their warmth grew by the same amount.
+    partnerPointsEl.textContent = (parseInt(partnerPointsEl.textContent,10)||0) + p.amount;
+    toast('<span class="star">✦</span> +' + p.amount + ' warmth — quality conversation');
+  });
+
+  function finishStats(){
+    const secs = Math.max(0, Math.floor((Date.now()-callStart)/1000));
+    totalCalls += 1; totalSeconds += secs;
+    LS.set('sonder_calls', String(totalCalls));
+    LS.set('sonder_seconds', String(totalSeconds));
+    return secs;
+  }
+
+  const ENDINGS = {
+    end:   ['Call ended', 'Thanks for showing up for a stranger.'],
+    skip:  ['They moved on', 'It happens. Someone else is out there.'],
+    hangup:['They said goodbye', 'Thanks for showing up for a stranger.'],
+    drop:  ['The line dropped', 'Connections fail sometimes. Yours didn\u2019t.'],
+    report:['Call ended', 'Thanks for helping keep Sonder safe.'],
+    reported:['Call ended', ''],
+    disconnect:['The line dropped', 'Connections fail sometimes. Yours didn\u2019t.']
+  };
+  function endCallUI(reason){
+    clearInterval(timerInt);
+    closePeer();
+    const secs = finishStats();
+    const [title, sub] = ENDINGS[reason] || ENDINGS.end;
+    $('endedTitle').textContent = title;
+    $('endedSub').textContent = sub;
+    $('sumTime').textContent = fmt(secs);
+    $('sumPoints').textContent = pointsThisCall;
+    setState('ended');
+  }
+
+  socket.on('partner_left', (p)=> endCallUI(p && p.reason === 'skip' ? 'skip' : (p && p.reason === 'hangup' ? 'hangup' : 'drop')));
+  socket.on('skipped', ()=>{ closePeer(); clearInterval(timerInt); finishStats(); joinQueue(); });
+  socket.on('hungup', ()=> endCallUI('end'));
+  socket.on('reported', ()=> endCallUI('report'));
+
+  // ---------- actions ----------
+  function joinQueue(){
+    setState('search');
+    socket.emit('join_queue', { deviceId, points });
+  }
+  async function startFlow(){
+    if (LS.get('sonder_agreed','') !== '1'){ $('guardOverlay').classList.add('show'); return; }
+    try{
+      await ensureMic();
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      joinQueue();
+    }catch(e){
+      toast('Microphone access is needed to talk. Check your browser permissions.');
+    }
+  }
+  function updateMuteUI(){
+    $('btnMute').classList.toggle('on', muted);
+    $('muteIcon').textContent = muted ? '🔇' : '🎙';
+  }
+
+  $('btnStart').addEventListener('click', startFlow);
+  $('btnAgree').addEventListener('click', ()=>{
+    LS.set('sonder_agreed','1');
+    $('guardOverlay').classList.remove('show');
+    startFlow();
+  });
+  $('linkGuidelines').addEventListener('click', (e)=>{ e.preventDefault(); $('guardOverlay').classList.add('show'); });
+  $('btnCancel').addEventListener('click', ()=>{ socket.emit('leave_queue'); setState('home'); });
+  $('btnMute').addEventListener('click', ()=>{
+    muted = !muted;
+    if (localStream) localStream.getAudioTracks().forEach(t=> t.enabled = !muted);
+    updateMuteUI();
+  });
+  $('btnNext').addEventListener('click', ()=> socket.emit('skip'));
+  $('btnEnd').addEventListener('click', ()=> socket.emit('hangup'));
+  $('btnReport').addEventListener('click', ()=> $('reportOverlay').classList.add('show'));
+  $('btnReportNo').addEventListener('click', ()=> $('reportOverlay').classList.remove('show'));
+  $('btnReportYes').addEventListener('click', ()=>{
+    $('reportOverlay').classList.remove('show');
+    socket.emit('report');
+  });
+  $('btnAgain').addEventListener('click', ()=> startFlow());
+  $('btnHome').addEventListener('click', ()=>{ releaseMic(); setState('home'); });
+})();
+</script>
+</body>
+</html>

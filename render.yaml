@@ -1,0 +1,17 @@
+# Render blueprint — deploy Sonder in one click:
+# push to GitHub → Render dashboard → New + → Blueprint → pick this repo.
+services:
+  - type: web
+    name: sonder
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: TURN_URL   # optional TURN relay (recommended before public launch)
+        sync: false
+      - key: TURN_USER
+        sync: false
+      - key: TURN_PASS
+        sync: false
