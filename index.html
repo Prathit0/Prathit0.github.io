@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GI India — Deep Research Report</title>
+<meta name="description" content="A deep-research blueprint for building India's GI discovery, authenticity and commerce infrastructure — verified registry data, legal framework, Top 25 GIs, financial model and verdict.">
+<style>
+:root {
+  --bg: #faf7f2;
+  --surface: #ffffff;
+  --ink: #24211c;
+  --muted: #6b6459;
+  --accent: #b3541e;
+  --accent-deep: #7a3413;
+  --gold: #c9963c;
+  --line: #e6ded2;
+  --code-bg: #f3eee5;
+  --hero-bg: #1d1a15;
+  --hero-ink: #f5efe4;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16140f;
+    --surface: #1e1b15;
+    --ink: #ece5d8;
+    --muted: #a89d8c;
+    --accent: #e08a4e;
+    --accent-deep: #f0a76e;
+    --gold: #d8ab5a;
+    --line: #353026;
+    --code-bg: #26221a;
+    --hero-bg: #100e0a;
+    --hero-ink: #f5efe4;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.65 Georgia, 'Times New Roman', serif;
+}
+.hero {
+  background: var(--hero-bg); color: var(--hero-ink);
+  padding: 4.5rem 1.5rem 4rem; text-align: center;
+  border-bottom: 4px solid var(--gold);
+}
+.hero .kicker {
+  font-family: Verdana, Geneva, sans-serif; font-size: .72rem; letter-spacing: .28em;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem;
+}
+.hero h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); margin: 0 0 .8rem; font-weight: 400; letter-spacing: .01em; }
+.hero p.sub { max-width: 46rem; margin: 0 auto; color: #cfc4ae; font-style: italic; font-size: 1.05rem; }
+.hero .verdict-chip {
+  display: inline-block; margin-top: 1.6rem; padding: .45rem 1.2rem;
+  border: 1px solid var(--gold); color: var(--gold); border-radius: 999px;
+  font-family: Verdana, Geneva, sans-serif; font-size: .78rem; letter-spacing: .18em; text-transform: uppercase;
+}
+.stats {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1px; background: var(--line); border-bottom: 1px solid var(--line);
+}
+@media (max-width: 640px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+.stat { background: var(--surface); padding: 1.3rem 1rem; text-align: center; }
+.stat b { display: block; font-size: 1.5rem; color: var(--accent); font-weight: 400; }
+.stat span { font-family: Verdana, Geneva, sans-serif; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); max-width: 1180px; margin: 0 auto; gap: 2.5rem; padding: 2.5rem 1.5rem 5rem; }
+nav.toc {
+  position: sticky; top: 1.5rem; align-self: start;
+  font-family: Verdana, Geneva, sans-serif; font-size: .78rem; line-height: 1.5;
+  border-left: 2px solid var(--line); padding-left: 1rem;
+  max-height: calc(100vh - 3rem); overflow-y: auto;
+}
+nav.toc .toc-title { letter-spacing: .2em; text-transform: uppercase; color: var(--muted); font-size: .66rem; margin-bottom: .8rem; }
+nav.toc a { display: block; color: var(--muted); text-decoration: none; padding: .28rem 0; }
+nav.toc a:hover { color: var(--accent); }
+main { min-width: 0; }
+main h1 {
+  font-size: 1.7rem; font-weight: 400; color: var(--accent-deep);
+  margin: 3.2rem 0 1rem; padding-top: 1.6rem; border-top: 3px solid var(--gold);
+}
+main h1:first-of-type { margin-top: 0; }
+main h2 { font-size: 1.25rem; font-weight: 400; margin: 2.2rem 0 .8rem; color: var(--ink); }
+main a { color: var(--accent); }
+main blockquote {
+  margin: 1.5rem 0; padding: 1.1rem 1.4rem; background: var(--surface);
+  border-left: 4px solid var(--gold); font-size: 1.05rem;
+}
+main blockquote p { margin: 0; }
+.table-wrap { overflow-x: auto; margin: 1.3rem 0; border: 1px solid var(--line); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; font-family: Verdana, Geneva, sans-serif; font-size: .8rem; line-height: 1.5; background: var(--surface); }
+th { background: var(--code-bg); text-align: left; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+th, td { padding: .6rem .8rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+pre {
+  background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px;
+  padding: 1rem 1.2rem; overflow-x: auto; font-size: .78rem; line-height: 1.55;
+}
+code { font-family: Consolas, Menlo, monospace; font-size: .85em; background: var(--code-bg); padding: .1em .3em; border-radius: 3px; }
+pre code { background: none; padding: 0; }
+hr { border: none; border-top: 1px solid var(--line); margin: 2.5rem 0; }
+footer {
+  border-top: 1px solid var(--line); padding: 2rem 1.5rem 3rem; text-align: center;
+  font-family: Verdana, Geneva, sans-serif; font-size: .72rem; color: var(--muted);
+}
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  nav.toc { position: static; max-height: none; border-left: none; border-bottom: 1px solid var(--line); padding: 0 0 1.2rem; margin-bottom: .5rem; }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="kicker">Deep Research Report · 11 August 2026</div>
+  <h1>GI India</h1>
+  <p class="sub">Building India's GI discovery, authenticity &amp; commerce infrastructure — the evidence, the architecture, and the honest verdict.</p>
+  <div class="verdict-chip">Verdict: Modify &amp; Build</div>
+</header>
+<section class="stats">
+  <div class="stat"><b>822</b><span>Registered GIs (Mar 2026)</span></div>
+  <div class="stat"><b>~275</b><span>GIs with any authorised user</span></div>
+  <div class="stat"><b>0.2%</b><span>Handloom sales made online</span></div>
+  <div class="stat"><b>4×</b><span>Fake Darjeeling vs genuine</span></div>
+  <div class="stat"><b>₹12–14k Cr</b><span>Corporate gifting market</span></div>
+  <div class="stat"><b>25</b><span>GIs picked for launch</span></div>
+</section>
+<div class="layout">
+  <nav class="toc">
+    <div class="toc-title">Contents</div>
+        <a href="#0-executive-summary-verdict">0. EXECUTIVE SUMMARY &amp; VERDICT</a>
+        <a href="#1-the-verified-fact-base">1. THE VERIFIED FACT BASE</a>
+        <a href="#2-hypothesis-verification-the-eight-problem-claims-tested">2. HYPOTHESIS VERIFICATION</a>
+        <a href="#3-the-legal-authenticity-framework-what-authenticated-can-actually-mean">3. THE LEGAL &amp; AUTHENTICITY FRAMEWORK</a>
+        <a href="#4-the-master-gi-database">4. THE MASTER GI DATABASE</a>
+        <a href="#5-product-experience">5. PRODUCT EXPERIENCE</a>
+        <a href="#6-commerce-architecture">6. COMMERCE ARCHITECTURE</a>
+        <a href="#7-producer-side">7. PRODUCER SIDE</a>
+        <a href="#8-prioritisation-scoring-model-and-the-top-25">8. PRIORITISATION</a>
+        <a href="#9-demand-creation">9. DEMAND CREATION</a>
+        <a href="#10-competitive-landscape-condensed-verdicts">10. COMPETITIVE LANDSCAPE (condensed verdicts)</a>
+        <a href="#11-idea-2-gi-labs-culture-x-modern-lifestyle-design-company">11. IDEA 2</a>
+        <a href="#12-business-model-evaluation">12. BUSINESS MODEL EVALUATION</a>
+        <a href="#13-execution-roadmap">13. EXECUTION ROADMAP</a>
+        <a href="#14-financial-model">14. FINANCIAL MODEL</a>
+        <a href="#15-killing-the-thesis-the-ten-questions">15. KILLING THE THESIS</a>
+        <a href="#16-the-exact-mvp-specification">16. THE EXACT MVP SPECIFICATION</a>
+        <a href="#17-ten-actions-to-execute-tomorrow-12-aug-2026">17. TEN ACTIONS TO EXECUTE TOMORROW (12 Aug …</a>
+  </nav>
+  <main>
+<p><strong>Date:</strong> 11 August 2026
+<strong>Method:</strong> Four parallel research streams (GI Registry &amp; legal framework; competitive landscape; demand &amp; market sizing; logistics, traceability &amp; producer operations), all grounded in official sources (DPIIT registered-GI list, CGPDTM Annual Report 2024-25, PIB, APEDA, EPCH, Handloom Census) plus verified news and academic literature. Every load-bearing figure carries its as-of date. Figures that could not be verified are flagged, not invented.</p>
+<hr />
+<h1 id="0-executive-summary-verdict">0. EXECUTIVE SUMMARY &amp; VERDICT</h1>
+<p><strong>Verdict: MODIFY &amp; BUILD.</strong> The thesis as stated — "build the trusted discovery + authenticity + commerce <em>marketplace</em> for Indian GI products" — should not be built. Every open marketplace for authentic Indian craft has failed on the same three rocks: made-to-order supply that can't feed marketplace logistics, price-first traffic that punishes authentic premiums, and unit economics that never closed (Craftsvilla raised $58M and died; Snapdeal's Shopo shut in 2 years; IndianRoots collapsed; Amazon Karigar has ~12 active artisans out of ~6,000 in Kutch).</p>
+<p>What the evidence <em>does</em> support is a different company wearing some of the same clothes:</p>
+<blockquote>
+<p><strong>A curated, inventory-led "house of GI brands" — consumable GI foods first (repeat economics), gifting as the customer-acquisition wedge (corporate Diwali + weddings), export/diaspora as the margin pool — with a genuine, legally defensible verification layer ("GI Passport") built on existing government lab/certification infrastructure, not invented badges.</strong></p>
+</blockquote>
+<p>The winners in this space are unambiguous about the model: <strong>Taneira</strong> (Titan) is heading to ₹1,000 Cr revenue by FY27 as a <em>brand</em> with owned supply (Weavershalas); <strong>Vahdam</strong> hit ₹267 Cr and profitability as a <em>brand</em> with 95% export revenue; <strong>iTokri</strong> survives 13 years bootstrapped and profitable as <em>curated inventory</em> that pays artisans upfront. Every marketplace is dead or tiny. The market is telling you what works. Build the brand; earn the right to become infrastructure later.</p>
+<p><strong>Timing note (material):</strong> On 5 August 2026 — six days before this report — DPIIT and the MSME Ministry signed an MoU to onboard GI collectives onto ONDC and GeM under a <strong>"Bharat GI"</strong> banner. The government is about to spend money making "GI" a household phrase, while providing no consumer product, no curation, no authentication UX, and no brand. That is a tailwind for a private curated player and a deadline: the window to become the default consumer-facing name for GI authenticity is roughly the next 18–24 months.</p>
+<hr />
+<h1 id="1-the-verified-fact-base">1. THE VERIFIED FACT BASE</h1>
+<h2 id="11-the-registry-primary-source-verified">1.1 The registry (primary-source verified)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Fact</th>
+<th>Value</th>
+<th>As of</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total registered GIs on the Indian register (incl. 39 foreign GIs)</td>
+<td><strong>822</strong></td>
+<td>31 Mar 2026 (official DPIIT registration list, published June 2026)</td>
+</tr>
+<tr>
+<td>Registered at previous year-end</td>
+<td>697</td>
+<td>31 Mar 2025 (CGPDTM Annual Report 2024-25)</td>
+</tr>
+<tr>
+<td>New registrations in FY 2025-26</td>
+<td>125 (a record year)</td>
+<td>FY 2025-26</td>
+</tr>
+<tr>
+<td>Total GI applications ever filed</td>
+<td>1,481</td>
+<td>31 Mar 2025</td>
+</tr>
+<tr>
+<td>Government target</td>
+<td>10,000 GIs by 2030 (Goyal, GI Samagam, Jan 2025)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Authorised User (AU) applications / registrations, cumulative</td>
+<td>45,214 filed / <strong>34,569 registered</strong></td>
+<td>31 Mar 2025</td>
+</tr>
+<tr>
+<td>GIs with at least one AU</td>
+<td>only ~275 of 643 (i.e., <strong>most GIs have zero authorised users</strong>)</td>
+<td>Aug 2024 (Down To Earth registry analysis)</td>
+</tr>
+<tr>
+<td>GI Registry annual fee revenue</td>
+<td>₹18.57 lakh</td>
+<td>FY 2024-25</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Category mix (of 697, Mar 2025):</strong> Handicrafts incl. textiles 366 (~53%) · Agricultural 218 (~31%) · Foodstuff 56 · Manufactured 54 · Natural 3. The 822-list parse shows the same shape (~53% handicrafts, ~31% agri).</p>
+<p><strong>State leaders (Mar 2025 official; ~Mar 2026 est.):</strong> UP 76→~81 · Tamil Nadu 69→~74 · Maharashtra 52→~55 · West Bengal 34→~58 (24 added in FY26) · Karnataka 45 · Assam 40→~46 · MP 21→~47 (26 added — the FY26 leader) · Kerala 37 · J&amp;K 24 · 17 multi-state GIs (Basmati spans 7 states).</p>
+<p><strong>AU distribution is wildly skewed:</strong> Agricultural GIs hold 17,878 AUs, handicrafts 15,945, foodstuff just 536, manufactured 192. Basmati alone had ~1,964 AUs. The post-2020 explosion (AU fee cut to ₹10, proprietor co-signature requirement removed) took AUs from 6,935 to 34,569 — but coverage is concentrated in a handful of GIs. <strong>For most of the 822 GIs there is no enrolled legal producer base to source from.</strong> This single fact reshapes the whole venture: the platform must build its own verification layer for the long tail; the statutory register only works for the head.</p>
+<h2 id="12-scale-of-the-underlying-markets-ranges-where-sources-conflict">1.2 Scale of the underlying markets (ranges where sources conflict)</h2>
+<ul>
+<li><strong>Handicraft exports:</strong> ₹33,424 Cr (~$3.78B) FY26 — <strong>flat YoY in rupees, declining in USD</strong>. Domestic handicrafts ~$4.85B (2025). This is a stagnant export category, not a boom.</li>
+<li><strong>Handloom exports:</strong> tiny — $142M FY26. 35.2 lakh weavers; <strong>66.3% of weaver households earn under ₹5,000/month</strong>; online = <strong>0.2% of handloom sales</strong> (4th Handloom Census).</li>
+<li><strong>E-retail:</strong> $65–66B GMV 2025, reaccelerating ~20%; quick-commerce $10–11B and doubling.</li>
+<li><strong>Corporate gifting:</strong> ₹12,000–14,000 Cr (2025), growing 12–14%/yr; <strong>Diwali+New Year = 40–45% of annual spend</strong>; budgets ₹500–2,000/employee, ₹2,000–5,000/client.</li>
+<li><strong>Weddings:</strong> ~₹6.5 lakh Cr in the Nov–Dec 2025 window alone (CAIT); full-year ~$130B.</li>
+<li><strong>Gourmet/premium food:</strong> $4.5–11B and the fastest-growing relevant category (18%+ CAGR). Quick-commerce premiumisation (Blinkit Gourmet, Zepto Select) is live and hunting for exactly this supply.</li>
+<li><strong>Diaspora:</strong> 35.4M (largest in the world); US 5.4M; authenticity + unavailability are the documented purchase drivers.</li>
+<li><strong>Flagship GI economics:</strong> Basmati $5.67B exports (commodity — GI means little at shelf); Darjeeling tea production collapsed to ~5.2M kg with most estates cash-negative (GI since 2004 protected neither volume nor price); Kashmir saffron price ~2.3x post-GI but output falling (19.6 MT, FY25); Mysore Sandal (KSDL) ₹1,785 Cr revenue / ₹415 Cr profit FY25 — proof a GI-anchored <em>brand</em> can be a large profitable business; Kanchipuram silk: ₹200 Cr turnover but ₹3 Cr exports — value never reaches organised retail.</li>
+</ul>
+<hr />
+<h1 id="2-hypothesis-verification-the-eight-problem-claims-tested">2. HYPOTHESIS VERIFICATION — the eight problem claims, tested</h1>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Hypothesis</th>
+<th>Verdict</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Consumer awareness is fragmented</td>
+<td><strong>TRUE but misdiagnosed</strong></td>
+<td>No robust national awareness survey exists; small-N studies show low awareness. Critically, "GI tag" search/content volume is dominated by UPSC exam-prep (Drishti, Testbook, Adda247) — <strong>informational intent, not purchase intent</strong>. The problem isn't that consumers haven't heard of GI; it's that "GI" carries no consumer meaning or trust. Awareness of the <em>products</em> (Darjeeling, Banarasi, Alphonso) is high; awareness of the <em>tag</em> is irrelevant to purchase.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Discoverability is poor</td>
+<td><strong>TRUE</strong></td>
+<td>The official GI registry is a compliance portal — PDF registers, no imagery, no buying links, no verification UX. No consumer-grade GI discovery layer exists anywhere.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Producer information is hard to find</td>
+<td><strong>PARTLY TRUE</strong></td>
+<td>The AU register (Part B) is public and searchable — but only ~275 of 643 GIs had any AU at all (Aug 2024). For the long tail, producer info isn't hard to find; it <em>doesn't exist in registered form</em>.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Products are scattered across marketplaces</td>
+<td><strong>TRUE</strong></td>
+<td>GI products are dispersed across Amazon (self-attested "GI tagged" listing copy, unverified), state emporia sites, micro-D2C brands, and offline clusters. Neither Amazon nor Flipkart has any GI badge/verification program.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Authenticity is confusing</td>
+<td><strong>TRUE — the strongest claim</strong></td>
+<td>Up to ~4x genuine Darjeeling volume sold as "Darjeeling" globally; ~80–90% of "pashmina" sold is counterfeit (trade estimates); Banarasi powerloom fakes rampant, inspection body dormant; "Banarasi-style" labelling legally evades the Act. This is the genuinely unsolved, monetisable problem.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Small producers lack digital distribution</td>
+<td><strong>TRUE</strong></td>
+<td>0.2% of handloom sales online; &lt;1% of artisans sell online; only ~20% ever received digital-selling training. But note: payments/connectivity are solved (UPI, ₹9/GB data) — the gap is selling capability and inventory models, not access.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Logistics and packaging are weak</td>
+<td><strong>TRUE</strong></td>
+<td>Fragile-craft packaging ₹125–250/unit; volumetric billing punishes bulky-light crafts; COD = 58–65% of orders with 20–35% RTO nationally (fashion COD RTO up to 40%). For a ₹500 item, packaging+shipping can eat 30–50% of price.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Attractive GIs never reach national/global consumers efficiently</td>
+<td><strong>TRUE for distribution, UNPROVEN for demand</strong></td>
+<td>Kanchipuram: ₹200 Cr turnover, ₹3 Cr exports. But the implied fix — "distribute it and they will buy" — is falsified by Darjeeling (world-famous, GI-protected, distributed, still collapsing) and by only 21.4% of surveyed producers reporting profit gains post-GI. Distribution without brand-building and enforcement moves nothing.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Net reading:</strong> The venture's real target is #5 (authenticity/trust) and #8 (premium value capture), monetised through occasions and consumables — <strong>not</strong> #1 (awareness), which is a symptom. Any plan whose first line is "educate consumers about GI tags" is building for the UPSC aspirant, not the buyer.</p>
+<hr />
+<h1 id="3-the-legal-authenticity-framework-what-authenticated-can-actually-mean">3. THE LEGAL &amp; AUTHENTICITY FRAMEWORK — what "authenticated" can actually mean</h1>
+<p>This section is the heart of the platform's defensibility, because the words you are allowed to print are constrained by law.</p>
+<h2 id="31-the-four-legal-layers-never-conflate-these">3.1 The four legal layers (never conflate these)</h2>
+<ol>
+<li><strong>GI registration (Part A).</strong> Protects the <em>name</em> for a product-region pair. Held only by an association/organisation/authority (Sec. 11) — an individual can never own a GI, and a GI <strong>cannot be assigned or licensed</strong> (Sec. 24: it is community property). Registration says nothing about any specific seller or product.</li>
+<li><strong>Authorised User (Part B, Secs. 2(1)(b), 17).</strong> A specific producer in the defined territory, legally entitled to use the GI, listed in a <strong>public register</strong> on ipindia.gov.in. A private company <strong>can lawfully verify AU status against this register</strong> — this is the one government-backed, checkable producer credential. Constraint: most GIs have zero AUs, so AU-verification covers the head of the distribution (Darjeeling, Basmati, Kashmiri crafts, several agri GIs), not the tail.</li>
+<li><strong>A seller claiming to sell GI goods.</strong> A trader reselling genuine goods is not an infringer; infringement (Sec. 22) attaches to falsely applying the GI to non-originating goods. Penalties exist (6 months–3 years imprisonment, ₹50k–2 lakh fine, Secs. 38–42) but civil suits are rare, criminal cases rarer, and "Banarasi-<em>style</em>" wording generally escapes the Act unless the GI has Sec. 22(2) additional protection. Marketplace listing copy saying "GI Tagged" is today <strong>entirely self-attested</strong>.</li>
+<li><strong>Product-level authentication.</strong> <em>Not provided by the GI Act at all.</em> It exists only where someone built infrastructure: J&amp;K's QR labelling, Tea Board's certification/licensing, Silk Mark serials. This is the layer GI India must build or borrow.</li>
+</ol>
+<h2 id="32-what-a-private-platform-may-legally-say">3.2 What a private platform may legally say</h2>
+<p><strong>Safe and defensible:</strong>
+- "GI-tagged product category" (factual, about the registration).
+- "Produced by [name], registered Authorised User No. ___ of GI [name] — verify on the official Part B register" (factual, checkable).
+- Carrying a proprietor-issued or government-lab-issued certificate/QR (e.g., PTQCC label) and displaying it.
+- The platform's <strong>own certification trade mark</strong> (Trade Marks Act 1999, Secs. 69–78) with published certification standards — this is the clean legal instrument for a private "verified" badge. It takes 12–24 months to register; file early.
+- Disclosed private diligence: "GI India Verified: we bought from this producer at origin, documented the supply chain, and hold the invoices" — framed explicitly as the platform's own process, never as government certification.</p>
+<p><strong>Unlawful or high-risk:</strong>
+- Using the official GI logo/tagline ("Invaluable Treasures of Incredible India") without DPIIT permission. Note the <strong>Nov 2025 draft guidelines</strong>: logo use limited to AUs <em>or entities with their consent</em> (explicitly contemplating dealers/exporters procuring from AUs), product must meet registered standards, "style/type/inspired-by" labelling banned, rules apply across e-commerce. Once finalised, an AU-consented supply chain can carry the official logo — a big prize for a platform that organises AU enrolment.
+- Any badge implying official/government certification (Sec. 42 GI Act — falsely representing registration is itself an offence; plus Consumer Protection Act 2019 misleading-advertisement penalties).
+- "Authenticated" claims with no inspection basis behind them.</p>
+<h2 id="33-the-authentication-infrastructure-that-already-exists-borrow-dont-build">3.3 The authentication infrastructure that already exists (borrow, don't build)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>System</th>
+<th>What it does</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PTQCC / Craft Development Institute, Srinagar</strong></td>
+<td>Lab-tested fibre (microscopy, OFDA), stitched GI label with QR tracing to the individual artisan; covers 6–7 Kashmir GI crafts; ~70,000 items certified, 51,000+ shawls since 2024; SKOCH award June 2026</td>
+<td><strong>The proven model.</strong> Sourcing PTQCC-labelled stock gives you genuine, government-lab-backed product authentication on day one</td>
+</tr>
+<tr>
+<td><strong>IIKSTC, Pampore (saffron)</strong></td>
+<td>E-auction, grading, lab testing, GI-tag codes for ~32,000 registered growers; QR linking packs to lab reports</td>
+<td>Functional; buy at the e-auction and inherit the certification chain</td>
+</tr>
+<tr>
+<td><strong>Tea Board (Darjeeling)</strong></td>
+<td>Certification trade marks + mandatory licensing + Certificate of Origin (DarjeelingTea.Net)</td>
+<td>Functional for export; license as a trader</td>
+</tr>
+<tr>
+<td><strong>Silk Mark (SMOI)</strong> / Handloom Mark</td>
+<td>Serials, holograms, QR verification for silk/handloom</td>
+<td>Functional, widely recognised; require it on all silk SKUs</td>
+</tr>
+<tr>
+<td><strong>APEDA GrapeNet/Tracenet family</strong></td>
+<td>Farm-to-consignment traceability, now blockchain-integrated</td>
+<td>Functional for agri-export compliance</td>
+</tr>
+<tr>
+<td>Tea Board blockchain, Spices Board–UNDP blockchain, Kerala/Telangana GI blockchain</td>
+<td>Pilots/MoUs</td>
+<td><strong>Stalled.</strong> The consistent lesson: verification value comes from the lab and the registry, not the ledger. Do not build blockchain-first</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Design rule that falls out of all this:</strong> the GI Passport is a <em>chain of custody + existing certification</em> product, not a cryptography product.</p>
+<hr />
+<h1 id="4-the-master-gi-database">4. THE MASTER GI DATABASE</h1>
+<h2 id="41-source-of-truth-and-pipeline">4.1 Source of truth and pipeline</h2>
+<p>The database of record is the official DPIIT "Registration Details of Geographical Indications" list (822 entries, published June 2026, covering registrations to 31 Mar 2026) cross-referenced with the GI Registry's per-GI application documents (which contain product descriptions, production method, geographic boundaries and the proprietor) and the public Part B Authorised User register.</p>
+<p><strong>Schema (one row per GI):</strong></p>
+<pre><code>gi_id (registry serial 1-822) | gi_name | application_no | registration_date |
+registry_category (Agricultural / Handicraft / Foodstuff / Manufactured / Natural / Textile) |
+state_ut (nullable for multi-state; join table for the 17 multi-state GIs) |
+districts[] | applicant_proprietor | proprietor_type (co-op / state corp / producer assoc / govt dept) |
+au_count | au_register_url | product_description | geo_boundary_text |
+consumer_category (see 4.2) | commerce_status (not-commercialisable / long-tail / catalogue / priority-25) |
+authentication_route (PTQCC / IIKSTC / TeaBoard-CTM / SilkMark / AU-verified / platform-diligence / none) |
+perishability | shipping_class (dense-nonfragile / fragile / bulky-light / cold-chain / seasonal-air) |
+fssai_relevant (y/n) | known_producer_orgs[] | sourcing_notes
+</code></pre>
+<p>Key structural facts to encode: ~53% of the register is handicrafts, ~31% agricultural; 39 entries are foreign GIs (excluded from commerce; keep for content); 17 are multi-state; most entries have zero AUs (au_count = 0 is the norm, not the exception).</p>
+<h2 id="42-consumer-taxonomy-mapping-the-registrys-6-legal-categories-to-12-shopping-categories">4.2 Consumer taxonomy (mapping the registry's 6 legal categories to 12 shopping categories)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Consumer category</th>
+<th>Registry sources</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Teas &amp; Coffees</td>
+<td>Agricultural</td>
+<td>Darjeeling, Assam Orthodox, Coorg Arabica, Araku</td>
+</tr>
+<tr>
+<td>Spices &amp; Condiments</td>
+<td>Agricultural/Foodstuff</td>
+<td>Kashmir Saffron, Lakadong Turmeric, Alleppey Cardamom, Malabar Pepper, Byadgi Chilli</td>
+</tr>
+<tr>
+<td>Pantry &amp; Grains</td>
+<td>Agricultural</td>
+<td>Basmati, Joha rice, Gobindobhog, Chak-Hao, Wayanad Jeerakasala</td>
+</tr>
+<tr>
+<td>Sweets &amp; Snacks</td>
+<td>Foodstuff</td>
+<td>Mithila Makhana, Bikaneri Bhujia, Ratlami Sev, Silao Khaja, Banglar Nolen Gur, Dharwad Pedha</td>
+</tr>
+<tr>
+<td>Fresh &amp; Seasonal</td>
+<td>Agricultural</td>
+<td>Ratnagiri/Devgad Alphonso, Nagpur Orange, Shahi Litchi (pre-order/seasonal air-cargo class)</td>
+</tr>
+<tr>
+<td>Sarees &amp; Weaves</td>
+<td>Handicraft/Textile</td>
+<td>Banarasi, Kanchipuram, Chanderi, Pochampally, Patan Patola</td>
+</tr>
+<tr>
+<td>Apparel &amp; Accessories</td>
+<td>Handicraft</td>
+<td>Lucknow Chikankari, Kutch Ajrakh, Kullu &amp; Kani shawls, Kashmir Pashmina</td>
+</tr>
+<tr>
+<td>Home &amp; Decor</td>
+<td>Handicraft</td>
+<td>Channapatna toys, Bidriware, Jaipur Blue Pottery, Dhokra, Moradabad metal, Khurja pottery</td>
+</tr>
+<tr>
+<td>Art &amp; Wall</td>
+<td>Handicraft</td>
+<td>Madhubani, Pattachitra, Thanjavur painting, Warli, Cheriyal scrolls</td>
+</tr>
+<tr>
+<td>Wellness &amp; Fragrance</td>
+<td>Manufactured/Agri</td>
+<td>Mysore Sandal Soap, Mysore Agarbathi, Kannauj Attar</td>
+</tr>
+<tr>
+<td>Jewellery &amp; Precious</td>
+<td>Handicraft/Manufactured</td>
+<td>Silver Filigree of Cuttack/Karimnagar, Temple Jewellery of Nagercoil, Surat Cut Diamond</td>
+</tr>
+<tr>
+<td>Gifting &amp; Hampers</td>
+<td>Cross-category curation</td>
+<td>State boxes, festival boxes, wedding &amp; corporate collections</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every GI gets a page (all 822 — a content/SEO asset); only <code>commerce_status in {catalogue, priority-25}</code> get commerce.</p>
+<hr />
+<h1 id="5-product-experience">5. PRODUCT EXPERIENCE</h1>
+<h2 id="51-the-gi-page-the-atomic-content-unit-one-per-gi-822-pages">5.1 The GI page (the atomic content unit — one per GI, 822 pages)</h2>
+<ol>
+<li><strong>Identity strip:</strong> GI name (+ local-language name), registry serial &amp; registration year, category, official status line ("Registered GI No. 121, since 2008 — verify at GI Registry"), state/district chips.</li>
+<li><strong>Map:</strong> the defined geographic boundary (from the application document), not just a pin — the boundary <em>is</em> the product's legal identity.</li>
+<li><strong>Story:</strong> 300-500 words, reported not florid — the place, the community, the history. Photography of makers and terrain, not just product-on-white.</li>
+<li><strong>Why geography matters:</strong> the specific agro-climatic/craft-lineage reason this cannot be made elsewhere (Darjeeling's altitude + cultivar; Pampore's karewa soil; Bidri's Deccan soil oxidation). This is the section that converts curiosity into willingness-to-pay.</li>
+<li><strong>How it's made:</strong> production technique in 4-6 illustrated steps; time-to-make; what "handmade" specifically means here.</li>
+<li><strong>How to spot a genuine one:</strong> concrete checks (Banarasi: fabric patch, pin-hole selvedge, reverse-side float threads; Pashmina: fibre under 16 micron, PTQCC label; saffron: stigma structure, IIKSTC code). This content wins trust <em>and</em> search.</li>
+<li><strong>Producer layer:</strong> proprietor organisation; number of AUs with link to the Part B register; profiles of the specific producers/co-ops GI India sources from.</li>
+<li><strong>Authenticity layer:</strong> which authentication route applies (PTQCC label / IIKSTC code / Tea Board licence / Silk Mark / AU verification / GI India documented chain) — with an honest statement of what each does and does not guarantee.</li>
+<li><strong>Commerce module:</strong> available SKUs with price, maker, lead time (made-to-order allowed, with honest 2-6 week windows), shipping class, returns policy appropriate to the class.</li>
+<li><strong>Related GIs:</strong> same state, same category, "pairs well with" (saffron &gt; makhana &gt; Basmati = one kitchen story).</li>
+</ol>
+<h2 id="52-gi-passport-the-qr-system-specified-honestly">5.2 GI Passport — the QR system, specified honestly</h2>
+<p><strong>What a scan reveals (v1, launch):</strong></p>
+<pre><code>SCAN &gt; passport.giindia.in/p/{batch_or_item_id}
+  - GI identity: name, registry no., category, boundary map
+  - Producer: name/co-op, location, AU number + link to official Part B register (where it exists)
+  - Batch/item: lot no., harvest/production window, purchase invoice date (proof of origin purchase)
+  - Chain: origin &gt; aggregation &gt; GI India QC &gt; warehouse &gt; you (with dates)
+  - Certificates on file: PTQCC label no. / IIKSTC code / Silk Mark serial / lab report PDF (foods: FSSAI, adulteration tests)
+  - Verification statement (see tiers below)
+</code></pre>
+<p><strong>The four verification tiers — printed on the passport itself, because honesty is the brand:</strong></p>
+<ul>
+<li><strong>Tier A — "Government-lab certified":</strong> carries PTQCC / IIKSTC / Tea Board / Silk Mark certification. Strongest claim; item-level for pashmina, batch-level for saffron/tea.</li>
+<li><strong>Tier B — "Authorised User sourced":</strong> bought directly from a registered AU; AU number displayed and independently checkable on the public register.</li>
+<li><strong>Tier C — "Origin-verified by GI India":</strong> producer is inside the GI territory and craft-verified by our field team with a documented purchase chain; no statutory credential exists (true for most of the 822). Worded as our diligence, never as certification.</li>
+<li><strong>Tier D — not stocked.</strong> If we cannot reach at least Tier C, we do not sell it.</li>
+</ul>
+<p><strong>Legal wrapper:</strong> file a <strong>certification trade mark</strong> ("GI India Verified") with published standards in Year 1; until granted, all badges are framed as platform diligence. Never use the official DPIIT GI logo without the AU-consent chain the Nov 2025 draft guidelines require — and actively pursue that chain, because logo rights via AU consent are a real, cheap moat.</p>
+<p><strong>Tech:</strong> serialised QR (GS1 Digital Link standard — GS1 India DataKart is the established rail), batch-level for foods, item-level for crafts above Rs 3,000. No blockchain — every Indian GI blockchain pilot (Tea Board, Spices Board-UNDP, Kerala, Telangana) has stalled at MoU/pilot stage while every lab + registry system persists.</p>
+<p><strong>Anti-fraud reality check:</strong> QR codes can be photocopied onto fakes. Mitigations by value tier: scan-count anomaly detection (a code scanned in 40 cities is cloned), one-time-reveal scratch codes on premium items (the liquor-industry pattern), and for pashmina the physical stitched PTQCC label. State plainly: the passport authenticates <em>the supply chain of this unit</em>; it does not make counterfeiting impossible. Overclaiming here is both a legal risk (Sec. 42 GI Act, Consumer Protection Act 2019) and the fastest way to destroy the brand.</p>
+<hr />
+<h1 id="6-commerce-architecture">6. COMMERCE ARCHITECTURE</h1>
+<h2 id="61-model-evaluation">6.1 Model evaluation</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Verdict</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pure marketplace (3P listings)</td>
+<td><strong>Reject</strong></td>
+<td>The entire graveyard: Craftsvilla ($58M lost), Shopo, IndianRoots, Karigar-for-artisans. Authentic supply cannot self-serve listings, QC, or logistics; price-first traffic kills premiums; authenticity claims become self-attested — the exact problem we exist to solve</td>
+</tr>
+<tr>
+<td>Dropshipping from clusters</td>
+<td><strong>Reject</strong></td>
+<td>Artisan-end fulfilment fails: packaging weak at origin, RTO handling impossible, passport chain-of-custody breaks, 55% of artisans produce under 100 units/month</td>
+</tr>
+<tr>
+<td>Pure inventory-led</td>
+<td><strong>Core, with discipline</strong></td>
+<td>iTokri (profitable, 13 yrs), GiTAGGED, Taneira, Vahdam all hold inventory. Required for QC, packaging, passport integrity, and honest delivery times. Risk: working capital and dead stock — controlled via category mix (foods turn fast) and made-to-order for high-ticket crafts</td>
+</tr>
+<tr>
+<td>Managed marketplace</td>
+<td>Phase 2</td>
+<td>For high-ticket made-to-order (sarees Rs 15k+): platform takes the order, QCs at the origin hub, fulfils; the producer holds no listing burden. This is consignment-plus, not an open marketplace</td>
+</tr>
+<tr>
+<td><strong>Hybrid (chosen)</strong></td>
+<td><strong>Inventory for foods &amp; gifting + managed made-to-order for premium crafts</strong></td>
+<td>Matches shipping classes, working capital, and the authenticity chain</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="62-physical-flow">6.2 Physical flow</h2>
+<pre><code>PRODUCER / CO-OP / FPO (GI territory)
+  &gt; CLUSTER AGGREGATION (partner co-op/FPO/NABARD-GI-centre premises; QC checklist; purchase invoice = passport genesis)
+  &gt; REGIONAL CONSOLIDATION (start: one hub in a metro with airport + 3PL density — Bengaluru or Delhi NCR)
+  &gt; CENTRAL QC + PASSPORT SERIALISATION + PACKAGING (fragility-classed; unboxing = story medium)
+  &gt; WAREHOUSE (3PL-lite year 1; Shiprocket/Delhivery fulfilment)
+  &gt; CHANNELS: D2C site | corporate gifting (B2B direct) | Amazon/Flipkart storefront (billboard) |
+              quick-commerce premium (Blinkit Gourmet / Zepto Select for top food SKUs) |
+              export (Dak Ghar Niryat Kendra / Amazon Global)
+  &gt; CONSUMER
+  &lt; RETURNS: foods no-return (FSSAI-compliant; replacement on damage with photo proof);
+             crafts 7-day return to central hub with an iTokri-style &quot;natural variation is not a defect&quot; disclaimer;
+             the platform absorbs returns — never the artisan
+</code></pre>
+<p><strong>Logistics economics to engineer around (verified):</strong> 0.5 kg courier Rs 50-90 by zone; volumetric billing punishes bulky-light crafts (papier-mache bills at 2-3 kg); fragile packaging Rs 125-250/unit; COD is 58-65% of Indian e-commerce orders with 20-35% RTO. <strong>Rules: AOV floor ~Rs 800-1,000; prepaid-first (COD only above margin cover, with OTP confirmation); fragile items ride only in multi-item boxes or above Rs 1,500; seasonal perishables (Alphonso) are pre-order + air cargo only — the Otipy shutdown proves everyday farm-fresh D2C is a graveyard, while alphonsomango.in-style seasonal pre-order works.</strong></p>
+<h2 id="63-ondc-and-public-rails-the-honest-position">6.3 ONDC and public rails — the honest position</h2>
+<p>ONDC retail collapsed from 6.5M orders/month (Oct 2024) to ~4.3-4.6M after incentives were cut ~90%; ~85% of onboarded sellers show no meaningful activity; leadership churned through 2025-26. <strong>ONDC supplies rails, not demand.</strong> Position: publish the catalogue to ONDC via a seller app (cheap, and it plugs GI India into the "Bharat GI" policy push from the DPIIT-MSME MoU of 5 Aug 2026), sell B2G gifting via GeM (Rs 5.4 lakh Cr GMV FY25; ODOP Bazaar precedent), and use India Post's 1,013 Dak Ghar Niryat Kendras for rural pickup and postal export with RoDTEP benefits. Expect roughly zero organic consumer demand from any of them; budget demand generation entirely on owned channels.</p>
+<hr />
+<h1 id="7-producer-side">7. PRODUCER SIDE</h1>
+<p><strong>Prime directive (from Amazon Karigar's failure and GoCoop's design):</strong> onboard <em>institutions</em> — co-ops, FPOs, SHG federations, master weavers, NABARD GI-facilitation clusters — not individual artisans. India has completed the 10,000-FPO scheme; NABARD has facilitated 176 GI registrations and runs GI Facilitation Centres (EDII Ahmedabad, BAU Sabour, MABIF Madurai): these are ready-made counterparties.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Design</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KYC</td>
+<td>Institution-level (co-op registration, FPO CIN, bank proof). Individual artisan KYC only for named-maker premium lines</td>
+</tr>
+<tr>
+<td>GI-authorisation verification</td>
+<td>Check the Part B register; where no AU exists, run the Tier C field protocol (location-in-boundary, craft verification, proprietor attestation where obtainable) <strong>and fund AU applications — the fee is Rs 10.</strong> Target: file 200+ AU applications for partner producers in Year 1. This converts our diligence into statutory credentials and (under the Nov 2025 draft logo guidelines) unlocks official-logo rights via consent chains</td>
+</tr>
+<tr>
+<td>Cataloguing &amp; photography</td>
+<td>The platform does 100% of it. Field kit: lightbox, phone rig, 20-shot checklist per SKU; makers are never asked to self-list (the #1 Karigar failure)</td>
+</tr>
+<tr>
+<td>Pricing</td>
+<td>Cost-plus with a floor: producer quotes, platform adds transparent margin; publish "producer share" on premium crafts (GiTAGGED's transparent-margin pattern — a strong trust signal)</td>
+</tr>
+<tr>
+<td>Payments</td>
+<td>100% upfront payment on procurement (iTokri's model — the single biggest artisan-trust builder); UPI/bank direct; no marketplace-style 45-day settlements</td>
+</tr>
+<tr>
+<td>Packaging</td>
+<td>Central; cluster-level pre-packing kits for foods (FSSAI-compliant pouches, tamper seals)</td>
+</tr>
+<tr>
+<td>Inventory</td>
+<td>Foods: stock 6-10 weeks. Crafts: shallow stock + made-to-order with honest lead times. Never demand consignment inventory from artisans</td>
+</tr>
+<tr>
+<td>Quality</td>
+<td>Written QC spec per SKU (photo-referenced acceptable-variation band); rejection at the aggregation point with immediate feedback; reject rate is a tracked KPI per cluster</td>
+</tr>
+<tr>
+<td>Returns</td>
+<td>Absorbed by the platform; the artisan is paid regardless (inventory already purchased)</td>
+</tr>
+<tr>
+<td>GST reality</td>
+<td>Inter-state e-commerce sale still forces seller GST registration; unregistered sellers may sell intra-state only (post-Oct 2023 rules). <strong>Therefore GI India buys as principal (aggregator-of-record) — the inventory model is not just commercially right, it is the only structure that lets sub-threshold village producers reach national buyers legally</strong></td>
+</tr>
+<tr>
+<td>Compliance</td>
+<td>Central FSSAI e-commerce licence; Legal Metrology declarations; Silk Mark membership; Tea Board trader licence for Darjeeling</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h1 id="8-prioritisation-scoring-model-and-the-top-25">8. PRIORITISATION — SCORING MODEL AND THE TOP 25</h1>
+<h2 id="81-the-model">8.1 The model</h2>
+<p>Each candidate GI scored 1-5 on ten factors, weighted:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Factor</th>
+<th>Weight</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Consumer demand (existing brand recognition of the <em>product</em>)</td>
+<td>15%</td>
+<td>Darjeeling/Alphonso/Banarasi score 5; obscure GIs score 1 regardless of charm</td>
+</tr>
+<tr>
+<td>Authenticity feasibility (Tier A/B reachable?)</td>
+<td>15%</td>
+<td>The differentiator; PTQCC/IIKSTC/Silk Mark/Tea Board/AU-density GIs win</td>
+</tr>
+<tr>
+<td>Supply reliability (organised co-ops/FPOs, volume)</td>
+<td>12%</td>
+<td>55% of artisans produce &lt;100 units/month — cluster organisation is the fix</td>
+</tr>
+<tr>
+<td>Repeat purchase potential</td>
+<td>12%</td>
+<td>Consumables 5; sarees 1. Top consumable D2C brands see ~44% repeat buyers</td>
+</tr>
+<tr>
+<td>Gross margin headroom</td>
+<td>10%</td>
+<td>Origin price vs national/global retail price</td>
+</tr>
+<tr>
+<td>Shipping ease (weight, fragility, perishability)</td>
+<td>10%</td>
+<td>Saffron scores 5 (grams, non-perishable); blue pottery 2; fresh mango 2 (seasonal air model only)</td>
+</tr>
+<tr>
+<td>Storytelling power</td>
+<td>8%</td>
+<td>Place + maker + method drama</td>
+</tr>
+<tr>
+<td>Shelf life</td>
+<td>6%</td>
+<td>Inventory risk control</td>
+</tr>
+<tr>
+<td>Export/diaspora potential</td>
+<td>6%</td>
+<td>US/UAE/UK diaspora pull</td>
+</tr>
+<tr>
+<td>Uniqueness (can't be substituted by non-GI)</td>
+<td>6%</td>
+<td>Lakadong's 7-12% curcumin is measurable uniqueness</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="82-top-25-gis-for-initial-commercialisation">8.2 TOP 25 GIs FOR INITIAL COMMERCIALISATION</h2>
+<p><strong>Tier 1 — The Repeat Engine (consumable foods, 12):</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>GI (state)</th>
+<th>Score</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Kashmir Saffron (J&amp;K)</strong></td>
+<td>4.6</td>
+<td>Highest value density in the catalogue; IIKSTC e-auction + grower QR codes = Tier A authentication ready-made; massive fake problem = massive trust premium; grams ship for pennies; gifting + repeat</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Darjeeling Tea (WB)</strong></td>
+<td>4.4</td>
+<td>Global name; Tea Board CTM/licensing = Tier A; industry in distress means estates want direct-to-consumer value; the fake problem (4x genuine volume sold) is the pitch itself</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Lakadong Turmeric (Meghalaya)</strong></td>
+<td>4.3</td>
+<td>Measurable uniqueness (7-12% curcumin); wellness positioning proven by Zizira; light, non-perishable, repeat</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Mithila Makhana (Bihar)</strong></td>
+<td>4.3</td>
+<td>Riding the global fox-nut superfood wave (first sea shipment to Australia announced 10 Aug 2026); snack repeat cycle; FPO supply exists</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Alleppey Green Cardamom (Kerala)</strong></td>
+<td>4.1</td>
+<td>Premium spice, gram economics, Spices Board ecosystem, gifting + kitchen repeat</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Malabar Pepper (Kerala)</strong></td>
+<td>4.0</td>
+<td>Same logic; "the pepper that launched world trade" story</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Coorg Arabica / Araku Coffee (KA/AP)</strong></td>
+<td>4.0</td>
+<td>India's specialty-coffee moment is live; subscription-able; co-op supply (Araku's co-op is famous)</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Assam Orthodox Tea (Assam)</strong></td>
+<td>3.9</td>
+<td>Volume anchor for the tea program; Tea Board infrastructure</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Bikaneri Bhujia (Rajasthan)</strong></td>
+<td>3.9</td>
+<td>Beloved snack, repeat, giftable; established makers need national premium framing</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Banglar Nolen Gur products (WB)</strong></td>
+<td>3.8</td>
+<td>Winter-seasonal jaggery with cult following; newly registered (FY26); seasonal drops create urgency</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Byadgi Chilli (KA)</strong></td>
+<td>3.7</td>
+<td>Kitchen staple of South Indian cooking; colour-not-heat story; APMC supply organised</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Ratnagiri/Devgad Alphonso (MH)</strong></td>
+<td>3.7</td>
+<td>Seasonal pre-order air-cargo model only (proven by existing D2C sellers); the single best customer-acquisition event of the year (April-May); GI verification kills the "Karnataka alphonso" substitution problem</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Tier 2 — The Gifting &amp; Wellness Layer (8):</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>GI</th>
+<th>Score</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>13</td>
+<td><strong>Mysore Sandal Soap (KA)</strong></td>
+<td>3.9</td>
+<td>KSDL's Rs 1,785 Cr business proves demand; stock as branded anchor in hampers (trade margin, not private label)</td>
+</tr>
+<tr>
+<td>14</td>
+<td><strong>Mysore Agarbathi (KA)</strong></td>
+<td>3.7</td>
+<td>Light, repeat, export-friendly, hamper filler</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>Kannauj Attar (UP)</strong></td>
+<td>3.7</td>
+<td>Extraordinary story (degh-bhapka distillation), tiny bottles, luxury gifting; fragmented supply needs curation</td>
+</tr>
+<tr>
+<td>16</td>
+<td><strong>Channapatna Toys (KA)</strong></td>
+<td>3.8</td>
+<td>Safe (vegetable dye) wooden toys = new-parent + gifting demand; organised cluster near Bengaluru hub; export-proven</td>
+</tr>
+<tr>
+<td>17</td>
+<td><strong>Madhubani Painting (Bihar)</strong></td>
+<td>3.6</td>
+<td>Flat, light, unbreakable art; named-artist premium potential; strong SHG supply</td>
+</tr>
+<tr>
+<td>18</td>
+<td><strong>Jaipur Blue Pottery (RJ)</strong></td>
+<td>3.5</td>
+<td>Iconic decor; fragility managed via multi-item gift boxes; strong cluster</td>
+</tr>
+<tr>
+<td>19</td>
+<td><strong>Kutch Ajrakh (GJ)</strong></td>
+<td>3.6</td>
+<td>Newly GI'd (2024), design-world credibility, stoles/fabric ship flat; strong artisan societies post-Karigar disillusionment</td>
+</tr>
+<tr>
+<td>20</td>
+<td><strong>Dhokra (Bastar/Jharkhand belt)</strong></td>
+<td>3.5</td>
+<td>Lost-wax tribal metal art; corporate-gift favourite; TRIFED-adjacent supply</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Tier 3 — The High-AOV Authenticity Showcase (5):</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>GI</th>
+<th>Score</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>21</td>
+<td><strong>Kashmir Pashmina (J&amp;K)</strong></td>
+<td>4.2</td>
+<td>THE authentication flagship: PTQCC stitched-QR labels exist today; 80-90% of market is fake; Rs 8k-50k AOV; diaspora + winter gifting. Managed made-to-order + certified stock only</td>
+</tr>
+<tr>
+<td>22</td>
+<td><strong>Lucknow Chikankari (UP)</strong></td>
+<td>3.8</td>
+<td>House of Chikankari proved Rs 20 Cr D2C demand; apparel repeat is real; SEWA-type clusters; mid-AOV</td>
+</tr>
+<tr>
+<td>23</td>
+<td><strong>Banarasi Brocade (UP)</strong></td>
+<td>3.7</td>
+<td>Enter via dupattas/stoles/fabric (Rs 2k-8k) not Rs 50k sarees; Silk Mark + fabric-patch verification content; wedding demand</td>
+</tr>
+<tr>
+<td>24</td>
+<td><strong>Pochampally Ikat (TS)</strong></td>
+<td>3.5</td>
+<td>Organised co-op weaving villages; stoles/yardage first</td>
+</tr>
+<tr>
+<td>25</td>
+<td><strong>Kullu Shawl (HP)</strong></td>
+<td>3.4</td>
+<td>Mid-price (Rs 1.5k-5k) authentic weave with strong co-op (Bhuttico) — the "affordable pashmina alternative" slot</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Deliberately excluded:</strong> Basmati (commodity war with Rs 5,000 Cr brands; no curation premium), Kanchipuram sarees at launch (Rs 25k+ AOV, high return risk, Taneira owns the trust position — enter Year 2 via managed model), fresh perishables beyond the Alphonso season, and all 39 foreign GIs.</p>
+<h2 id="83-first-100-skus-structure-not-exhaustive-list">8.3 First 100 SKUs (structure, not exhaustive list)</h2>
+<ul>
+<li><strong>Saffron (6):</strong> 1g/2g/5g jars x Mongra/Lachha grades; wedding-favour minis</li>
+<li><strong>Teas (12):</strong> Darjeeling first/second flush x 2 estates; Assam orthodox x 2; sampler tins; subscription box</li>
+<li><strong>Spices &amp; pantry (14):</strong> Lakadong powder + latte blend; cardamom 50g/100g; pepper grinder + refill; Byadgi whole/powder; spice-box trio "The Kerala Shelf"</li>
+<li><strong>Snacks &amp; sweets (12):</strong> Makhana raw/roasted x 3 flavours; Bikaneri bhujia x 2 formats; Nolen Gur (winter drop); Dharwad pedha (short-shelf-life pilot)</li>
+<li><strong>Coffee (6):</strong> Araku + Coorg, whole/ground, subscription</li>
+<li><strong>Wellness &amp; fragrance (10):</strong> Mysore Sandal soap multi-packs; agarbathi x 3; Kannauj attar 3ml x 4 scents</li>
+<li><strong>Toys &amp; art (12):</strong> Channapatna sets x 4; Madhubani A4/A3 named-artist prints and originals x 6; Dhokra figurines x 2</li>
+<li><strong>Home (8):</strong> Blue pottery (gift-boxed pairs) x 4; Ajrakh table linen x 4</li>
+<li><strong>Wearables (12):</strong> Ajrakh + Pochampally stoles x 6; Chikankari kurtas x 4; Kullu shawls x 2</li>
+<li><strong>Premium certified (4):</strong> PTQCC-labelled Pashmina stoles/shawls x 4 (hero products, marketing centerpieces)</li>
+<li><strong>Hampers (4):</strong> "Taste of India" Rs 1,499 | "Festive Gold" Rs 2,999 (saffron+makhana+attar) | "The Collector" Rs 7,999 (adds pashmina stole/blue pottery) | Corporate custom builder</li>
+</ul>
+<p>AOV design: entry Rs 500-800 (snacks/soap), core Rs 1,200-3,000 (hampers/tea/spices), hero Rs 8,000+ (pashmina/art). Target blended AOV Rs 1,400-1,600.</p>
+<hr />
+<h1 id="9-demand-creation">9. DEMAND CREATION</h1>
+<p><strong>Sequencing rule: sell occasions and categories people already buy; deliver GI authenticity as the differentiator. Never sell "GI" as the category.</strong></p>
+<ol>
+<li><strong>Corporate gifting (the wedge - first revenue):</strong> Rs 12-14k Cr market, 40-45% concentrated in Diwali+New Year; buyers are ~200 HR/admin heads, reachable by direct sales, order in Sep-Oct, pay invoices, zero RTO (bulk B2B delivery), and the "story card + QR passport per box" is a genuine differentiator vs chocolate-and-dry-fruit fatigue. Diwali 2026 (Nov 8) pilot: 10-20 companies x 100-500 boxes = Rs 25-75L GMV in one quarter. This single channel can fund the company's learning curve.</li>
+<li><strong>Festival boxes D2C:</strong> Diwali, Raksha Bandhan, Onam/Pongal/Durga Puja state-specific boxes; Nolen Gur winter drop; Alphonso April pre-order (list-building event of the year).</li>
+<li><strong>Wedding gifting:</strong> favour minis (saffron 0.5g, attar 3ml) at Rs 150-400 x 200-2,000 units per wedding; trousseau hampers; the Nov-Dec 2025 window alone did Rs 6.5 lakh Cr — capture 0.001% and it's material.</li>
+<li><strong>State collections:</strong> "The Bengal Shelf," "Kashmir Box," "Deccan Trunk" — diaspora nostalgia + domestic pride; CAIT documented a "Vocal for Local" wave in Diwali 2025.</li>
+<li><strong>Content/SEO flywheel:</strong> 822 GI pages + "how to spot a genuine X" guides own an uncontested search space (current results are UPSC prep — zero commercial competition for authenticity queries with real intent like "real pashmina test," "original chikankari price").</li>
+<li><strong>Influencer storytelling:</strong> food/travel/craft creators taken to origin (Pampore harvest in November is cinematic); named-artisan content converts better than product shots (Peepul Tree's thesis, right idea, execution-dependent).</li>
+<li><strong>Quick-commerce premium placement:</strong> Blinkit Gourmet / Zepto Select are actively hunting premium regional food supply — pitch top 10 food SKUs; margin-thin but discovery-rich.</li>
+<li><strong>Airports &amp; hotels (Year 2+, selective):</strong> travel retail is $2.8-3B but ~76% liquor; the working model is Taj Khazana (17 stores) — pitch a "GI India certified corner" consignment to hotel retail rather than leasing airport space.</li>
+<li><strong>Diaspora/export (Year 2-3):</strong> 35.4M diaspora; Vahdam's 95%-export P&amp;L is the proof; start with US via Amazon Global + postal export (Dak Ghar Niryat Kendra, RoDTEP benefits), then a US 3PL micro-warehouse for the top 20 SKUs.</li>
+</ol>
+<hr />
+<h1 id="10-competitive-landscape-condensed-verdicts">10. COMPETITIVE LANDSCAPE (condensed verdicts)</h1>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Player</th>
+<th>What they are</th>
+<th>Verdict for us</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GiTAGGED</strong> (2016)</td>
+<td>The only GI-exclusive retailer; inventory model, one Bengaluru store, no VC funding, ~$5.5M est. revenue (unverified)</td>
+<td>Validated the positioning; proved it's fundable-founder-limited, not demand-limited. A 10-year head start with no breakout = the space is open</td>
+</tr>
+<tr>
+<td><strong>Bharat GI (DPIIT-MSME MoU, 5 Aug 2026)</strong></td>
+<td>Government banner on ONDC/GeM</td>
+<td>Not a consumer product. Tailwind (awareness spend) + partner surface, not competitor</td>
+</tr>
+<tr>
+<td><strong>Amazon Karigar / Flipkart Samarth ("Crafted by Bharat")</strong></td>
+<td>CSR-adjacent storefronts; no GI verification; "GI Tagged" on Amazon is unverified seller copy</td>
+<td>Their structural inability to verify authenticity is our moat; use them as billboard channels</td>
+</tr>
+<tr>
+<td><strong>iTokri</strong></td>
+<td>Rs 24-27 Cr, profitable, curated inventory, upfront artisan payment</td>
+<td>The operations textbook. Not GI-focused, no authentication layer, no gifting/B2B motion</td>
+</tr>
+<tr>
+<td><strong>Taneira (Titan)</strong></td>
+<td>Rs 1,000 Cr trajectory, owned retail, Weavershalas</td>
+<td>Owns premium sarees. Do not fight; avoid saree-first entry. The existence proof that "authentic Indian heritage + corporate trust" scales</td>
+</tr>
+<tr>
+<td><strong>Vahdam</strong></td>
+<td>Rs 267 Cr, profitable, 95% export</td>
+<td>The export playbook to copy for foods</td>
+</tr>
+<tr>
+<td><strong>Okhai / Jaypore / GoCoop / Gaatha / Peepul Tree</strong></td>
+<td>CSR-subsidised / conglomerate-absorbed / shrunken / tiny / seed-stage content-commerce</td>
+<td>None combines GI framing + authentication + gifting B2B</td>
+</tr>
+<tr>
+<td><strong>Craftsvilla / Shopo / IndianRoots</strong></td>
+<td>Dead ($58M / $100M promised / NDTV-backed)</td>
+<td>The tombstones that define what not to build: open marketplace, price-first traffic, drifted supply</td>
+</tr>
+<tr>
+<td><strong>House of Chikankari, Ekaya, Sacred Weaves, Zizira, saffron micro-brands</strong></td>
+<td>Single-GI verticals</td>
+<td>Prove per-GI demand; none can be the cross-GI trust layer — that aggregation is our slot</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why has no one built the end-to-end system?</strong> Because (a) authentic supply can't feed marketplace mechanics, (b) "GI" alone has no consumer pull so pure GI plays stay niche, (c) the authentication layer requires field ops + government-lab partnerships that neither startups nor Amazon bothered to build, and (d) craft-commerce funding died post-Craftsvilla. The pieces now exist separately (PTQCC labels, AU register at Rs 10, FPO network, Bharat GI push, quick-commerce premium shelf); nobody has assembled them. That assembly — not any single piece — is the company.</p>
+<hr />
+<h1 id="11-idea-2-gi-labs-culture-x-modern-lifestyle-design-company">11. IDEA 2 — GI LABS (Culture x Modern Lifestyle design company)</h1>
+<p><strong>Verdict: right idea, wrong day one. Park for 12-18 months, but design for it from day one.</strong></p>
+<ul>
+<li><strong>For it:</strong> The largest long-term value pool is exactly this — Mysore Sandal (Rs 1,785 Cr) is a "GI Labs" product from 1916; Taneira is a GI Labs for sarees; global comparables (Aesop-ised heritage) support premium multiples. Private-label margin (55-70%) dwarfs trade margin (35-45%).</li>
+<li><strong>Against it now:</strong> Product development cash burn, design talent, MOQ risk, and brand confusion while the trust brand is unestablished; every failed craft platform that drifted into private label (Craftsvilla) lost its authenticity premise first.</li>
+<li><strong>Synthesis:</strong> Year 1 ships two "GI Labs-lite" SKUs that are really packaging design, not product development (e.g., saffron-attar gift trunk; Lakadong latte-blend tin). Real GI Labs (contemporary Channapatna lighting, Ajrakh home line, Bidri desk objects) launches Year 2-3 off proven demand data, under the same brand architecture: <strong>GI India</strong> (authentic originals) | <strong>GI Labs</strong> (contemporary editions) | <strong>GI Passport</strong> (the trust layer under both). The passport infrastructure is what makes the combination synergistic rather than schizophrenic — both houses carry the same verification.</li>
+</ul>
+<hr />
+<h1 id="12-business-model-evaluation">12. BUSINESS MODEL EVALUATION</h1>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stream</th>
+<th>Verdict</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Curated retail margin (inventory)</td>
+<td><strong>Core, day 1</strong></td>
+<td>35-45% gross on foods/gifting; this is a retail P&amp;L, not a take-rate P&amp;L</td>
+</tr>
+<tr>
+<td>Corporate/B2B gifting</td>
+<td><strong>Core, day 1</strong></td>
+<td>25-35% gross, zero RTO, invoice-based; Diwali concentration demands seasonal working capital</td>
+</tr>
+<tr>
+<td>Private label / GI Labs</td>
+<td>Year 2-3</td>
+<td>55-70% gross when earned</td>
+</tr>
+<tr>
+<td>Export/diaspora D2C</td>
+<td>Year 2-3</td>
+<td>Vahdam-style margins; the eventual profit centre</td>
+</tr>
+<tr>
+<td>Marketplace commission</td>
+<td>Reject as core</td>
+<td>The graveyard model; only as Phase-3 managed-marketplace for high-ticket crafts</td>
+</tr>
+<tr>
+<td>Logistics margin</td>
+<td>No</td>
+<td>Sub-scale vs Delhivery/Shiprocket</td>
+</tr>
+<tr>
+<td>Verification/traceability SaaS (passport-as-a-service to other sellers/state bodies)</td>
+<td><strong>Real option, Year 3+</strong></td>
+<td>Only after the standard exists; possible government/state contracts (J&amp;K model expansion); do not build as a product company now</td>
+</tr>
+<tr>
+<td>Seller services (photography, cataloguing)</td>
+<td>No as revenue</td>
+<td>It's our cost of supply, not a product</td>
+</tr>
+<tr>
+<td>B2B sourcing (hotels, retail, HoReCa saffron/spices)</td>
+<td>Opportunistic Year 2</td>
+<td>Taj Khazana-style consignment + restaurant supply of certified saffron/spices</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h1 id="13-execution-roadmap">13. EXECUTION ROADMAP</h1>
+<h2 id="0-30-days-validation-rs-5-lakh">0-30 days — Validation (Rs 5 lakh)</h2>
+<p>Build the master database from the official 822-list; field-visit 3 clusters (saffron via IIKSTC, one tea estate/wholesaler with Tea Board licensing, one craft cluster near your city); buy competitor product (GiTAGGED, iTokri, Amazon "GI saffron") and test authenticity claims (send saffron for lab adulteration testing — the result is both diligence and launch content); run 3 positioning tests on Instagram/landing pages (Rs 15k ad spend): "GI authentic" vs "regional gourmet" vs "festive gifting"; interview 15 corporate gifting decision-makers and 15 diaspora buyers; incorporate, file trademarks, engage an IP lawyer on the verification-language memo and certification-TM strategy.
+<strong>Kill/go gates:</strong> at least one cluster supplies at 40%+ gross margin with verifiable chain; gifting interviews yield 5+ warm Diwali pilot leads; landing-page CAC signal under Rs 150/lead on at least one positioning.</p>
+<h2 id="30-90-days-mvp-within-rs-25-lakh-cumulative">30-90 days — MVP (within Rs 25 lakh cumulative)</h2>
+<p>Shopify store, 8-10 GIs, 50-60 SKUs (foods + hampers only; one PTQCC pashmina hero line); GI Passport v1 = batch QR to hosted provenance pages (a weekend of engineering — do not build an app); central FSSAI licence; 3PL contract; <strong>close 8-15 corporate Diwali orders (this is the quarter's single objective — Diwali is Nov 8, 2026; POs lock in September)</strong>; publish 25 GI pages + 10 "spot a genuine" guides; onboard via 3-4 institutional suppliers (co-op/FPO/estate), paying 100% upfront.</p>
+<h2 id="3-12-months-product-market-fit-rs-1-cr-deployment">3-12 months — Product-market fit (Rs 1 Cr deployment)</h2>
+<p>Execute Diwali (target Rs 40-75L GMV Q3 FY27); Alphonso pre-order campaign April 2027 (list-builder); scale to 25 GIs / 150-200 SKUs; repeat-rate instrumentation (target 25%+ on foods within 6 months); GeM ODOP-Bazaar and ONDC listings (cheap optionality under the Bharat GI banner); file certification TM; 200 AU applications funded for partner producers; hire: ops lead, sourcing lead, content lead, B2B sales (2), CX (team of ~8-10).
+<strong>PMF definition:</strong> Rs 12-15L/month D2C run-rate with 25%+ food repeat rate and B2B rebooking intent above 60%, at contribution margin above 12% after marketing.</p>
+<h2 id="year-1-3-national-scale">Year 1-3 — National scale</h2>
+<p>40-60 GIs, 400-800 SKUs; wedding-favour vertical; hotel consignment (Taj Khazana-model pitches); quick-commerce premium placement for top 10 food SKUs; GI Labs first collection (Year 2-3); US export lane (Amazon Global -&gt; US 3PL); managed made-to-order for premium sarees; Series A conversation only after Diwali #2 proves cohort economics.</p>
+<h2 id="year-3-5-internationalplatform">Year 3-5 — International/platform</h2>
+<p>Diaspora subsidiaries (US/UAE/UK) with local fulfilment of the top 50 SKUs; GI Passport as licensed verification infrastructure to state GI bodies and export councils (the J&amp;K QR system, nationalised — likely via government partnership/tender); GI Labs as a full design house; possible strategic capital from a house that owns retail (Tata/Reliance/Aditya Birla have all shown appetite via Taneira/Jaypore).</p>
+<h2 id="first-100-days-task-level">First 100 days — task-level</h2>
+<p>Days 1-10: master DB; legal memo; brand/domain/TM filings; cluster shortlist; competitor test purchases; lab tests ordered.
+Days 11-30: 3 cluster visits with purchase MOUs; positioning ad tests live; 30 customer interviews; corporate gifting deck + target-200 list; Shopify skeleton; FSSAI application.
+Days 31-60: first inventory purchases (saffron, tea, turmeric, makhana, attar, soap); photography sprint; passport v1 pages; 25 GI pages written; B2B outreach (target: 40 meetings, 15 sampling kits out by day 60); hamper design + packaging vendor locked.
+Days 61-90: store live (soft launch to waitlist); corporate POs signed (gate: 8+); Diwali production/packing plan locked; influencer origin-trip content shot (Pampore harvest is Oct-Nov — schedule it); hire ops + CX contractors for Diwali fulfilment.
+Days 91-100: Diwali fulfilment dry run; D2C launch campaign; measure, publish "State of Indian GI" mini-report (PR + SEO asset that positions the company as the category authority from day one).</p>
+<hr />
+<h1 id="14-financial-model">14. FINANCIAL MODEL</h1>
+<p><em>(Planning estimates built from verified benchmarks — iTokri Rs 24 Cr/13 yrs bootstrapped; Vahdam Rs 267 Cr/10 yrs incl. export; Confetti Gifts Rs 6.3 Cr/4 yrs bootstrapped gifting; category gross margins 35-45% trade. These are models, not promises.)</em></p>
+<p><strong>Deployment tranches</strong>
+- <strong>Rs 5L MVP:</strong> validation only (above). Output: kill/go evidence, first supply contracts.
+- <strong>Rs 25L serious launch:</strong> Rs 8L inventory (foods-heavy) | Rs 5L brand/content/photography | Rs 4L marketing tests | Rs 3L packaging/passport | Rs 3L compliance/legal/TM | Rs 2L buffer. Carries through first Diwali.
+- <strong>Rs 1 Cr scale-up:</strong> Rs 35L working capital (Diwali inventory peak) | Rs 25L team (8-10) | Rs 20L marketing | Rs 10L warehouse/QC | Rs 10L export pilot + certification TM + AU program.</p>
+<p><strong>Projections (base case)</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Year 1 (FY28)</th>
+<th>Year 3 (FY30)</th>
+<th>Year 5 (FY32)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GMV</td>
+<td>Rs 1.6 Cr</td>
+<td>Rs 16 Cr</td>
+<td>Rs 70 Cr</td>
+</tr>
+<tr>
+<td>- of which B2B gifting</td>
+<td>Rs 0.7 Cr</td>
+<td>Rs 6 Cr</td>
+<td>Rs 18 Cr</td>
+</tr>
+<tr>
+<td>- of which export</td>
+<td>0</td>
+<td>Rs 2.5 Cr</td>
+<td>Rs 21 Cr</td>
+</tr>
+<tr>
+<td>Net revenue (inventory model ~= GMV)</td>
+<td>Rs 1.55 Cr</td>
+<td>Rs 15.4 Cr</td>
+<td>Rs 67 Cr</td>
+</tr>
+<tr>
+<td>Gross margin</td>
+<td>38%</td>
+<td>43% (mix + private label)</td>
+<td>47% (export + GI Labs)</td>
+</tr>
+<tr>
+<td>Orders / customers</td>
+<td>9,000 / 6,500</td>
+<td>75,000 / 48,000</td>
+<td>280,000 / 165,000</td>
+</tr>
+<tr>
+<td>Blended AOV</td>
+<td>Rs 1,450</td>
+<td>Rs 1,700</td>
+<td>Rs 2,100</td>
+</tr>
+<tr>
+<td>Food repeat rate (12-mo)</td>
+<td>22%</td>
+<td>32%</td>
+<td>38%</td>
+</tr>
+<tr>
+<td>Producer institutions / artisans reached</td>
+<td>25 / ~400</td>
+<td>120 / ~3,000</td>
+<td>350 / ~10,000</td>
+</tr>
+<tr>
+<td>SKUs</td>
+<td>200</td>
+<td>700</td>
+<td>1,800</td>
+</tr>
+<tr>
+<td>Employees</td>
+<td>9</td>
+<td>38</td>
+<td>110</td>
+</tr>
+<tr>
+<td>EBITDA</td>
+<td>-Rs 55L (-35%)</td>
+<td>-Rs 0.6 Cr (-4%)</td>
+<td>+Rs 3.4 Cr (+5%)</td>
+</tr>
+<tr>
+<td>Cumulative capital needed</td>
+<td>Rs 1.3 Cr</td>
+<td>Rs 8-10 Cr</td>
+<td>Rs 25-35 Cr</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bear case: Year 5 GMV Rs 25-30 Cr (an iTokri — respectable, bootstrappable, not venture-scale). Bull case: Rs 120-150 Cr with export inflecting like Vahdam. The swing variable is not India D2C — it is (a) corporate gifting share-of-wallet and (b) export.</p>
+<hr />
+<h1 id="15-killing-the-thesis-the-ten-questions">15. KILLING THE THESIS — THE TEN QUESTIONS</h1>
+<ol>
+<li><strong>Is lack of awareness really the primary problem? NO.</strong> Awareness of GI <em>products</em> is high; awareness of the <em>tag</em> is exam trivia. The primary problems are trust (fakes) and value capture (premiums leak to intermediaries; only 21.4% of producers report profit gains post-GI). An awareness-first strategy fails; a trust-first, occasion-led strategy can work.</li>
+<li><strong>Is consumer demand large enough? FOR "GI" — NO. FOR THE OCCASIONS — YES.</strong> "GI products" is not a demand category. Corporate gifting (Rs 12-14k Cr), weddings (Rs 6.5L Cr/season), gourmet food (18% CAGR), diaspora (35M) are. GI authenticity is a differentiator inside those, and Darjeeling's collapse proves a GI name alone guarantees nothing.</li>
+<li><strong>Can supply be standardised? PARTIALLY — and only via institutions.</strong> Foods: yes (grading exists — IIKSTC, Tea Board, APEDA). Crafts: no, and shouldn't be — sell bounded variation honestly, buy through co-ops/FPOs, QC at aggregation. 55% of artisans produce &lt;100 units/month; catalogue-depth ambitions must respect that.</li>
+<li><strong>Can authenticity genuinely be guaranteed? TIERED, NOT ABSOLUTE.</strong> Tier A (govt-lab: pashmina, saffron, tea, silk) is a real guarantee today. Tier B (AU-verified) is a real statutory credential covering ~275 GIs' worth of head supply. The long tail gets documented-chain diligence, honestly labelled. Anyone promising blanket "authentication" of 822 GIs is lying; the honest tiering IS the brand.</li>
+<li><strong>Can logistics work economically? YES WITH DESIGN RULES.</strong> Dense non-perishables (saffron/tea/spices) ship at 5-8% of AOV. The model dies only if it leads with sub-Rs 800 fragile COD single-item shipments — so it must not. Prepaid-first, AOV floors, hamper logic, seasonal air-cargo for perishables, B2B bulk for gifting.</li>
+<li><strong>Can Amazon/ONDC easily replicate it? THE STOREFRONT YES, THE COMPANY NO.</strong> Amazon cannot field-verify clusters, pay 100% upfront, absorb returns for artisans, or credibly run a certification TM (its "GI Tagged" copy is unverified seller text; Karigar's reputation among artisans is documented as poor). ONDC generates no demand. Government "Bharat GI" is a banner. The replicable-looking part (a website) is not the company; the ops + trust + supply relationships are.</li>
+<li><strong>What creates the moat?</strong> (a) Exclusive/first relationships with certifying bodies (PTQCC, IIKSTC, Tea Board licences) and organised clusters; (b) a registered certification trade mark + AU-consent chains to the official logo; (c) the passport corpus (supply-chain data nobody else holds); (d) brand = default answer to "is this real?"; (e) B2B gifting contracts that renew. None is patent-strength; together they are a 3-5 year operational lead identical in kind to Taneira's Weavershalas.</li>
+<li><strong>Marketplace or brand? BRAND. UNAMBIGUOUSLY.</strong> Every marketplace attempt is dead or tiny; every winner (Taneira, Vahdam, iTokri, KSDL) owns supply, inventory, and customer. GI India is a house of GI brands with an infrastructure layer that may later be licensed — "marketplace" enters only as managed made-to-order for high-ticket crafts.</li>
+<li><strong>Can it become a Rs 1,000 Cr company? POSSIBLE, NOT PROBABLE — AND NOT BY YEAR 5.</strong> The path exists (Taneira will do it in ~10 years with Titan's capital; Vahdam is at Rs 267 Cr in 10). It requires export inflection + GI Labs + institutional capital, i.e., a 10-year, Rs 150-250 Cr-funded journey. Probability honestly stated: 10-15% for Rs 1,000 Cr; 40-50% for a Rs 50-100 Cr profitable company; high for a Rs 20-30 Cr lifestyle business if execution is merely good.</li>
+<li><strong>BUILD / MODIFY / PARK / DROP? -&gt; MODIFY &amp; BUILD.</strong> Drop: the open marketplace, the awareness-first mission, blockchain, launch-everything ambitions. Build: the curated authenticated commerce brand, consumables-first, gifting-wedge, passport-as-trust-layer. Park: GI Labs (12-18 months), SaaS (Year 3+), airport retail.</li>
+</ol>
+<hr />
+<h1 id="16-the-exact-mvp-specification">16. THE EXACT MVP SPECIFICATION</h1>
+<p><strong>Name-form:</strong> GI India (working) - "Every product has a passport."
+<strong>Stack:</strong> Shopify + custom passport pages (passport.domain/p/{id}, static + Airtable/DB backend) + GS1-standard QRs + Razorpay + Shiprocket. No app. No custom platform. Under Rs 1.5L of engineering.
+<strong>Catalogue:</strong> 10 GIs, 55 SKUs: Kashmir Saffron (IIKSTC-sourced), Darjeeling (licensed), Lakadong, Mithila Makhana, Alleppey Cardamom, Malabar Pepper, Kannauj Attar, Mysore Sandal + Agarbathi, Channapatna, PTQCC Pashmina (4 hero SKUs). Three hampers (Rs 1,499 / 2,999 / 7,999).
+<strong>Passport v1:</strong> batch-level QR on every unit -&gt; provenance page with producer, purchase date, certificates (IIKSTC code / Tea Board licence / PTQCC label photo / lab report), tier label (A/B/C) with plain-language explanation.
+<strong>Channels:</strong> D2C site + corporate gifting outbound (the revenue engine) + one Amazon storefront (billboard).
+<strong>Compliance day one:</strong> central FSSAI, Legal Metrology, GST, honest verification language per the legal memo; certification-TM application filed.
+<strong>Success gates (by day 120):</strong> Rs 25L+ cumulative GMV (B2B-led via Diwali) | 60%+ B2B rebooking intent | food repeat purchases visible by month 4 | CAC below Rs 350 on the winning positioning | zero verification claims challenged.
+<strong>Total cash to gates: Rs 25-30L.</strong></p>
+<p><strong>First 25 GIs to pursue:</strong> the Section 8.2 list — sequence: saffron, Darjeeling, Lakadong, makhana, cardamom, pepper, attar, sandal soap, agarbathi, Channapatna, pashmina (certified stock) for MVP; then coffee, Assam, bhujia, Byadgi, Nolen Gur (winter), Madhubani, blue pottery, Ajrakh, Dhokra, chikankari, Banarasi accessories, Pochampally, Kullu, Alphonso (April window).</p>
+<hr />
+<h1 id="17-ten-actions-to-execute-tomorrow-12-aug-2026">17. TEN ACTIONS TO EXECUTE TOMORROW (12 Aug 2026)</h1>
+<ol>
+<li><strong>Download the official DPIIT 822-GI registration list and the CGPDTM Annual Report 2024-25; build the master sheet v0</strong> (serial, name, state, category, proprietor, AU count for the top 100 candidates).</li>
+<li><strong>Order test purchases</strong> from GiTAGGED, iTokri, and two Amazon "GI-tagged saffron" listings; queue one saffron sample for lab adulteration testing (ISO 3632) — diligence now, launch content later.</li>
+<li><strong>Call IIKSTC Pampore and the Tea Board licensing office</strong>: exact procedure, minimums, and costs to buy at the saffron e-auction and to become a licensed Darjeeling trader. These two phone calls define your Tier A supply.</li>
+<li><strong>Email PTQCC/Craft Development Institute Srinagar</strong> asking how a retailer can stock PTQCC-QR-labelled pashmina — the answer creates your hero product.</li>
+<li><strong>Draft the Diwali 2026 corporate one-pager</strong> (3 hampers, story-card + passport mock, price tiers) — Diwali is Nov 8; POs lock in September. List 50 target companies from your own network tonight.</li>
+<li><strong>Interview five people who bought Diwali gifts for a company last year</strong> (HR/admin/founder friends): budget/head, decision date, current vendor, reaction to the passport concept.</li>
+<li><strong>Reserve brand handles/domains and file trademark searches</strong> (name + "GI India Verified" certification-mark strategy); brief an IP lawyer on the verification-language memo (Sec. 42 GI Act, CPA 2019, certification TM under TM Act Secs. 69-78).</li>
+<li><strong>Launch the Rs 15k three-way positioning test</strong> (simple landing pages + Instagram ads): "Certified authentic GI" vs "India's rarest regional foods" vs "Festive gifts with a story." The click-through and lead CAC data picks your launch language.</li>
+<li><strong>Contact two NABARD GI Facilitation Centres (EDII Ahmedabad / MABIF Madurai) and one FPO</strong> in a target cluster (Mithila makhana or Lakadong): ask what stops their producers from selling nationally — the answers are your ops spec.</li>
+<li><strong>Write the one-page thesis memo</strong> ("brand not marketplace; occasions not awareness; tiered honesty not blanket authentication") and send it to the three smartest commerce/retail people you know with one question: "What kills this?" Collect the answers before spending rupee one of the Rs 25L.</li>
+</ol>
+<hr />
+<p><em>Primary sources: DPIIT Registration Details of GIs (June 2026, 822 entries); CGPDTM Annual Report 2024-25; PIB releases (GI Samagam Jan 2025; DPIIT-MSME MoU Aug 2026); 4th All India Handloom Census; EPCH/IBEF export data; APEDA; Bain x Flipkart e-retail 2025; CAIT festive/wedding estimates; Down To Earth AU-register analysis (2024); Rest of World/Scroll Karigar reporting (2024); company financials via Entrackr/Tracxn/YourStory. Full URL citations retained in the four research briefs underlying this report.</em></p>
+  </main>
+</div>
+<footer>
+  GI India — Deep Research Report · Compiled 11 August 2026 from official sources (DPIIT, CGPDTM, PIB, APEDA, EPCH, Handloom Census) and verified reporting.<br>
+  Figures carry their as-of dates; unverifiable claims are flagged, not invented.
+</footer>
+</body>
+</html>
