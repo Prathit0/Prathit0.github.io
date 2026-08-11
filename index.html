@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LicenceStack — restaurant licences and renewals, Mumbai</title>
+<meta name="description" content="Find out exactly which licences your Mumbai restaurant needs — free, in two minutes. We file every one of them and keep them renewed. Licence Finder, setup and Renewal Shield.">
+<meta name="theme-color" content="#f2f2f3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%235980a6'/%3E%3Cpath d='M8 9h16M8 16h16M8 23h10' stroke='%23f2f2f3' stroke-width='2.4'/%3E%3C/svg%3E">
+<style>
+/* ══ Industry design-system tokens (steel accent, Barlow with system fallback) ══ */
+:root{
+  --color-bg:#f2f2f3; --color-surface:#e9e9ea; --color-text:#1d1f20;
+  --color-accent:#5980a6;
+  --color-divider:color-mix(in srgb,#1d1f20 16%,transparent);
+  --color-neutral-100:#f5f5f8; --color-neutral-800:#424244; --color-neutral-900:#2b2b2d;
+  --color-accent-100:#eef6ff; --color-accent-200:#d6ebff; --color-accent-300:#b5d9fd;
+  --color-accent-400:#94bce3; --color-accent-500:#749dc4; --color-accent-600:#597ea3;
+  --color-accent-700:#416180; --color-accent-800:#2c455d; --color-accent-900:#1d2d3d;
+  --font-heading:"Barlow Condensed","Barlow Semi Condensed",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-body:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --space-1:3.4px; --space-2:6.8px; --space-3:10.2px; --space-4:13.6px; --space-6:20.4px; --space-8:27.2px;
+  --shadow-sm:0 1px 2px color-mix(in srgb,#2b2b2d 14%,transparent);
+  --shadow-md:0 3px 10px color-mix(in srgb,#2b2b2d 16%,transparent);
+  --shadow-lg:0 12px 32px color-mix(in srgb,#2b2b2d 22%,transparent);
+  /* semantic — licence status ONLY */
+  --ok:#145c3b; --ok-bg:#e2f1e9; --warn:#77490a; --warn-bg:#f9eed7; --bad:#94201f; --bad-bg:#fbe5e4;
+}
+html[data-theme=dark]{
+  --color-bg:#15171a; --color-surface:#1e2125; --color-text:#eef0f2;
+  --color-accent:#9dc2e6;
+  --color-divider:color-mix(in srgb,#eef0f2 22%,transparent);
+  --color-accent-100:#1d2d3d; --color-accent-700:#b5d9fd; --color-accent-800:#2c455d;
+  --color-neutral-100:#2b2b2d; --color-neutral-800:#e7e7ea;
+  --ok:#7fd6a8; --ok-bg:#14291f; --warn:#e9c078; --warn-bg:#2c2314; --bad:#f19c99; --bad-bg:#2f1818;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.5); --shadow-md:0 3px 10px rgba(0,0,0,.55); --shadow-lg:0 12px 32px rgba(0,0,0,.6);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--color-bg);color:var(--color-text);font-family:var(--font-body);
+  font-size:15px;line-height:1.55;text-wrap:pretty}
+h1,h2,h3,h4{font-family:var(--font-heading);font-weight:600;line-height:1.12;letter-spacing:-.015em;margin:0}
+p{margin:0}
+a{color:var(--color-accent-700);text-underline-offset:3px}
+a:hover{color:var(--color-accent-800)}
+html[data-theme=dark] a:hover{color:#d6ebff}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--color-accent);outline-offset:2px}
+::selection{background:color-mix(in srgb,var(--color-accent) 30%,transparent)}
+ul,ol{margin:0;padding:0}
+/* ── blueprint frame + registration marks ── */
+.blueprint{position:relative;border:1px solid var(--color-divider);border-radius:0}
+.blueprint::before{content:"";position:absolute;inset:-6px;pointer-events:none;
+  --m:color-mix(in srgb,var(--color-text) 55%,transparent);
+  background-image:linear-gradient(var(--m),var(--m)),linear-gradient(var(--m),var(--m)),
+    linear-gradient(var(--m),var(--m)),linear-gradient(var(--m),var(--m)),
+    linear-gradient(var(--m),var(--m)),linear-gradient(var(--m),var(--m)),
+    linear-gradient(var(--m),var(--m)),linear-gradient(var(--m),var(--m));
+  background-size:1px 11px,11px 1px,1px 11px,11px 1px,1px 11px,11px 1px,1px 11px,11px 1px;
+  background-position:left 5px top 0,left 0 top 5px,right 5px top 0,right 0 top 5px,
+    left 5px bottom 0,left 0 bottom 5px,right 5px bottom 0,right 0 bottom 5px;
+  background-repeat:no-repeat}
+/* ── buttons ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;
+  text-decoration:none;font-family:var(--font-heading);font-weight:600;font-size:14px;line-height:1.2;
+  color:var(--color-text);background:transparent;border:1px solid var(--color-divider);
+  border-radius:0;padding:var(--space-2) calc(var(--space-3)*1.2)}
+.btn svg{display:block}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{background:var(--color-accent);color:var(--color-bg);border-color:var(--color-accent)}
+.btn-primary:hover{background:var(--color-accent-600);border-color:var(--color-accent-600)}
+html[data-theme=dark] .btn-primary:hover{background:var(--color-accent-400);border-color:var(--color-accent-400)}
+.btn-primary:active{background:var(--color-accent-700)}
+.btn-secondary:hover{background:color-mix(in srgb,var(--color-text) 7%,transparent)}
+.btn-secondary:active{background:color-mix(in srgb,var(--color-text) 14%,transparent)}
+.btn-icon{width:36px;height:36px;padding:0;flex:none}
+.btn-block{width:100%}
+/* ── form controls ── */
+.field>label{display:block;font-size:12px;margin-bottom:5px;
+  color:color-mix(in srgb,var(--color-text) 70%,transparent)}
+.input{width:100%;min-height:46px;padding:8px 11px;font:inherit;font-size:16px;color:var(--color-text);
+  caret-color:var(--color-accent);background:var(--color-surface);
+  border:1px solid var(--color-divider);border-radius:0}
+.input:hover{border-color:color-mix(in srgb,var(--color-text) 45%,transparent)}
+.input:focus-visible{border-color:var(--color-accent);outline-offset:0}
+.tag{display:inline-flex;align-items:center;font-size:11px;padding:3px 10px;border-radius:0}
+.tag-accent{background:var(--color-accent-100);color:var(--color-accent-800)}
+html[data-theme=dark] .tag-accent{color:#d6ebff}
+.tag-neutral{background:var(--color-neutral-100);color:var(--color-neutral-800)}
+.table{width:100%;border-collapse:collapse;font-size:14px}
+.table th{text-align:left;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  padding:var(--space-2);border-bottom:1px solid var(--color-divider)}
+.table td{padding:var(--space-2);border-bottom:1px solid color-mix(in srgb,var(--color-text) 8%,transparent)}
+/* ── page scaffolding ── */
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(14px,4vw,28px)}
+.band{border-top:1px solid var(--color-divider)}
+.tint{background:color-mix(in srgb,var(--color-text) 3%,transparent)}
+.sec{padding:clamp(40px,6vw,72px) 0}
+.h2{font-size:clamp(28px,4.4vw,44px)}
+.kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--color-accent-700);margin:0}
+html[data-theme=dark] .kicker{color:var(--color-accent-300)}
+.muted{color:color-mix(in srgb,var(--color-text) 62%,transparent)}
+.body-dim{color:color-mix(in srgb,var(--color-text) 80%,transparent)}
+.grid{display:grid;gap:var(--space-6)}
+.cols-3{grid-template-columns:repeat(auto-fit,minmax(255px,1fr))}
+.cols-4{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.row{display:flex;flex-wrap:wrap;gap:var(--space-3)}
+.card-pad{padding:var(--space-6)}
+.tick{display:flex;gap:9px;font-size:14px}
+.tick>span{color:var(--ok);flex:none}
+.skip{position:absolute;left:-9999px;top:0;z-index:100;padding:10px 14px;
+  background:var(--color-accent);color:var(--color-bg)}
+.skip:focus{left:8px;top:8px}
+/* ── header ── */
+header.site{position:sticky;top:0;z-index:60;background:var(--color-bg);
+  border-bottom:1px solid var(--color-divider)}
+.hbar{display:flex;align-items:center;gap:clamp(10px,2vw,22px);flex-wrap:wrap;
+  padding:10px clamp(14px,4vw,28px);max-width:1180px;margin:0 auto}
+.brand{display:flex;align-items:baseline;gap:7px;text-decoration:none;color:var(--color-text);margin-right:auto}
+.brand b{font-family:var(--font-heading);font-weight:600;font-size:21px;letter-spacing:-.01em}
+.brand span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-accent-700)}
+nav.site{display:flex;gap:clamp(10px,1.8vw,20px);align-items:center;font-size:14px;
+  order:3;width:100%;overflow-x:auto}
+nav.site a{text-decoration:none;color:var(--color-text);white-space:nowrap}
+nav.site a:hover{color:var(--color-accent-700)}
+.telnum{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--color-text);
+  font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wa{display:inline-flex;align-items:center;gap:7px;text-decoration:none;background:var(--ok-bg);
+  color:var(--ok);border:1px solid var(--ok);padding:7px 13px;font-family:var(--font-heading);
+  font-weight:600;font-size:14px;white-space:nowrap}
+.wa:hover{color:var(--ok)}
+.fab{position:fixed;right:16px;bottom:16px;z-index:70;width:54px;height:54px;display:grid;
+  place-items:center;background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok);
+  box-shadow:var(--shadow-md);text-decoration:none}
+@media(min-width:820px){nav.site{order:0;width:auto;overflow:visible}}
+/* ── finder ── */
+#finder,#how,#pricing,#chains,#licences,#faq,#sources{scroll-margin-top:104px}
+.finder{border:1px solid var(--color-text);background:var(--color-bg)}
+.f-head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);
+  padding:var(--space-3) clamp(16px,3vw,28px);border-bottom:1px solid var(--color-divider);
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.f-track{height:4px;background:color-mix(in srgb,var(--color-text) 10%,transparent)}
+.f-bar{height:4px;background:var(--color-accent);transition:width .18s ease}
+.f-body{padding:clamp(22px,4vw,44px) clamp(16px,3vw,28px)}
+.opts{display:grid;gap:var(--space-2);grid-template-columns:repeat(auto-fit,minmax(210px,1fr));max-width:720px}
+.opt{display:flex;align-items:center;gap:10px;text-align:left;cursor:pointer;font-family:var(--font-body);
+  font-size:15px;padding:12px 14px;min-height:48px;border:1px solid var(--color-divider);
+  background:transparent;color:var(--color-text);border-radius:0}
+.opt:hover{border-color:var(--color-accent);background:color-mix(in srgb,var(--color-text) 4%,transparent)}
+.opt[aria-checked=true]{border-color:var(--color-accent);background:var(--color-accent-100)}
+.opt i{flex:none;width:20px;height:20px;display:grid;place-items:center;border:1px solid var(--color-divider);
+  font-style:normal;font-size:11px;font-variant-numeric:tabular-nums;opacity:.7}
+.g-head{display:flex;align-items:baseline;gap:var(--space-3);flex-wrap:wrap;
+  padding:var(--space-4) clamp(16px,3vw,28px);background:color-mix(in srgb,var(--color-text) 4%,transparent)}
+.lic{border-top:1px solid color-mix(in srgb,var(--color-text) 9%,transparent)}
+.lic-btn{width:100%;display:flex;align-items:flex-start;gap:var(--space-3);text-align:left;cursor:pointer;
+  background:transparent;border:0;padding:13px clamp(16px,3vw,28px);font-family:var(--font-body);
+  color:var(--color-text)}
+.lic-btn:hover{background:color-mix(in srgb,var(--color-text) 4%,transparent)}
+.lic-btn .dot{flex:none;width:8px;height:8px;margin-top:7px}
+.lic-name{display:block;font-family:var(--font-heading);font-weight:600;font-size:17px;line-height:1.2}
+.lic-auth{display:block;font-size:13px;margin-top:2px;color:color-mix(in srgb,var(--color-text) 62%,transparent)}
+.chev{flex:none;margin-top:3px;transition:transform .15s ease}
+.lic-btn[aria-expanded=true] .chev{transform:rotate(180deg)}
+.lic-detail{padding:0 clamp(16px,3vw,28px) var(--space-6) calc(clamp(16px,3vw,28px) + 20px)}
+.dl{display:grid;gap:var(--space-4);grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  border-top:1px solid var(--color-divider);padding-top:var(--space-4)}
+.dt{margin:0 0 3px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  color:color-mix(in srgb,var(--color-text) 55%,transparent)}
+.dd{margin:0;font-size:14px}
+.docs{margin:0;padding-left:18px;font-size:14px;line-height:1.6;columns:2;column-gap:var(--space-8);column-width:220px}
+/* ── FAQ ── */
+details.q{border-bottom:1px solid var(--color-divider)}
+details.q summary{display:flex;align-items:center;gap:var(--space-3);cursor:pointer;padding:var(--space-4) 0;
+  list-style:none;font-family:var(--font-heading);font-weight:600;font-size:clamp(17px,2.2vw,21px)}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary::marker{content:""}
+details.q summary svg{flex:none;color:var(--color-accent-700);transition:transform .15s ease}
+details.q[open] summary svg{transform:rotate(45deg)}
+details.q p{margin:0 0 var(--space-6);font-size:15px;line-height:1.6;max-width:68ch;
+  color:color-mix(in srgb,var(--color-text) 82%,transparent)}
+/* ── steel field (for chains) ── */
+.steel{background:var(--color-accent-900);color:#eef3f8}
+.steel h2{color:#fff}
+.steel .blueprint::before{--m:rgba(255,255,255,.5)}
+.steel .table th{color:#a8c6e2;border-color:rgba(255,255,255,.24)}
+.steel .table td{border-color:rgba(255,255,255,.14)}
+.steel .dim{color:#d3e2ef}
+.steel .lbl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a8c6e2;margin:0}
+.pill{display:inline-block;padding:2px 9px;font-size:11px}
+</style>
+</head>
+<body>
+<a class="skip" href="#finder">Skip to the Licence Finder</a>
+
+<header class="site">
+  <div class="hbar">
+    <a class="brand" href="#top"><b>LicenceStack</b><span>Mumbai</span></a>
+    <nav class="site" aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#licences">Licences</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#chains">For chains</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="telnum" href="tel:+918107890381">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2Z"/></svg>
+      +91 81078 90381
+    </a>
+    <button type="button" class="btn btn-secondary btn-icon" id="themeBtn" aria-label="Switch theme">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <a class="wa blueprint" data-wa href="#">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 20.5l1.7-5.5A8.4 8.4 0 1 1 21 11.5Z"/><path d="M8.5 9.2c0 3 2.3 5.3 5.3 5.3l1-1.4 1.6.8v1.3c-2.6.5-6.1-1.1-7.7-4.3l1-.6Z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</header>
+
+<a class="fab" data-wa href="#" aria-label="Message LicenceStack on WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 20.5l1.7-5.5A8.4 8.4 0 1 1 21 11.5Z"/><path d="M8.5 9.2c0 3 2.3 5.3 5.3 5.3l1-1.4 1.6.8v1.3c-2.6.5-6.1-1.1-7.7-4.3l1-.6Z"/></svg>
+</a>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="wrap" style="padding-top:clamp(40px,7vw,84px);padding-bottom:clamp(32px,5vw,56px)">
+    <p class="kicker" style="margin-bottom:var(--space-4)">Restaurant licensing &amp; renewals</p>
+    <h1 style="font-size:clamp(46px,11vw,96px);line-height:.95;letter-spacing:-.025em;margin-bottom:var(--space-4);max-width:15ch">44 licences. One partner.</h1>
+    <p class="body-dim" style="font-size:clamp(17px,2.1vw,22px);line-height:1.5;max-width:56ch;margin-bottom:var(--space-6)">Find out exactly which licences your outlet needs — free, in two minutes. Then let us file every one of them and keep them renewed.</p>
+    <div class="row" style="margin-bottom:var(--space-8)">
+      <a class="btn btn-primary blueprint" href="#finder" style="padding:13px 22px;font-size:16px">Check my licences — free
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="btn btn-secondary" data-wa href="#" style="padding:13px 20px;font-size:16px">Talk to us on WhatsApp</a>
+    </div>
+    <div class="muted" style="display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-6);align-items:center;padding-top:var(--space-4);border-top:1px solid var(--color-divider);font-size:13px">
+      <span style="letter-spacing:.06em">Mumbai · Pune · Bengaluru</span>
+      <span style="display:inline-flex;align-items:center;gap:6px">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+        Every requirement cited to its official source
+      </span>
+    </div>
+  </section>
+
+  <!-- THE PROBLEM -->
+  <section class="band tint">
+    <div class="wrap sec">
+      <h2 class="h2" style="margin-bottom:var(--space-6);max-width:26ch">Nobody hands you the list. That is the whole problem.</h2>
+      <div class="grid cols-3">
+        <article class="blueprint card-pad">
+          <span style="font-family:var(--font-heading);font-weight:600;font-size:52px;line-height:1;color:var(--color-accent-700)">44</span>
+          <p style="font-size:15px;margin:var(--space-3) 0">Reported as up to 44 licences and certificates for a single Mumbai restaurant, plus around 9 more for a permit room.</p>
+          <p class="muted" style="font-size:12px;margin-bottom:var(--space-3)">Figure as reported in industry coverage, not our own audited count.</p>
+          <a href="#sources" style="display:inline-flex;align-items:center;gap:5px;font-size:12px;letter-spacing:.06em;text-transform:uppercase">Source
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>
+          </a>
+        </article>
+        <article class="blueprint card-pad">
+          <span style="font-family:var(--font-heading);font-weight:600;font-size:52px;line-height:1;color:var(--color-accent-700)">6 / 5</span>
+          <p style="font-size:15px;margin:var(--space-3) 0">Six different authorities. Five different portals. No single place that lists them all.</p>
+          <p class="muted" style="font-size:12px;margin-bottom:var(--space-3)">Central, state, municipal, police, excise and fire, each with its own filing system.</p>
+          <a href="#sources" style="display:inline-flex;align-items:center;gap:5px;font-size:12px;letter-spacing:.06em;text-transform:uppercase">Source
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>
+          </a>
+        </article>
+        <article class="blueprint card-pad">
+          <span style="font-family:var(--font-heading);font-weight:600;font-size:52px;line-height:1;color:var(--color-accent-700)">1</span>
+          <p style="font-size:15px;margin:var(--space-3) 0">Licences expire on different dates. One lapse can mean a penalty, a notice, or a sealed shutter.</p>
+          <p class="muted" style="font-size:12px;margin-bottom:var(--space-3)">Validity runs from one to five years depending on the licence — and none of them remind you.</p>
+          <a href="#sources" style="display:inline-flex;align-items:center;gap:5px;font-size:12px;letter-spacing:.06em;text-transform:uppercase">Source
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- LICENCE FINDER -->
+  <section class="band" id="finder">
+    <div class="wrap sec">
+      <div style="display:flex;flex-wrap:wrap;gap:var(--space-4) var(--space-8);align-items:flex-end;justify-content:space-between;margin-bottom:var(--space-6)">
+        <div>
+          <p class="kicker" style="margin-bottom:var(--space-2)">Free tool · No sign-up</p>
+          <h2 style="font-size:clamp(30px,5vw,52px);margin-bottom:var(--space-2)">Licence Finder</h2>
+          <p class="body-dim" style="max-width:52ch;font-size:16px">Twelve questions about your outlet. You get the full list with authority, documents, fees, timelines and renewal windows — before we ask you for anything.</p>
+        </div>
+        <p class="muted" style="font-size:13px;max-width:30ch">Results are indicative and compiled from official sources. Verify with the authority before filing.</p>
+      </div>
+      <div class="finder blueprint" id="finderBox"></div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="band tint" id="how">
+    <div class="wrap sec">
+      <h2 class="h2" style="margin-bottom:var(--space-8)">How it works</h2>
+      <ol class="grid cols-4" style="list-style:none">
+        <li class="blueprint card-pad">
+          <p style="margin-bottom:var(--space-3);font-family:var(--font-heading);font-weight:600;font-size:13px;letter-spacing:.14em;color:var(--color-accent-700)">STEP 01</p>
+          <h3 style="font-size:21px;margin-bottom:var(--space-2)">Answer 12 questions</h3>
+          <p class="body-dim" style="font-size:14px">Two minutes on your phone. City, outlet type, seating, liquor, kitchen setup, headcount, turnover band.</p>
+        </li>
+        <li class="blueprint card-pad">
+          <p style="margin-bottom:var(--space-3);font-family:var(--font-heading);font-weight:600;font-size:13px;letter-spacing:.14em;color:var(--color-accent-700)">STEP 02</p>
+          <h3 style="font-size:21px;margin-bottom:var(--space-2)">Get your licence list</h3>
+          <p class="body-dim" style="font-size:14px">Every item with its authority, statute, documents, government fee, timeline and renewal window. Free, in full.</p>
+        </li>
+        <li class="blueprint card-pad">
+          <p style="margin-bottom:var(--space-3);font-family:var(--font-heading);font-weight:600;font-size:13px;letter-spacing:.14em;color:var(--color-accent-700)">STEP 03</p>
+          <h3 style="font-size:21px;margin-bottom:var(--space-2)">We file everything</h3>
+          <p class="body-dim" style="font-size:14px">One point of contact, weekly status, receipts for every government fee, and a complete digital licence file at handover.</p>
+        </li>
+        <li class="blueprint card-pad">
+          <p style="margin-bottom:var(--space-3);font-family:var(--font-heading);font-weight:600;font-size:13px;letter-spacing:.14em;color:var(--color-accent-700)">STEP 04</p>
+          <h3 style="font-size:21px;margin-bottom:var(--space-2)">We track every renewal</h3>
+          <p class="body-dim" style="font-size:14px">Each expiry date is logged and actioned inside its renewal window, so the outlet is never trading out of compliance.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="band" id="pricing">
+    <div class="wrap sec">
+      <h2 class="h2" style="margin-bottom:var(--space-3)">Pricing</h2>
+      <p class="body-dim" style="margin-bottom:var(--space-8);font-size:16px;max-width:58ch">Our fee is our fee. Government fees are charged at actuals, with the receipt for each one in your file.</p>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr));align-items:start">
+
+        <article class="blueprint card-pad" style="display:flex;flex-direction:column;gap:var(--space-3)">
+          <h3 style="font-size:20px">Licence Finder</h3>
+          <p style="font-family:var(--font-heading);font-weight:600;font-size:38px;line-height:1">Free</p>
+          <p class="muted" style="font-size:13px">No sign-up, no gating.</p>
+          <ul style="list-style:none;display:grid;gap:9px;flex:1;margin-top:var(--space-2)">
+            <li class="tick"><span>✓</span>Your full licence list</li>
+            <li class="tick"><span>✓</span>Documents, fees and timelines per item</li>
+            <li class="tick"><span>✓</span>Source citation for every requirement</li>
+            <li class="tick"><span>✓</span>PDF by email if you want it</li>
+          </ul>
+          <a class="btn btn-secondary btn-block" href="#finder" style="padding:11px">Run the Finder</a>
+        </article>
+
+        <article class="blueprint card-pad" style="display:flex;flex-direction:column;gap:var(--space-3)">
+          <h3 style="font-size:20px">Setup — single outlet</h3>
+          <p style="font-family:var(--font-heading);font-weight:600;font-size:38px;line-height:1">from ₹45,000</p>
+          <p class="muted" style="font-size:13px">+ government fees at actuals</p>
+          <ul style="list-style:none;display:grid;gap:9px;flex:1;margin-top:var(--space-2)">
+            <li class="tick"><span>✓</span>Every applicable licence filed end to end</li>
+            <li class="tick"><span>✓</span>Document checklist and drafting support</li>
+            <li class="tick"><span>✓</span>Inspection coordination and follow-up</li>
+            <li class="tick"><span>✓</span>Complete digital licence file at handover</li>
+            <li class="tick"><span>✓</span>Weekly written status until you open</li>
+          </ul>
+          <a class="btn btn-secondary btn-block" data-wa href="#" style="padding:11px">Get a fixed quote</a>
+        </article>
+
+        <article class="blueprint card-pad" style="display:flex;flex-direction:column;gap:var(--space-3);border-width:1.5px;border-color:var(--color-accent);box-shadow:var(--shadow-md)">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--space-2)">
+            <h3 style="font-size:20px">Renewal Shield</h3>
+            <span class="tag tag-accent" style="font-size:10px;letter-spacing:.1em;text-transform:uppercase">Recommended</span>
+          </div>
+          <p style="font-family:var(--font-heading);font-weight:600;font-size:38px;line-height:1">₹24,000</p>
+          <p class="muted" style="font-size:13px">per outlet per year, + government fees at actuals</p>
+          <ul style="list-style:none;display:grid;gap:9px;flex:1;margin-top:var(--space-2)">
+            <li class="tick"><span>✓</span>Every expiry date tracked in one register</li>
+            <li class="tick"><span>✓</span>Renewals filed inside the statutory window</li>
+            <li class="tick"><span>✓</span>Alerts at 90, 60 and 30 days on WhatsApp</li>
+            <li class="tick"><span>✓</span>Annual returns and register upkeep</li>
+            <li class="tick"><span>✓</span>Inspection-ready file, always current</li>
+          </ul>
+          <a class="btn btn-primary btn-block blueprint" data-wa href="#" style="padding:11px">Put my outlet on Renewal Shield</a>
+        </article>
+
+        <article class="blueprint card-pad" style="display:flex;flex-direction:column;gap:var(--space-3)">
+          <h3 style="font-size:20px">Multi-Outlet — 3+</h3>
+          <p style="font-family:var(--font-heading);font-weight:600;font-size:38px;line-height:1">Custom</p>
+          <p class="muted" style="font-size:13px">Priced on estate size and cities</p>
+          <ul style="list-style:none;display:grid;gap:9px;flex:1;margin-top:var(--space-2)">
+            <li class="tick"><span>✓</span>Estate-wide licence register and status view</li>
+            <li class="tick"><span>✓</span>Named account manager, one escalation path</li>
+            <li class="tick"><span>✓</span>New-site launches on a standard playbook</li>
+            <li class="tick"><span>✓</span>Monthly compliance report to your board</li>
+          </ul>
+          <a class="btn btn-secondary btn-block" href="#chains" style="padding:11px">Talk to us</a>
+        </article>
+      </div>
+      <p class="muted" style="margin-top:var(--space-6);font-size:13px;max-width:72ch">Government fees vary by ward, carpet area, seating and category, and are charged at actuals with receipts. We quote our own fee as a fixed number before any work starts.</p>
+    </div>
+  </section>
+
+  <!-- FOR CHAINS -->
+  <section class="band steel" id="chains">
+    <div class="wrap sec">
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--space-8);align-items:center">
+        <div>
+          <p class="lbl" style="margin-bottom:var(--space-4)">For multi-outlet operators</p>
+          <h2 style="font-size:clamp(28px,4.6vw,46px);margin-bottom:var(--space-4);max-width:24ch">You have 40 outlets and no single view of which licences are live.</h2>
+          <p class="dim" style="margin-bottom:var(--space-4);font-size:16px;line-height:1.6;max-width:50ch">Every outlet keeps its own folder, every manager keeps their own dates, and the first time anyone notices a lapse is when an inspector does. We build one register for the estate, put a named owner on every expiry, and give you a status view you can open in a board meeting.</p>
+          <ul class="dim" style="list-style:none;display:grid;gap:9px;font-size:15px;margin-bottom:var(--space-6)">
+            <li style="display:flex;gap:10px"><span style="color:#8fd3ae">✓</span>Every licence, outlet and expiry in one register</li>
+            <li style="display:flex;gap:10px"><span style="color:#8fd3ae">✓</span>One accountable vendor across cities</li>
+            <li style="display:flex;gap:10px"><span style="color:#8fd3ae">✓</span>Standard launch playbook for new sites</li>
+          </ul>
+          <a class="btn blueprint" data-wa href="#" style="background:#fff;color:var(--color-accent-900);border-color:#fff;padding:13px 20px;font-size:15px">Book a 20-minute walkthrough</a>
+        </div>
+        <figure class="blueprint" style="margin:0;border-color:rgba(255,255,255,.32)">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-3);padding:var(--space-3) var(--space-4);border-bottom:1px solid rgba(255,255,255,.24)">
+            <span style="font-family:var(--font-heading);font-weight:600;font-size:15px;letter-spacing:.04em;color:#fff">Estate compliance · Mumbai region</span>
+            <span style="font-size:11px;color:#a8c6e2">Illustrative view</span>
+          </div>
+          <div style="display:flex;gap:var(--space-6);padding:var(--space-4);border-bottom:1px solid rgba(255,255,255,.24);flex-wrap:wrap">
+            <div><p style="font-family:var(--font-heading);font-weight:600;font-size:34px;line-height:1;color:#f0c47a">7</p><p class="lbl">Expiring in 30 days</p></div>
+            <div><p style="font-family:var(--font-heading);font-weight:600;font-size:34px;line-height:1;color:#f0a3a1">2</p><p class="lbl">Lapsed</p></div>
+            <div><p style="font-family:var(--font-heading);font-weight:600;font-size:34px;line-height:1;color:#8fd3ae">231</p><p class="lbl">Live</p></div>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="table" style="min-width:460px">
+              <thead><tr><th>Outlet</th><th>FSSAI</th><th>Trade</th><th>Fire</th><th>Excise</th><th>Next expiry</th></tr></thead>
+              <tbody id="estateRows"></tbody>
+            </table>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section class="band" id="licences">
+    <div class="wrap sec">
+      <h2 class="h2" style="margin-bottom:var(--space-8);max-width:30ch">How we work, stated plainly</h2>
+      <div class="grid cols-3">
+        <article class="blueprint card-pad">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--color-accent-700);margin-bottom:var(--space-3)"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M9 7h7M9 11h5"/></svg>
+          <h3 style="font-size:19px;margin-bottom:var(--space-2)">Cited, not asserted</h3>
+          <p class="body-dim" style="font-size:14px">Every requirement we show you carries the notification, rule or Act it comes from. If we cannot cite it, we do not put it on your list.</p>
+        </article>
+        <article class="blueprint card-pad">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--color-accent-700);margin-bottom:var(--space-3)"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg>
+          <h3 style="font-size:19px;margin-bottom:var(--space-2)">The file is yours</h3>
+          <p class="body-dim" style="font-size:14px">You get a complete digital licence file — applications, approvals, receipts, expiry dates — that you own and can take anywhere, including away from us.</p>
+        </article>
+        <article class="blueprint card-pad">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--color-accent-700);margin-bottom:var(--space-3)"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <h3 style="font-size:19px;margin-bottom:var(--space-2)">One fee, receipts for the rest</h3>
+          <p class="body-dim" style="font-size:14px">Our fee is quoted as a fixed number. Government fees are charged at actuals and every one of them comes back to you with its receipt.</p>
+        </article>
+        <article class="blueprint card-pad">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--color-accent-700);margin-bottom:var(--space-3)"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+          <h3 style="font-size:19px;margin-bottom:var(--space-2)">A compliance company, and only that</h3>
+          <p class="body-dim" style="font-size:14px">LicenceStack is a compliance services company. We are not a law firm, we do not provide legal advice, and we do not put you in touch with legal professionals.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="band tint" id="faq">
+    <div class="wrap sec" style="max-width:840px">
+      <h2 class="h2" style="margin-bottom:var(--space-6)">Questions owners actually ask</h2>
+      <div style="border-top:1px solid var(--color-divider)" id="faqList">
+        <details class="q"><summary><span style="flex:1">How is this different from using an agent?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>An agent gives you a verbal list, a cash number and no paperwork. You get a written scope with every requirement cited to its source, a fixed fee, government fees at actuals with receipts, and a licence file you keep. When the agent stops answering the phone, you still have nothing. When we stop, you still have the file.</p></details>
+        <details class="q"><summary><span style="flex:1">What happens if a licence gets rejected?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Most rejections are document or premises issues, not final refusals. We get the written objection, tell you exactly what the authority wants, correct and refile at no additional fee from us. If the premises itself cannot meet a requirement — a fire access width, a distance rule — we tell you that in plain terms early, because the fix is with the site, not the paperwork.</p></details>
+        <details class="q"><summary><span style="flex:1">Do you pay bribes?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>No. We pay official fees on official channels and every payment comes back to you as a receipt in your file. There is no line item you cannot see. This means we sometimes take longer than someone promising a licence in a week, and it means nothing in your file becomes a liability later. If speed at any cost is what you want, we are the wrong vendor.</p></details>
+        <details class="q"><summary><span style="flex:1">What if you miss a renewal?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>On Renewal Shield, if a renewal lapses because we failed to file inside the window and you gave us the documents we asked for on time, we pay the late fee or penalty and refile at our cost. Where a lapse is caused by something outside filing — a pending premises correction, an unpaid government due — we tell you in writing before the deadline, not after it.</p></details>
+        <details class="q"><summary><span style="flex:1">Who owns my documents?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>You do. Your documents and licences are yours, held for the purpose of filing and renewing on your instruction. You can download the complete file at any time, and if you leave us we hand over everything and delete what we no longer need to keep.</p></details>
+        <details class="q"><summary><span style="flex:1">Are you lawyers?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>No. LicenceStack is a compliance services company. We prepare and file licence applications and manage renewals. We do not provide legal advice, we do not represent you in proceedings, and we do not refer you to legal professionals. If a matter needs that, we say so and stop.</p></details>
+        <details class="q"><summary><span style="flex:1">Which cities do you cover?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Mumbai and the MMR today, with Pune and Bengaluru live for setup work. Delhi NCR is next. Central registrations — FSSAI, GST, ESIC, EPFO — we handle anywhere in India. If you are outside our municipal coverage, we will tell you that on the first call rather than take the work and learn the ward as we go.</p></details>
+        <details class="q"><summary><span style="flex:1">How long does setup take?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>For a straightforward dine-in outlet with documents ready, most licences land in six to ten weeks. Fire NOC and the eating house licence usually set the pace because both involve a site inspection. Liquor adds materially to the timeline — plan for months, not weeks, and start it before the fit-out is finished, not after.</p></details>
+        <details class="q"><summary><span style="flex:1">What is not included?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Government fees, statutory deposits and third-party costs — fire consultant drawings, structural stability certificates, chartered accountant certifications, private music licences. Also excluded: legal advice and representation of any kind, physical works needed to pass an inspection, and anything requiring a payment we cannot receipt.</p></details>
+        <details class="q"><summary><span style="flex:1">How do you keep the requirement list current?</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Each requirement in the Finder is tied to a source document and a review date. We re-check circulars, municipal notifications and portal changes on a schedule, and every change is logged with the notification that caused it. When a rule changes between your quote and your filing, we tell you what moved and what it costs.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEO GUIDE STUBS -->
+  <section class="band">
+    <div class="wrap sec">
+      <h2 class="h2" style="margin-bottom:var(--space-6)">Guides</h2>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+        <article class="blueprint card-pad">
+          <h3 style="font-size:22px;margin-bottom:var(--space-3)">Licences required to open a restaurant in Mumbai</h3>
+          <p class="body-dim" style="font-size:14px;margin-bottom:var(--space-3)">A Mumbai restaurant answers to central, state and municipal authorities at the same time. Centrally you need an FSSAI registration or licence and GST. From the state you need a Shops and Establishments registration, professional tax enrolment, an Eating House Licence from the Commissioner of Police, and a Fire NOC. From the BMC you need a health or trade licence, a sky-sign licence for your board, and trade refuse clearance. Serving liquor moves you into State Excise and adds a substantially longer, separately assessed process.</p>
+          <p class="body-dim" style="font-size:14px;margin-bottom:var(--space-4)">Which of these apply depends on facts about your outlet: seating, carpet area, whether you cook on commercial LPG, headcount, and turnover band. That is why a generic checklist is close to useless. Two outlets on the same street can carry different lists.</p>
+          <a class="btn btn-secondary" href="#finder" style="font-size:13px">Get your outlet's list</a>
+        </article>
+        <article class="blueprint card-pad">
+          <h3 style="font-size:22px;margin-bottom:var(--space-3)">FSSAI licence for restaurants: registration vs state vs central</h3>
+          <p class="body-dim" style="font-size:14px;margin-bottom:var(--space-3)">FSSAI is one law with three tiers, and your annual turnover decides which one you are in. Small operators below the basic threshold take a Registration. Most single restaurants sit in the middle band and take a State Licence, filed with the state food authority through FoSCoS. Large operators above the upper threshold, and businesses operating across several states or importing, take a Central Licence.</p>
+          <p class="body-dim" style="font-size:14px;margin-bottom:var(--space-4)">The tier changes the fee, the paperwork and the authority you deal with, and outgrowing your tier mid-year is a real compliance event, not a formality. Getting the tier wrong is one of the most common findings in a first inspection, so confirm the current threshold and category before filing.</p>
+          <a class="btn btn-secondary" href="#finder" style="font-size:13px">Check which tier applies</a>
+        </article>
+        <article class="blueprint card-pad">
+          <h3 style="font-size:22px;margin-bottom:var(--space-3)">Restaurant licence renewals: what expires when</h3>
+          <p class="body-dim" style="font-size:14px;margin-bottom:var(--space-3)">Nothing about your licences expires on one convenient date. FSSAI runs for one to five years depending on what you chose and paid for. A BMC health or trade licence, an eating house licence and an excise licence typically run on annual cycles with their own renewal windows. Fire NOC follows its own inspection cadence. Registrations like GST and professional tax do not expire but carry periodic returns.</p>
+          <p class="body-dim" style="font-size:14px;margin-bottom:var(--space-4)">The practical failure is not forgetting a renewal, it is filing after the window closed and paying a late fee, or worse, trading on a lapsed licence during an inspection. Keep one register of every expiry date with a named owner, and start each renewal at least 60 days out.</p>
+          <a class="btn btn-secondary" href="#finder" style="font-size:13px">Map my renewal dates</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="band tint">
+    <div class="wrap" style="padding:clamp(44px,7vw,84px) clamp(14px,4vw,28px);text-align:center">
+      <h2 style="font-size:clamp(30px,6vw,60px);margin:0 auto var(--space-4);max-width:22ch;line-height:1">Start with the list. Decide about us after.</h2>
+      <p class="body-dim" style="margin:0 auto var(--space-6);max-width:52ch;font-size:17px">Two minutes, twelve questions, and you will know exactly what your outlet needs — whether or not you ever hire us.</p>
+      <div class="row" style="justify-content:center">
+        <a class="btn btn-primary blueprint" href="#finder" style="padding:14px 24px;font-size:16px">Check my licences — free</a>
+        <a class="btn btn-secondary" data-wa href="#" style="padding:14px 22px;font-size:16px">Talk to us on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band" id="sources">
+  <div class="wrap" style="padding:clamp(40px,6vw,68px) clamp(14px,4vw,28px) clamp(80px,10vw,96px)">
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--space-8);margin-bottom:var(--space-8)">
+      <div>
+        <p style="font-family:var(--font-heading);font-weight:600;font-size:21px;margin-bottom:var(--space-2)">LicenceStack</p>
+        <p class="body-dim" style="font-size:14px;max-width:34ch">We get your restaurant licensed, and we keep it licensed.</p>
+      </div>
+      <div>
+        <p class="muted" style="margin-bottom:var(--space-3);font-size:11px;letter-spacing:.14em;text-transform:uppercase">Contact</p>
+        <ul style="list-style:none;display:grid;gap:8px;font-size:14px">
+          <li><a href="tel:+918107890381" style="text-decoration:none;font-variant-numeric:tabular-nums">+91 81078 90381</a></li>
+          <li><a data-wa href="#" style="text-decoration:none">WhatsApp us</a></li>
+          <li><a href="mailto:hello@licencestack.in" style="text-decoration:none">hello@licencestack.in</a></li>
+          <li class="muted">Mon–Sat, 10:00–19:00 IST</li>
+        </ul>
+      </div>
+      <div>
+        <p class="muted" style="margin-bottom:var(--space-3);font-size:11px;letter-spacing:.14em;text-transform:uppercase">Offices</p>
+        <ul class="muted" style="list-style:none;display:grid;gap:8px;font-size:14px">
+          <li>Mumbai — Lower Parel <span style="opacity:.7">(registered office)</span></li>
+          <li>Pune — Baner</li>
+          <li>Bengaluru — Indiranagar</li>
+        </ul>
+      </div>
+      <div>
+        <p class="muted" style="margin-bottom:var(--space-3);font-size:11px;letter-spacing:.14em;text-transform:uppercase">Site</p>
+        <ul style="list-style:none;display:grid;gap:8px;font-size:14px">
+          <li><a href="#finder" style="text-decoration:none">Licence Finder</a></li>
+          <li><a href="#pricing" style="text-decoration:none">Pricing</a></li>
+          <li><a href="#chains" style="text-decoration:none">For chains</a></li>
+          <li><a id="privacy" href="#privacy" style="text-decoration:none">Privacy policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="blueprint card-pad" style="margin-bottom:var(--space-6)">
+      <p class="muted" style="margin-bottom:var(--space-3);font-size:11px;letter-spacing:.14em;text-transform:uppercase">Disclaimer</p>
+      <p style="font-size:14px;line-height:1.6;max-width:80ch;margin-bottom:var(--space-3)">LicenceStack is a compliance services company. We are not a law firm and do not provide legal advice. Requirements shown are compiled from official sources and are indicative; please verify with the relevant authority. Government fees are charged at actuals.</p>
+      <p class="muted" style="font-size:13px;line-height:1.6;max-width:80ch">Sources: in this prototype, every “Source” marker is a placeholder for the official notification, Act or portal page behind that requirement. The figure of up to 44 licences, and around 9 more for a permit room, is presented as reported in industry coverage of restaurant licensing in Mumbai — not as our own audited finding. Fee ranges, timelines and validity periods shown in the Licence Finder are illustrative sample data pending verification against the current notifications.</p>
+    </div>
+
+    <p class="muted" style="font-size:13px">© 2026 LicenceStack Compliance Services Pvt. Ltd. · Mumbai · CIN placeholder · GSTIN placeholder</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+
+/* ── contact details — change these two lines to re-point every CTA ───────── */
+var WA_NUMBER = "918107890381";          // WhatsApp, country code + number, digits only
+var PHONE_DISPLAY = "+91 81078 90381";   // shown in header and footer
+
+/* ── theme: stored choice, else prefers-color-scheme ─────────────────────── */
+var root = document.documentElement;
+function applyTheme(t){
+  root.setAttribute("data-theme", t);
+  var m = document.querySelector('meta[name=theme-color]');
+  if (m) m.setAttribute("content", t === "dark" ? "#15171a" : "#f2f2f3");
+  var b = document.getElementById("themeBtn");
+  if (b) b.setAttribute("aria-label", t === "dark" ? "Switch to light theme" : "Switch to dark theme");
+}
+var stored = null;
+try { stored = localStorage.getItem("ls-theme"); } catch(e){}
+applyTheme(stored || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+document.getElementById("themeBtn").addEventListener("click", function(){
+  var t = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  applyTheme(t);
+  try { localStorage.setItem("ls-theme", t); } catch(e){}
+});
+if (window.matchMedia) {
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function(e){
+    var saved = null; try { saved = localStorage.getItem("ls-theme"); } catch(err){}
+    if (!saved) applyTheme(e.matches ? "dark" : "light");
+  });
+}
+
+/* ── WhatsApp deep links ─────────────────────────────────────────────────── */
+function waLink(msg){
+  return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg ||
+    "Hi LicenceStack — I want help with restaurant licences.");
+}
+function refreshWa(msg){
+  var links = document.querySelectorAll("[data-wa]");
+  for (var i=0;i<links.length;i++) links[i].href = waLink(msg);
+}
+refreshWa();
+
+/* ── the 12 questions ────────────────────────────────────────────────────── */
+var QS = [
+  {id:"city",group:"Location",title:"Which city is the outlet in?",help:"We file municipal licences in Mumbai, Pune and Bengaluru. Central registrations, anywhere in India.",options:["Mumbai","Pune","Bengaluru","Other"]},
+  {id:"ward",group:"Location",title:"Which ward or area?",help:"The ward decides which municipal office you deal with, and often the fee.",text:true,label:"Ward or area",placeholder:"e.g. Bandra West, H/West ward",inputMode:"text"},
+  {id:"outletType",group:"Format",title:"What kind of outlet is it?",help:"Format changes both the licence list and the inspection you should expect.",options:["Dine-in restaurant","Café","QSR","Cloud kitchen","Bar & restaurant","Bakery"]},
+  {id:"seating",group:"Format",title:"How many seats?",help:"Seating drives the eating house licence, police items and pollution thresholds.",options:["0 (delivery only)","1–20","21–50","51–100","100+"]},
+  {id:"area",group:"Premises",title:"What is the carpet area?",help:"Carpet area affects fire requirements, signage and municipal fees.",text:true,label:"Carpet area",placeholder:"e.g. 850",suffix:"sq ft",inputMode:"numeric"},
+  {id:"liquor",group:"Format",title:"Will you serve liquor?",help:"Liquor moves you into State Excise and adds roughly nine separate items.",options:["Yes","No","Later"]},
+  {id:"music",group:"Format",title:"Live music or performance?",help:"Includes a DJ, a singer, or any amplified performance on the premises.",options:["Yes","No"]},
+  {id:"terrace",group:"Premises",title:"Terrace or open-air seating?",help:"Open-air seating needs separate municipal permission in most wards.",options:["Yes","No"]},
+  {id:"gas",group:"Premises",title:"Commercial LPG bank or a DG set?",help:"Bulk LPG storage and diesel generators bring in separate central and state approvals.",options:["Yes","No"]},
+  {id:"employees",group:"People",title:"How many employees?",help:"Headcount decides whether ESIC and EPFO registration apply.",text:true,label:"Number of employees",placeholder:"e.g. 14",inputMode:"numeric"},
+  {id:"turnover",group:"People",title:"Expected annual turnover?",help:"This selects your FSSAI tier — registration, state licence or central licence.",options:["Under ₹12 lakh","₹12 lakh – ₹20 crore","Above ₹20 crore"]},
+  {id:"premises",group:"Premises",title:"Do you own or lease the premises?",help:"Leased premises need a registered leave and licence agreement in the file.",options:["Owned","Leased"]}
+];
+
+/* ══════════════════════════════════════════════════════════════════════════
+   ILLUSTRATIVE SAMPLE DATA — REQUIRES VERIFICATION.
+   Every authority, statute, fee range, timeline, validity period, renewal
+   window and document list below is PLACEHOLDER SEED DATA for this build.
+   NONE of it has been verified against a current notification, circular or
+   portal fee schedule. Do not publish or quote from it without a compliance
+   review of each row. The `src` field is a label standing in for a real
+   citation (notification reference / official portal URL).
+   ══════════════════════════════════════════════════════════════════════════ */
+var L = [
+  {n:"FSSAI Basic Registration",g:"Central",a:"Food Safety and Standards Authority of India (via FoSCoS)",s:"Food Safety and Standards Act, 2006",f:"₹100 per year",t:"7–30 days",v:"1–5 years, as opted",r:"From 120 days before expiry",u:"before",src:"FoSCoS registration schedule",d:["Form A application","Photo ID and address proof of proprietor","Passport photograph","Premises layout and food category list"],w:function(d){return d.turn==="basic";}},
+  {n:"FSSAI State Licence",g:"Central",a:"Commissioner of Food Safety, Maharashtra (via FoSCoS)",s:"Food Safety and Standards Act, 2006",f:"₹2,000–₹5,000 per year",t:"30–60 days",v:"1–5 years, as opted",r:"From 180 days before expiry",u:"before",src:"FoSCoS state licence fee schedule",d:["Form B application","Blueprint / layout of premises","Water test report from an accredited lab","Food safety management plan","List of food categories and equipment","Proof of premises possession"],w:function(d){return d.turn==="state";}},
+  {n:"FSSAI Central Licence",g:"Central",a:"Food Safety and Standards Authority of India (via FoSCoS)",s:"Food Safety and Standards Act, 2006",f:"₹7,500 per year",t:"30–60 days",v:"1–5 years, as opted",r:"From 180 days before expiry",u:"before",src:"FoSCoS central licence fee schedule",d:["Form B application","Blueprint / layout of premises","Water test report","Food safety management plan","Company incorporation and authorised signatory proof"],w:function(d){return d.turn==="central";}},
+  {n:"Food Safety Supervisor (FoSTaC) certification",g:"Central",a:"FSSAI-empanelled FoSTaC training partner",s:"FSS (Licensing and Registration) Regulations, 2011",f:"₹1,500–₹2,500 per supervisor",t:"1–2 days of training",v:"2 years",r:"Retrain before expiry",u:"30d",src:"FoSTaC catering module",d:["Nominated supervisor ID proof","FSSAI application or licence reference","Training enrolment"],w:function(){return true;}},
+  {n:"GST registration",g:"Central",a:"Central Board of Indirect Taxes and Customs (GST portal)",s:"Central Goods and Services Tax Act, 2017",f:"Nil",t:"3–7 working days",v:"No expiry",r:"Not applicable; monthly and annual returns due",u:"before",src:"GST registration rules",d:["PAN of the entity","Aadhaar of authorised signatory","Proof of place of business","Bank account proof","Board resolution or authorisation letter"],w:function(){return true;}},
+  {n:"ESIC registration",g:"Central",a:"Employees State Insurance Corporation",s:"Employees State Insurance Act, 1948",f:"Nil to register; contributions monthly",t:"7–15 days",v:"No expiry",r:"Not applicable; monthly contributions",u:"30d",src:"ESIC coverage threshold notification",d:["Entity registration certificate","Employee list with wages","Bank details","PAN and address proof"],w:function(d){return d.emp>=10;}},
+  {n:"EPFO registration",g:"Central",a:"Employees Provident Fund Organisation",s:"Employees Provident Funds and Miscellaneous Provisions Act, 1952",f:"Nil to register; contributions monthly",t:"7–15 days",v:"No expiry",r:"Not applicable; monthly ECR filing",u:"30d",src:"EPFO coverage threshold",d:["Entity registration certificate","Employee list with wages and UANs","Digital signature of authorised person","Bank details"],w:function(d){return d.emp>=20;}},
+  {n:"Legal Metrology registration (weights and measures)",g:"Central",a:"Controller of Legal Metrology, Maharashtra",s:"Legal Metrology Act, 2009",f:"₹500–₹5,000 depending on instruments",t:"15–30 days",v:"1–5 years",r:"Before expiry, with re-verification",u:"30d",src:"Legal Metrology fee schedule",d:["List of weighing and measuring instruments","Purchase invoices for instruments","Premises proof","Verification stamping certificates"],w:function(){return true;}},
+
+  {n:"Shops and Establishments registration",g:"State",a:"Municipal Corporation of Greater Mumbai (Facilitation Centre)",s:"Maharashtra Shops and Establishments (Regulation of Employment and Conditions of Service) Act, 2017",f:"₹1,000–₹15,000 by headcount",t:"7–15 days",v:"1–10 years, as opted",r:"Within 30 days before expiry",u:"before",src:"Maharashtra Shops and Establishments fee table",d:["Form A application","Premises proof or lease deed","Employee list","Owner ID and photograph","Establishment name board proof"],w:function(){return true;}},
+  {n:"Employee registers and statutory displays",g:"State",a:"Labour Department, Maharashtra",s:"Maharashtra Shops and Establishments Act, 2017 and Rules, 2018",f:"Nil",t:"Maintain from day one of trading",v:"Ongoing obligation",r:"Annual return filing",u:"30d",src:"Rule 20 register formats",d:["Register of employment and wages","Leave register","Notice of weekly holiday","Statutory abstract display"],w:function(){return true;}},
+  {n:"Professional Tax registration (PTEC and PTRC)",g:"State",a:"Maharashtra Goods and Services Tax Department",s:"Maharashtra State Tax on Professions, Trades, Callings and Employments Act, 1975",f:"Nil to register; tax as per slab",t:"7–10 days",v:"No expiry",r:"Not applicable; annual and monthly returns",u:"30d",src:"Maharashtra PT slab notification",d:["PAN of entity and signatory","Proof of place of business","Employee salary details","Bank account proof"],w:function(){return true;}},
+  {n:"Eating House Licence",g:"State",a:"Commissioner of Police, Greater Mumbai (Licensing Branch)",s:"Bombay Police Act, 1951, read with licensing conditions",f:"₹2,000–₹12,000 by seating",t:"30–60 days, includes inspection",v:"1 year",r:"Apply 30–60 days before expiry",u:"before",src:"Mumbai Police licensing conditions",d:["Application to Licensing Branch","Premises proof and layout","Fire NOC copy","FSSAI licence copy","Owner ID and photographs","Staff medical certificates"],w:function(d){return !d.cloud;}},
+  {n:"Fire NOC (provisional and final)",g:"State",a:"Mumbai Fire Brigade / Director of Maharashtra Fire Services",s:"Maharashtra Fire Prevention and Life Safety Measures Act, 2006",f:"₹5,000–₹40,000 by area and category",t:"30–45 days per stage, includes inspection",v:"Annual compliance certification",r:"Form B renewal every year",u:"before",src:"MFPLSM Act fee rules",d:["Fire safety drawings by a licensed consultant","Equipment installation certificates","Structural stability certificate","Premises ownership or lease proof"],w:function(){return true;}},
+
+  {n:"Health / Trade Licence",g:"Municipal",a:"Municipal Corporation of Greater Mumbai — Licence Department (ward office)",s:"Mumbai Municipal Corporation Act, 1888, sections 394 and 412",f:"₹3,000–₹25,000 by area and category",t:"30–45 days, includes ward inspection",v:"1 year",r:"Renew before 31 March each year",u:"before",src:"BMC Schedule M licence fee",d:["Form for trade licence","Premises proof and occupancy certificate","Layout plan","Fire NOC copy","FSSAI licence copy","Water and drainage connection proof"],w:function(){return true;}},
+  {n:"Sky-sign / signage licence",g:"Municipal",a:"Municipal Corporation of Greater Mumbai — Licence Department",s:"Mumbai Municipal Corporation Act, 1888, section 328A",f:"₹2,000–₹20,000 by size and location",t:"15–30 days",v:"1 year",r:"Renew annually before expiry",u:"30d",src:"BMC sky-sign policy",d:["Signage drawing with dimensions","Structural stability certificate for the frame","Premises proof","Photograph of the facade"],w:function(d){return !d.cloud;}},
+  {n:"Marathi name board compliance",g:"Municipal",a:"Municipal Corporation of Greater Mumbai / Labour Department",s:"Maharashtra Shops and Establishments Act, 2017, section 36A",f:"Nil",t:"Before opening",v:"Ongoing obligation",r:"Re-check on rebranding",u:"before",src:"Section 36A name board rule",d:["Board artwork with Devanagari script in prominent size","Photograph of the installed board"],w:function(d){return !d.cloud;}},
+  {n:"Trade refuse and solid waste removal clearance",g:"Municipal",a:"Municipal Corporation of Greater Mumbai — Solid Waste Management",s:"MCGM Solid Waste Management By-laws, 2006",f:"₹1,000–₹8,000 per year by waste volume",t:"15–30 days",v:"1 year",r:"Renew annually with the trade licence",u:"30d",src:"MCGM SWM by-laws",d:["Estimated daily wet and dry waste volumes","Agreement with an authorised waste handler","Premises proof","Wet waste composting plan where applicable"],w:function(){return true;}},
+
+  {n:"FL-III liquor licence",g:"Conditional",a:"State Excise Department, Maharashtra (Superintendent of State Excise)",s:"Bombay Prohibition Act, 1949 and Maharashtra Foreign Liquor Rules, 1953",f:"₹5,44,000–₹15,00,000 per year by area class",t:"3–6 months, includes multiple NOCs",v:"1 year (financial year)",r:"Renew before 31 March each year",u:"before",src:"State Excise annual fee notification",d:["Application in the prescribed form","Premises documents and layout","Police NOC","Distance certificate from surveyor","Municipal NOC","Fire NOC","Proprietor character and solvency documents"],w:function(d){return d.liquor;}},
+  {n:"Permit room licence (FL-III premises endorsement)",g:"Conditional",a:"State Excise Department, Maharashtra",s:"Maharashtra Foreign Liquor Rules, 1953",f:"Included in FL-III assessment",t:"With the FL-III grant",v:"1 year",r:"With the FL-III renewal",u:"before",src:"FL-III premises conditions",d:["Approved seating and bar layout","Storage area demarcation drawing","FL-III application reference"],w:function(d){return d.liquor;}},
+  {n:"Police NOC for licensed premises",g:"Conditional",a:"Commissioner of Police, Greater Mumbai",s:"Bombay Police Act, 1951",f:"₹5,000–₹15,000",t:"30–60 days",v:"Issued per application",r:"Re-obtained on renewal or change of premises",u:"before",src:"Police licensing branch checklist",d:["Application with premises details","Proprietor antecedent verification","Layout plan","Neighbouring occupier details"],w:function(d){return d.liquor;}},
+  {n:"Distance and location certificate",g:"Conditional",a:"Licensed surveyor, certified to State Excise",s:"Maharashtra Foreign Liquor Rules — distance conditions",f:"₹10,000–₹30,000 (professional fee)",t:"15–30 days",v:"Valid for the application cycle",r:"Re-certified on premises change",u:"before",src:"Excise distance rule for schools and places of worship",d:["Site survey plan","Distance measurements to schools and places of worship","Surveyor certification"],w:function(d){return d.liquor;}},
+  {n:"Liquor storage and godown approval",g:"Conditional",a:"State Excise Department, Maharashtra",s:"Maharashtra Foreign Liquor Rules, 1953",f:"₹5,000–₹25,000",t:"30 days",v:"1 year",r:"With the FL-III renewal",u:"before",src:"Excise storage conditions",d:["Storage area drawing with capacity","Lock and access control details","Stock register format"],w:function(d){return d.liquor;}},
+  {n:"Excise staff licences (manager and servers)",g:"Conditional",a:"State Excise Department, Maharashtra",s:"Maharashtra Foreign Liquor Rules, 1953",f:"₹500–₹2,000 per person per year",t:"15–30 days",v:"1 year",r:"Renew annually and on staff change",u:"30d",src:"Excise staff licensing rule",d:["Staff list with photographs","Age and ID proof for each person","Police verification where required"],w:function(d){return d.liquor;}},
+  {n:"Excise transport permits (TP)",g:"Conditional",a:"State Excise Department, Maharashtra",s:"Maharashtra Foreign Liquor Rules, 1953",f:"Per consignment, as notified",t:"Per consignment, 1–3 days",v:"Per consignment",r:"Raised for each purchase",u:"30d",src:"Excise transport permit rules",d:["FL-III licence reference","Supplier invoice and consignment details","Stock register entries"],w:function(d){return d.liquor;}},
+  {n:"Label and brand registration for stock",g:"Conditional",a:"State Excise Department, Maharashtra",s:"Maharashtra Foreign Liquor Rules, 1953",f:"As notified per label",t:"15–30 days",v:"1 year",r:"Annual, with the excise cycle",u:"30d",src:"Excise label registration notification",d:["Brand and label list to be stocked","Supplier registration proof"],w:function(d){return d.liquor;}},
+  {n:"Annual excise licence renewal endorsement",g:"Conditional",a:"State Excise Department, Maharashtra",s:"Bombay Prohibition Act, 1949",f:"Annual fee as per area class",t:"File by February for the next year",v:"1 financial year",r:"Before 31 March, without exception",u:"30d",src:"Excise renewal circular",d:["Renewal application","Fee challan","Clearance of dues and stock reconciliation","Current NOCs"],w:function(d){return d.liquor;}},
+
+  {n:"Live performance / public entertainment licence",g:"Conditional",a:"Commissioner of Police, Greater Mumbai (Licensing Branch)",s:"Maharashtra Police Act and Rules for Licensing of Places of Public Entertainment",f:"₹15,000–₹60,000 per year",t:"45–90 days, includes inspection",v:"1 year",r:"Apply 60 days before expiry",u:"before",src:"Places of public entertainment rules",d:["Application with performance details","Premises layout marking the stage area","Fire NOC","Structural stability certificate","Sound level compliance undertaking"],w:function(d){return d.music;}},
+  {n:"Amplified sound / loudspeaker permission",g:"Conditional",a:"Local police station and MPCB (noise zone compliance)",s:"Noise Pollution (Regulation and Control) Rules, 2000",f:"₹2,000–₹10,000",t:"15–30 days",v:"Per period permitted",r:"Re-applied per period or event",u:"before",src:"Noise Pollution Rules zone limits",d:["Application with equipment list","Noise zone classification of the address","Sound level undertaking","Neighbour objection status"],w:function(d){return d.music;}},
+  {n:"PPL and IPRS music licences",g:"Conditional",a:"Phonographic Performance Ltd and Indian Performing Right Society (private bodies)",s:"Copyright Act, 1957 — private licensing, not a statutory permission",f:"₹25,000–₹1,20,000 per year by area and format",t:"7–15 days",v:"1 year",r:"Renew annually before expiry",u:"30d",src:"PPL and IPRS published tariffs",nonStat:true,d:["Premises area and seating details","Nature of music use (recorded or live)","Operating hours"],w:function(d){return d.music;}},
+  {n:"Open-air / terrace seating permission",g:"Conditional",a:"Municipal Corporation of Greater Mumbai — ward office",s:"MCGM open-air permission conditions under the MMC Act, 1888",f:"₹10,000–₹50,000 per year by area",t:"30–60 days",v:"1 year",r:"Renew annually with the trade licence",u:"before",src:"BMC open-air seating policy",d:["Terrace layout with seating count","Structural stability certificate","Fire access clearance","Society or landlord NOC"],w:function(d){return d.terrace;}},
+  {n:"PESO approval for LPG storage",g:"Conditional",a:"Petroleum and Explosives Safety Organisation",s:"Static and Mobile Pressure Vessels (Unfired) Rules, 2016",f:"₹5,000–₹25,000",t:"45–90 days",v:"1–3 years",r:"Renew before expiry with re-inspection",u:"before",src:"SMPV Rules storage threshold",d:["LPG bank layout with cylinder count and capacity","Safety distance drawing","Equipment test certificates","Fire NOC"],w:function(d){return d.gas;}},
+  {n:"MPCB Consent to Operate",g:"Conditional",a:"Maharashtra Pollution Control Board",s:"Water (Prevention and Control of Pollution) Act, 1974 and Air Act, 1981",f:"₹10,000–₹75,000 by capital investment",t:"60–90 days",v:"1–5 years",r:"Apply 120 days before expiry",u:"30d",src:"MPCB consent fee schedule",d:["Consent application with project details","DG set specification and stack height","Effluent and waste disposal plan","Capital investment certificate"],w:function(d){return d.gas || d.seats>=100;}},
+  {n:"Lift licence",g:"Conditional",a:"Lift Inspectorate, Public Works Department, Maharashtra",s:"Maharashtra Lifts, Escalators and Moving Walks Act, 2017",f:"₹2,000–₹8,000 per lift",t:"30–45 days",v:"1–5 years",r:"Renew before expiry with inspection",u:"30d",src:"Maharashtra Lifts Act rules",d:["Lift erection completion certificate","Manufacturer test certificate","Annual maintenance contract","Premises proof"],w:function(d){return d.area>=2000;}},
+  {n:"Registered leave and licence agreement",g:"Conditional",a:"Sub-Registrar of Assurances, Maharashtra",s:"Registration Act, 1908 and Maharashtra Rent Control Act, 1999",f:"Stamp duty and registration fee on rent value",t:"7–15 days",v:"For the agreement term",r:"Re-registered on renewal of the lease",u:"before",src:"Maharashtra stamp duty schedule",d:["Executed leave and licence agreement","Landlord and licensee ID proof","Property tax receipt or title proof","Two witnesses with ID"],w:function(d){return d.leased;}}
+];
+
+/* Illustrative estate view for the multi-outlet section — PLACEHOLDER DATA. */
+var ESTATE = [
+  {name:"Lower Parel",a:"Live",b:"Live",c:"Live",d:"Live",next:"14 Nov 2026"},
+  {name:"Bandra West",a:"Live",b:"22 days",c:"Live",d:"22 days",next:"01 Sep 2026"},
+  {name:"Andheri East",a:"Live",b:"Live",c:"Lapsed",d:"n/a",next:"Overdue 9 days"},
+  {name:"Powai",a:"8 days",b:"Live",c:"Live",d:"Live",next:"18 Aug 2026"},
+  {name:"Thane West",a:"Live",b:"Live",c:"Live",d:"Live",next:"03 Feb 2027"},
+  {name:"Vashi",a:"Live",b:"Lapsed",c:"Live",d:"Live",next:"Overdue 3 days"}
+];
+
+/* ── helpers ─────────────────────────────────────────────────────────────── */
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function inr(n){
+  var s = String(n);
+  if (s.length <= 3) return "₹" + s;
+  return "₹" + s.slice(0,-3).replace(/\B(?=(\d{2})+(?!\d))/g, ",") + "," + s.slice(-3);
+}
+var ICON_EXT = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>';
+var ICON_CHEV = '<svg class="chev" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+var ICON_WA = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 20.5l1.7-5.5A8.4 8.4 0 1 1 21 11.5Z"/><path d="M8.5 9.2c0 3 2.3 5.3 5.3 5.3l1-1.4 1.6.8v1.3c-2.6.5-6.1-1.1-7.7-4.3l1-.6Z"/></svg>';
+
+/* ── state ───────────────────────────────────────────────────────────────── */
+var st = { step:0, done:false, answers:{}, open:{}, allOpen:false, submitted:false, err:"", lead:{name:"",phone:"",email:""}, consent:false, touched:false };
+var box = document.getElementById("finderBox");
+
+function derive(){
+  var a = st.answers;
+  var seatMap = {"0 (delivery only)":0,"1–20":20,"21–50":50,"51–100":100,"100+":160};
+  return {
+    city: a.city || "Mumbai",
+    ward: a.ward || "",
+    type: a.outletType || "Dine-in restaurant",
+    seats: a.seating ? seatMap[a.seating] : 50,
+    area: parseInt(a.area,10) || 0,
+    liquor: a.liquor === "Yes",
+    music: a.music === "Yes",
+    terrace: a.terrace === "Yes",
+    gas: a.gas === "Yes",
+    emp: parseInt(a.employees,10) || 0,
+    turn: a.turnover === "Under ₹12 lakh" ? "basic" : (a.turnover === "Above ₹20 crore" ? "central" : "state"),
+    leased: a.premises === "Leased",
+    cloud: a.outletType === "Cloud kitchen" || a.seating === "0 (delivery only)"
+  };
+}
+function results(){ var d = derive(); return L.filter(function(i){ return i.w(d); }); }
+function feeRange(items){
+  var lo = 0, hi = 0;
+  items.forEach(function(i){
+    var nums = (i.f.match(/[\d,]{3,}/g) || []).map(function(s){ return Number(s.replace(/,/g,"")); });
+    if (!nums.length) return;
+    lo += Math.min.apply(null, nums); hi += Math.max.apply(null, nums);
+  });
+  return lo ? inr(Math.round(lo/1000)*1000) + " – " + inr(Math.round(hi/1000)*1000) : "on assessment";
+}
+
+/* ── render: question step ───────────────────────────────────────────────── */
+function renderStep(){
+  var q = QS[st.step], pct = Math.round((st.step / QS.length) * 100), h = "";
+  h += '<div class="f-head muted"><span>Question ' + (st.step+1) + ' of 12</span><span>' + esc(q.group) + '</span></div>';
+  h += '<div class="f-track"><div class="f-bar" role="progressbar" aria-label="Licence Finder progress" aria-valuemin="0" aria-valuemax="12" aria-valuenow="' + (st.step+1) + '" style="width:' + pct + '%"></div></div>';
+  h += '<div class="f-body">';
+  h += '<h3 style="font-size:clamp(24px,3.6vw,36px);margin-bottom:var(--space-2);max-width:34ch">' + esc(q.title) + '</h3>';
+  h += '<p class="muted" style="margin-bottom:var(--space-6);font-size:14px;max-width:50ch">' + esc(q.help) + '</p>';
+
+  if (q.options) {
+    h += '<div class="opts" role="radiogroup" aria-label="' + esc(q.title) + '">';
+    q.options.forEach(function(opt, i){
+      var sel = st.answers[q.id] === opt;
+      h += '<button type="button" class="opt" role="radio" aria-checked="' + (sel?"true":"false") + '" data-opt="' + esc(opt) + '"><i>' + (i+1) + '</i>' + esc(opt) + '</button>';
+    });
+    h += '</div>';
+  } else {
+    h += '<div class="field" style="max-width:420px"><label for="qinput">' + esc(q.label) + '</label><div style="display:flex">';
+    h += '<input class="input" id="qinput" inputmode="' + q.inputMode + '" placeholder="' + esc(q.placeholder) + '" autocomplete="off" value="' + esc(st.answers[q.id] || "") + '">';
+    if (q.suffix) h += '<span class="muted" style="display:grid;place-items:center;padding:0 12px;border:1px solid var(--color-divider);border-left:0;font-size:13px;white-space:nowrap">' + esc(q.suffix) + '</span>';
+    h += '</div></div>';
+  }
+
+  h += '<div class="row" style="align-items:center;margin-top:var(--space-8)">';
+  h += '<button type="button" class="btn btn-secondary" id="backBtn" style="padding:11px 18px"' + (st.step===0?" disabled":"") + '>Back</button>';
+  h += '<button type="button" class="btn btn-primary blueprint" id="nextBtn" style="padding:11px 20px">' + (st.step===QS.length-1 ? "See my licence list" : "Next") + '</button>';
+  h += '<span class="muted" style="font-size:12px">' + (q.options ? "Press 1–" + q.options.length + " to choose · Enter to continue" : "Enter to continue") + '</span>';
+  h += '</div></div>';
+
+  box.innerHTML = h;
+
+  var opts = box.querySelectorAll(".opt");
+  for (var i=0;i<opts.length;i++) opts[i].addEventListener("click", function(){
+    st.answers[q.id] = this.getAttribute("data-opt"); st.touched = true; advance();
+  });
+  var back = document.getElementById("backBtn");
+  if (back) back.addEventListener("click", function(){ if (st.step>0){ st.step--; render(); } });
+  document.getElementById("nextBtn").addEventListener("click", function(){ st.touched = true; advance(); });
+
+  var input = document.getElementById("qinput");
+  if (input) {
+    input.addEventListener("input", function(){ st.answers[q.id] = this.value; });
+    if (st.touched) input.focus();
+  }
+}
+function advance(){
+  if (st.step >= QS.length - 1) { st.done = true; render(); focusResults(); }
+  else { st.step++; render(); }
+}
+function focusResults(){
+  var head = box.querySelector("[data-result-head]");
+  if (head) { head.setAttribute("tabindex","-1"); head.focus({preventScroll:true}); }
+}
+
+/* ── render: results ─────────────────────────────────────────────────────── */
+var GROUP_NOTE = {
+  Central:"Filed on central portals, valid nationally",
+  State:"Maharashtra departments and the police licensing branch",
+  Municipal:"Your ward office decides these",
+  Conditional:"Triggered by your specific answers"
+};
+function renderResults(){
+  var items = results(), d = derive(), h = "";
+  var before = items.filter(function(i){ return i.u === "before"; }).length;
+
+  h += '<div style="padding:clamp(22px,4vw,40px) clamp(16px,3vw,28px);border-bottom:1px solid var(--color-divider)">';
+  h += '<p class="kicker" style="margin-bottom:var(--space-3)">Your result · ' + esc((d.ward ? d.ward + " · " : "") + d.type + " · " + d.city) + '</p>';
+  h += '<h3 data-result-head style="font-size:clamp(27px,4.6vw,46px);margin-bottom:var(--space-4);max-width:30ch">Your outlet needs ' + items.length + ' licences and registrations.</h3>';
+  h += '<div style="display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-4);margin-bottom:var(--space-4)">';
+  h += '<span class="tag" style="background:var(--bad-bg);color:var(--bad);font-size:12px;padding:5px 11px">' + before + ' needed before you open</span>';
+  h += '<span class="tag" style="background:var(--warn-bg);color:var(--warn);font-size:12px;padding:5px 11px">' + (items.length - before) + ' within 30 days of opening</span>';
+  h += '<span class="tag tag-neutral" style="font-size:12px;padding:5px 11px">Est. government fees ' + feeRange(items) + '</span>';
+  h += '</div>';
+  h += '<div class="row"><button type="button" class="btn btn-secondary" id="allBtn">' + (st.allOpen ? "Collapse all" : "Expand all details") + '</button>';
+  h += '<button type="button" class="btn btn-secondary" id="againBtn">Change my answers</button></div></div>';
+
+  ["Central","State","Municipal","Conditional"].forEach(function(g){
+    var list = items.filter(function(i){ return i.g === g; });
+    if (!list.length) return;
+    h += '<section style="border-bottom:1px solid var(--color-divider)">';
+    h += '<div class="g-head"><h4 style="font-size:17px;letter-spacing:.02em">' + g + '</h4><span class="muted" style="font-size:12px">' + list.length + ' items · ' + GROUP_NOTE[g] + '</span></div>';
+    list.forEach(function(i){
+      var open = !!st.open[i.n], isBefore = i.u === "before";
+      var col = isBefore ? "var(--bad)" : "var(--warn)", bg = isBefore ? "var(--bad-bg)" : "var(--warn-bg)";
+      h += '<div class="lic">';
+      h += '<button type="button" class="lic-btn" data-lic="' + esc(i.n) + '" aria-expanded="' + (open?"true":"false") + '">';
+      h += '<span class="dot" style="background:' + col + '"></span>';
+      h += '<span style="flex:1;min-width:0"><span class="lic-name">' + esc(i.n) + '</span><span class="lic-auth">' + esc(i.a) + '</span></span>';
+      h += '<span class="tag" style="flex:none;font-size:11px;background:' + bg + ';color:' + col + '">' + (isBefore ? "Before you open" : "Within 30 days") + '</span>';
+      h += ICON_CHEV + '</button>';
+      if (open) {
+        h += '<div class="lic-detail"><div class="dl">';
+        h += '<div><p class="dt">Issuing authority</p><p class="dd">' + esc(i.a) + '</p></div>';
+        h += '<div><p class="dt">Act or rule</p><p class="dd">' + esc(i.s) + '</p></div>';
+        h += '<div><p class="dt">Government fee</p><p class="dd" style="font-variant-numeric:tabular-nums">' + esc(i.f) + '</p></div>';
+        h += '<div><p class="dt">Statutory timeline</p><p class="dd">' + esc(i.t) + '</p></div>';
+        h += '<div><p class="dt">Validity</p><p class="dd">' + esc(i.v) + '</p></div>';
+        h += '<div><p class="dt">Renewal window</p><p class="dd">' + esc(i.r) + '</p></div>';
+        h += '</div><div style="margin-top:var(--space-4)"><p class="dt" style="margin-bottom:5px">Documents required</p><ul class="docs">';
+        i.d.forEach(function(doc){ h += '<li>' + esc(doc) + '</li>'; });
+        h += '</ul></div><div class="row" style="align-items:center;margin-top:var(--space-4)">';
+        h += '<a class="btn btn-secondary" href="#sources" style="font-size:13px;padding:7px 13px">' + ICON_EXT + ' Source: ' + esc(i.src) + '</a>';
+        if (i.nonStat) h += '<span style="font-size:12px;color:var(--warn)">Private licence, not a statutory permission.</span>';
+        h += '</div></div>';
+      }
+      h += '</div>';
+    });
+    h += '</section>';
+  });
+
+  /* Contact form — the list above is NEVER gated behind it. */
+  h += '<div style="padding:clamp(22px,4vw,40px) clamp(16px,3vw,28px);display:grid;gap:var(--space-8);grid-template-columns:repeat(auto-fit,minmax(290px,1fr))">';
+  h += '<div><h4 style="font-size:22px;margin-bottom:var(--space-2)">Want this as a PDF, with a fee estimate?</h4>';
+  h += '<p class="body-dim" style="font-size:15px;margin-bottom:var(--space-3);max-width:46ch">The list above is yours either way — nothing is hidden behind this form. Give us your details only if you want the PDF emailed and a priced plan for your outlet.</p>';
+  h += '<p class="muted" style="font-size:13px">Typical reply time is two working hours, on WhatsApp.</p></div>';
+
+  if (st.submitted) {
+    h += '<div class="blueprint card-pad" style="border-color:var(--ok);background:var(--ok-bg)">';
+    h += '<h4 style="font-size:21px;color:var(--ok);margin-bottom:var(--space-2)">We will WhatsApp you within 2 working hours.</h4>';
+    h += '<p style="font-size:14px;color:var(--ok);margin-bottom:var(--space-4)">Your licence list and fee estimate are on the way to the email you gave us. If you would rather not wait, start the conversation now.</p>';
+    h += '<a class="btn" data-wa href="#" style="background:var(--ok);color:var(--color-bg);border-color:var(--ok);padding:11px 18px">' + ICON_WA + ' Open WhatsApp</a></div>';
+  } else {
+    h += '<form class="blueprint card-pad" id="leadForm" style="display:grid;gap:var(--space-3)" novalidate>';
+    h += '<div class="field"><label for="lName">Your name</label><input class="input" id="lName" autocomplete="name" value="' + esc(st.lead.name) + '"></div>';
+    h += '<div class="field"><label for="lPhone">Mobile number</label><input class="input" id="lPhone" inputmode="tel" placeholder="10 digits" autocomplete="tel" value="' + esc(st.lead.phone) + '"></div>';
+    h += '<div class="field"><label for="lEmail">Email</label><input class="input" id="lEmail" inputmode="email" autocomplete="email" value="' + esc(st.lead.email) + '"></div>';
+    h += '<label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5;cursor:pointer">';
+    h += '<input type="checkbox" id="lConsent" style="width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--color-accent)"' + (st.consent?" checked":"") + '>';
+    h += '<span>I agree that LicenceStack may contact me on WhatsApp, phone and email about my licence requirements and quote, and may store the details I have entered for that purpose. See the <a href="#privacy">privacy policy</a>.</span></label>';
+    if (st.err) h += '<p role="alert" style="font-size:13px;color:var(--bad)">' + esc(st.err) + '</p>';
+    h += '<button type="submit" class="btn btn-primary btn-block blueprint" style="padding:12px 18px;font-size:15px;margin-top:var(--space-1)">Email me the PDF and a fee estimate</button>';
+    h += '</form>';
+  }
+  h += '</div>';
+
+  box.innerHTML = h;
+  refreshWa("Hi LicenceStack — I ran the Licence Finder for my " + d.type.toLowerCase() + " in " + d.city + " (" + items.length + " licences). Please send the fee estimate.");
+
+  document.getElementById("againBtn").addEventListener("click", function(){
+    st.done = false; st.step = 0; st.open = {}; st.allOpen = false; render();
+    document.getElementById("finder").scrollIntoView({block:"start"});
+  });
+  document.getElementById("allBtn").addEventListener("click", function(){
+    st.allOpen = !st.allOpen; st.open = {};
+    if (st.allOpen) results().forEach(function(i){ st.open[i.n] = true; });
+    render();
+  });
+  var licBtns = box.querySelectorAll(".lic-btn");
+  for (var i=0;i<licBtns.length;i++) licBtns[i].addEventListener("click", function(){
+    var k = this.getAttribute("data-lic");
+    st.open[k] = !st.open[k];
+    render();
+    var again = box.querySelector('[data-lic="' + k.replace(/"/g,'\\"') + '"]');
+    if (again) again.focus({preventScroll:true});
+  });
+
+  var form = document.getElementById("leadForm");
+  if (form) {
+    ["lName","lPhone","lEmail"].forEach(function(id){
+      document.getElementById(id).addEventListener("input", function(){
+        st.lead[id === "lName" ? "name" : id === "lPhone" ? "phone" : "email"] = this.value;
+      });
+    });
+    document.getElementById("lConsent").addEventListener("change", function(){ st.consent = this.checked; });
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      var l = st.lead;
+      if (!l.name.trim()) st.err = "Please tell us your name.";
+      else if (l.phone.replace(/\D/g,"").length < 10) st.err = "Please enter a 10-digit mobile number.";
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(l.email)) st.err = "Please enter an email we can send the PDF to.";
+      else if (!st.consent) st.err = "Please tick the consent box so we may contact you.";
+      else { st.err = ""; st.submitted = true; }
+      /* No backend in this build: on success the submission is held client-side.
+         Wire this to your CRM or form endpoint before launch. */
+      render();
+    });
+  }
+}
+
+function render(){ st.done ? renderResults() : renderStep(); }
+render();
+
+/* ── keyboard: 1–9 pick an option, Enter advances ────────────────────────── */
+document.addEventListener("keydown", function(e){
+  if (st.done) return;
+  var inBox = box.contains(document.activeElement) || document.activeElement === document.body;
+  if (!inBox) return;
+  var q = QS[st.step];
+  if (e.key === "Enter" && document.activeElement !== document.getElementById("nextBtn")) {
+    if (document.activeElement && document.activeElement.tagName === "BUTTON") return;
+    e.preventDefault(); st.touched = true; advance(); return;
+  }
+  if (q.options && /^[1-9]$/.test(e.key)) {
+    var opt = q.options[Number(e.key)-1];
+    if (opt) { e.preventDefault(); st.answers[q.id] = opt; st.touched = true; advance(); }
+  }
+});
+
+/* ── estate table (for chains) ───────────────────────────────────────────── */
+(function(){
+  function pill(v){
+    if (v === "Lapsed" || v.indexOf("Overdue") === 0) return ["rgba(240,163,161,.18)","#f0a3a1"];
+    if (v === "n/a") return ["rgba(255,255,255,.08)","#a8c6e2"];
+    if (/days/.test(v)) return ["rgba(240,196,122,.18)","#f0c47a"];
+    return ["rgba(143,211,174,.16)","#8fd3ae"];
+  }
+  var h = "";
+  ESTATE.forEach(function(r){
+    h += "<tr><td style=\"white-space:nowrap\">" + esc(r.name) + "</td>";
+    ["a","b","c","d"].forEach(function(k){
+      var p = pill(r[k]);
+      h += '<td><span class="pill" style="background:' + p[0] + ';color:' + p[1] + '">' + esc(r[k]) + '</span></td>';
+    });
+    h += '<td style="font-variant-numeric:tabular-nums;white-space:nowrap">' + esc(r.next) + '</td></tr>';
+  });
+  document.getElementById("estateRows").innerHTML = h;
+})();
+
+/* ── header/footer phone number from the constant above ──────────────────── */
+(function(){
+  var tels = document.querySelectorAll('a[href^="tel:"]');
+  for (var i=0;i<tels.length;i++){
+    tels[i].href = "tel:+" + WA_NUMBER;
+    var t = tels[i].lastChild;
+    if (t && t.nodeType === 3) t.nodeValue = " " + PHONE_DISPLAY;
+    else if (tels[i].children.length === 0) tels[i].textContent = PHONE_DISPLAY;
+  }
+})();
+})();
+</script>
+</body>
+</html>
