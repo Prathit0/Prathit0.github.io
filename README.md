@@ -46,6 +46,56 @@ verified across all 1,439 words in the dictionary.
 
 ---
 
+## Proper nouns: 490 brands, places and people
+
+Rule engines fail hardest on names, because famous names are usually not
+English words at all — they are German, French, Italian, Japanese, Korean or
+Swedish, and they keep their original pronunciation. Left to spelling rules,
+`Peugeot` becomes "PEH-uh-jet" and `Renault` becomes "REN-ult".
+
+So every proper noun is curated: IPA, the source language, and — for the 124
+that are widely said wrong — the specific mistake and why the correct form is
+what it is.
+
+| name | rules produce | correct | why |
+|---|---|---|---|
+| Peugeot | ˈpɛ.ə.ˌdʒɛ.ət | pu.ˈʒoʊ | French `-geot` is /ʒoʊ/ |
+| Renault | ˈrɛ.nəlt | rə.ˈnoʊ | French final `-lt` is silent |
+| Lamborghini | ləm.ˈbɔr.ɡɪ.naɪ | ˌlɑm.bɔr.ˈɡi.ni | Italian `gh` is a hard /ɡ/ |
+| Chevrolet | ˈtʃɛv.rə.lət | ˌʃɛv.rə.ˈleɪ | French: `ch` = /ʃ/, silent `-t` |
+| Audi | ˈɔ.daɪ | ˈaʊ.di | German `au` is /aʊ/ |
+
+Accents and punctuation are folded on input, so `Hermès`, `jalapeño`,
+`Škoda`, `L'Oréal`, `Moët`, `Häagen-Dazs` and `Dolce & Gabbana` all resolve —
+and multi-word names are matched whole before any splitting, so
+`Louis Vuitton` is not pronounced word by word.
+
+Browse them under **Practise → Brands & names**, by category or by the
+"said wrong" list.
+
+## Similar-word search that works on sound, not just spelling
+
+A plain edit-distance search only catches typos where the *letters* are close.
+It misses the commonest learner error: spelling a word the way it sounds.
+`krwasont` shares no trigram at all with `croissant`.
+
+So the index holds two keys per word — the spelling **and** the phoneme string
+produced by the same G2P engine that drives the app — and queries are matched
+against both, with a first-phoneme anchor to separate real corrections from
+coincidental overlap. It also reports *why* something matched.
+
+```
+targert        → target          (starts the same way)
+recieve        → receive         (spelled almost the same)
+krwasont       → croissant       (sounds almost the same)
+accomodation   → accommodation   (sounds exactly the same)
+chevrolay      → chevrolet       (starts the same way)
+volkswagon     → volkswagen      (starts the same way)
+```
+
+2,415 words indexed in ~55 ms; a query takes ~3 ms. The same index powers
+homophone detection ("see" ↔ "sea") and the type-ahead.
+
 ## Features
 
 **Word card**
@@ -89,7 +139,10 @@ streak, and a spaced-repetition queue seeded automatically from words you got wr
   rhythm-only feedback, measured from your audio.
 - Words tagged **rule-derived** were worked out from spelling. English orthography is
   irregular enough that unusual proper nouns can still be wrong; words tagged **verified**
-  come from the lexicon.
+  come from the lexicon or the curated name list.
+- Some brand names genuinely have more than one accepted pronunciation (adidas, Nissan,
+  Toblerone, van Gogh). Those are shown as alternatives rather than one being declared
+  correct.
 - Devanagari is an approximation by nature. `/θ/ ð/ v/ w/` have no Hindi equivalent, so
   they are written with a nukta and flagged rather than silently mapped to the wrong sound.
 - The default model accent is **American**, not Indian. An `en-IN` voice reproduces the
@@ -106,6 +159,8 @@ app/
   lib/
     phonemes.js            all 40 sounds: articulation, traps, minimal pairs
     lexicon.js             IPA for irregular & high-frequency words, heteronyms
+    names.js               490 brands/places/people: IPA, origin, common errors
+    fuzzy.js               phonetic + spelling similarity search
     g2p.js                 grapheme→phoneme, syllabification, stress, reduction
     devanagari.js          phoneme→Devanagari (correct script assembly)
     rules.js               the teaching content for the Learn hub

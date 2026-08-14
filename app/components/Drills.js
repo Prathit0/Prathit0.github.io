@@ -6,16 +6,18 @@ import { MINIMAL_PAIRS, TONGUE_TWISTERS, RHYTHM_SENTENCES, CHALLENGE_WORDS, dril
 import { speak } from '../lib/tts.js';
 import { getPhoneme } from '../lib/phonemes.js';
 import { pronounce } from '../lib/g2p.js';
+import NamesBrowser from './NamesBrowser.js';
 
 const MODES = [
+  { id: 'names', label: 'Brands & names', icon: '🏷️' },
   { id: 'pairs', label: 'Minimal pairs', icon: '👂' },
   { id: 'twisters', label: 'Tongue twisters', icon: '🌀' },
   { id: 'rhythm', label: 'Rhythm', icon: '🥁' },
   { id: 'hard', label: 'Hard words', icon: '🔥' },
 ];
 
-export default function Drills({ settings, weakPhonemes, onPickWord }) {
-  const [mode, setMode] = useState('pairs');
+export default function Drills({ settings, weakPhonemes, onPickWord, initialMode }) {
+  const [mode, setMode] = useState(initialMode || 'names');
   const [drill, setDrill] = useState(null);
 
   if (drill) {
@@ -40,6 +42,7 @@ export default function Drills({ settings, weakPhonemes, onPickWord }) {
         ))}
       </div>
 
+      {mode === 'names' && <NamesBrowser settings={settings} onPickWord={onPickWord} />}
       {mode === 'pairs' && <PairList weakPhonemes={weakPhonemes} settings={settings} onStart={setDrill} />}
       {mode === 'twisters' && <Twisters settings={settings} />}
       {mode === 'rhythm' && <Rhythm settings={settings} />}

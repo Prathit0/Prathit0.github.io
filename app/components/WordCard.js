@@ -10,6 +10,14 @@ const TYPE_COLORS = {
   brand: '#f4707f', movie: '#ff7ac8', cafe: '#ff9a52', place: '#38d6e0',
   person: '#7c8cff', unknown: '#7d7b93',
   conjunction: '#8b8798', preposition: '#8b8798', pronoun: '#8b8798',
+  car: '#f4707f', tech: '#38d6e0', fashion: '#ff7ac8', food: '#ff9a52',
+  dish: '#ffb057', sport: '#22c98f', media: '#a77cff',
+};
+
+const CAT_LABEL = {
+  car: 'car brand', tech: 'tech brand', fashion: 'fashion brand',
+  food: 'food brand', dish: 'food & drink', place: 'place',
+  person: 'person', sport: 'sport', media: 'film & music',
 };
 
 export default function WordCard({ result, settings, isFav, onToggleFav, onPractise, onSearch }) {
@@ -41,7 +49,8 @@ export default function WordCard({ result, settings, isFav, onToggleFav, onPract
               {word}
             </h1>
             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 8 }}>
-              <Tag color={typeColor}>{result.type === 'unknown' ? 'word' : result.type}</Tag>
+              <Tag color={typeColor}>{CAT_LABEL[result.type] || (result.type === 'unknown' ? 'word' : result.type)}</Tag>
+              {result.origin && <Tag color={C.accentText}>🌐 {result.origin}</Tag>}
               {result.pronConfidence === 'verified'
                 ? <Tag color={C.good}>✓ verified</Tag>
                 : <Tag color={C.dim}>≈ rule-derived</Tag>}
@@ -90,6 +99,61 @@ export default function WordCard({ result, settings, isFav, onToggleFav, onPract
           Model accent: <strong style={{ color: C.dim }}>{accent}</strong>. Change it in Settings.
         </p>
       </Card>
+
+      {/* ── Commonly said wrong ──────────────────────────── */}
+      {result.commonError && (
+        <Card style={{ padding: 0, overflow: 'hidden', border: `1px solid ${C.warn}44` }}>
+          <div style={{ padding: '13px 20px', background: C.warnSoft, display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span style={{ fontSize: 16 }}>⚠️</span>
+            <span style={{ fontSize: 13.5, fontWeight: 700, color: C.warn }}>
+              Most people say this wrong
+            </span>
+          </div>
+          <div style={{ padding: 20 }}>
+            <div style={{ display: 'flex', gap: 12, marginBottom: 14, flexWrap: 'wrap' }}>
+              <div style={{ flex: '1 1 130px', padding: '11px 13px', borderRadius: 10, background: C.badSoft, border: `1px solid ${C.bad}33` }}>
+                <div style={{ fontSize: 10, fontWeight: 700, color: C.bad, textTransform: 'uppercase', letterSpacing: '.7px', marginBottom: 5 }}>
+                  ✗ Common mistake
+                </div>
+                <div style={{ fontSize: 13.5, lineHeight: 1.5 }}>{result.commonError.common}</div>
+              </div>
+              <div style={{ flex: '1 1 130px', padding: '11px 13px', borderRadius: 10, background: C.goodSoft, border: `1px solid ${C.good}33` }}>
+                <div style={{ fontSize: 10, fontWeight: 700, color: C.good, textTransform: 'uppercase', letterSpacing: '.7px', marginBottom: 5 }}>
+                  ✓ Correct
+                </div>
+                <button className="uh-btn" onClick={() => say(0.7)} style={{
+                  background: 'none', border: 'none', padding: 0, cursor: 'pointer',
+                  color: C.text, fontSize: 13.5, fontWeight: 650, display: 'flex',
+                  alignItems: 'center', gap: 6, fontFamily: 'inherit',
+                }}>
+                  <Icon.Play s={12} /> {result.howTo.beat.split('-').map((b, i) =>
+                    <span key={i} style={{ color: b === 'DA' ? C.good : C.dim }}>{b}{i < pron.syllables.length - 1 ? '-' : ''}</span>
+                  )}
+                </button>
+              </div>
+            </div>
+            <p style={{ fontSize: 13.5, lineHeight: 1.6, color: C.dim }}>{result.commonError.fix}</p>
+          </div>
+        </Card>
+      )}
+
+      {/* ── Accepted alternatives ────────────────────────── */}
+      {result.alternates?.length > 0 && (
+        <Card style={{ padding: 18 }}>
+          <h3 style={{ fontSize: 14, fontWeight: 700, marginBottom: 4 }}>Also accepted</h3>
+          <p style={{ fontSize: 12.5, color: C.dim, marginBottom: 11 }}>
+            More than one pronunciation is in genuine use.
+          </p>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            {result.alternates.map((a, i) => (
+              <div key={i} style={{ padding: '10px 12px', borderRadius: 10, background: C.surface, border: `1px solid ${C.border}` }}>
+                <code style={{ fontSize: 14.5, color: C.ipa, fontFamily: 'ui-monospace, monospace' }}>/{a.ipa}/</code>
+                <div style={{ fontSize: 12.5, color: C.dim, marginTop: 4, lineHeight: 1.5 }}>{a.label}</div>
+              </div>
+            ))}
+          </div>
+        </Card>
+      )}
 
       {/* ── Say it like this ─────────────────────────────── */}
       <Card style={{ padding: 20 }}>
@@ -334,6 +398,46 @@ export default function WordCard({ result, settings, isFav, onToggleFav, onPract
           </div>
         )}
       </Card>
+
+      {/* ── Homophones ───────────────────────────────────── */}
+      {result.homophones?.length > 0 && (
+        <Card style={{ padding: 18, borderLeft: `3px solid ${C.ipa}` }}>
+          <h3 style={{ fontSize: 14, fontWeight: 700, marginBottom: 4 }}>Sounds identical to</h3>
+          <p style={{ fontSize: 12.5, color: C.dim, marginBottom: 11, lineHeight: 1.5 }}>
+            Same sound, different spelling and meaning. Only the sentence tells them apart.
+          </p>
+          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+            {result.homophones.map(h => (
+              <Btn key={h.word} kind="plain" onClick={() => onSearch?.(h.word)}>{h.word}</Btn>
+            ))}
+          </div>
+        </Card>
+      )}
+
+      {/* ── Related words ────────────────────────────────── */}
+      {result.related?.length > 0 && (
+        <Card style={{ padding: 18 }}>
+          <h3 style={{ fontSize: 14, fontWeight: 700, marginBottom: 4 }}>Words close to this one</h3>
+          <p style={{ fontSize: 12.5, color: C.dim, marginBottom: 11, lineHeight: 1.5 }}>
+            Practising near-neighbours is the fastest way to sharpen a sound.
+          </p>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
+            {result.related.slice(0, 5).map(s => (
+              <button key={s.key} className="uh-btn" onClick={() => onSearch?.(s.word)}
+                style={{
+                  display: 'flex', alignItems: 'center', gap: 10, padding: '9px 12px',
+                  borderRadius: 9, background: C.surface, border: `1px solid ${C.border}`,
+                  cursor: 'pointer', textAlign: 'left', color: 'inherit', width: '100%',
+                }}>
+                <span style={{ fontSize: 13.5, fontWeight: 600, flex: 1, minWidth: 0 }}>{s.word}</span>
+                <Tag color={s.reason === 'identical-sound' ? C.ipa : s.reason === 'sound' ? C.accentText : C.muted}>
+                  {s.detail}
+                </Tag>
+              </button>
+            ))}
+          </div>
+        </Card>
+      )}
     </div>
   );
 }

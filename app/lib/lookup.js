@@ -10,62 +10,24 @@
 // still gets full IPA, syllables, stress and Devanagari from the rules.
 // ─────────────────────────────────────────────────────────────
 
-import { pronounce } from './g2p.js';
+import { pronounce, foldWord } from './g2p.js';
 import { toDevanagari } from './devanagari.js';
 import { DICTIONARY, KNOWN_NAMES } from './dictionary.js';
+import { NAMES } from './names.js';
 import { getPhoneme, PRIORITY_SOUNDS } from './phonemes.js';
 import { HETERONYMS } from './lexicon.js';
+import { findSimilar, spellCheck, homophonesOf, searchPrefix as fuzzyPrefix, buildIndex } from './fuzzy.js';
 
 const apiCache = new Map();
 
-/** Levenshtein distance, for "did you mean?" */
-function levenshtein(a, b) {
-  const m = a.length, n = b.length;
-  if (!m) return n;
-  if (!n) return m;
-  let prev = Array.from({ length: n + 1 }, (_, j) => j);
-  let cur = new Array(n + 1);
-  for (let i = 1; i <= m; i++) {
-    cur[0] = i;
-    for (let j = 1; j <= n; j++) {
-      cur[j] = a[i - 1] === b[j - 1]
-        ? prev[j - 1]
-        : 1 + Math.min(prev[j], cur[j - 1], prev[j - 1]);
-    }
-    [prev, cur] = [cur, prev];
-  }
-  return prev[n];
+export { buildIndex };
+
+/** Ranked "did you mean?" candidates, with the reason each one matched. */
+export function findSuggestions(query, maxResults = 5) {
+  return findSimilar(query, { limit: maxResults });
 }
 
-let allWordsCache = null;
-function allWords() {
-  if (!allWordsCache) allWordsCache = [...Object.keys(DICTIONARY), ...Object.keys(KNOWN_NAMES)];
-  return allWordsCache;
-}
-
-export function findSuggestions(query, maxResults = 4) {
-  const q = query.toLowerCase().trim();
-  if (!q) return [];
-  const maxDist = q.length <= 4 ? 1 : q.length <= 7 ? 2 : 3;
-  const scored = [];
-  for (const w of allWords()) {
-    if (Math.abs(w.length - q.length) > maxDist) continue;
-    const d = levenshtein(q, w);
-    if (d > 0 && d <= maxDist) scored.push({ w, d });
-  }
-  return scored.sort((a, b) => a.d - b.d || a.w.length - b.w.length)
-    .slice(0, maxResults).map(x => x.w);
-}
-
-export function searchPrefix(query, limit = 8) {
-  const q = query.toLowerCase().trim();
-  if (q.length < 2) return [];
-  const out = [];
-  for (const w of allWords()) {
-    if (w.startsWith(q) && w !== q) { out.push(w); if (out.length >= limit) break; }
-  }
-  return out;
-}
+export const searchPrefix = fuzzyPrefix;
 
 // ── The coaching layer ───────────────────────────────────────
 
@@ -205,17 +167,42 @@ export async function lookup(query, { online = true } = {}) {
 export function lookupOffline(query) {
   const raw = String(query || '').trim();
   if (!raw) return null;
-  const key = raw.toLowerCase();
+  const key = foldWord(raw);
 
   const pron = pronounce(raw);
   if (!pron) return null;
 
   const deva = toDevanagari(pron);
+
+  // Proper nouns carry origin and common-error data the dictionary does not.
+  const nameKey = NAMES[key] ? key : NAMES[key.replace(/\s+/g, '')] ? key.replace(/\s+/g, '') : null;
+  const name = nameKey ? NAMES[nameKey] : null;
   const dict = DICTIONARY[key] || KNOWN_NAMES[key] || null;
+
+  // "Did you mean?" — always computed, so a plausible typo is caught even
+  // when the rule engine happily produced a pronunciation for the misspelling.
+  const similar = findSimilar(raw, { limit: 5 });
+  const check = spellCheck(raw, similar);
 
   return {
     word: raw,
     key,
+    // ── Proper-noun data ──
+    isName: !!name,
+    origin: name?.origin || null,
+    category: name?.cat || null,
+    commonError: name?.error || null,
+    alternates: name?.alt || null,
+    // ── Similar words ──
+    // `similar` is the full ranked list, used for the "did you mean?" path.
+    // `related` is the tighter set worth showing as practice neighbours — a
+    // weak match is noise on a word the user spelled correctly.
+    similar,
+    related: similar.filter(s => s.score >= 0.7 || s.reason === 'identical-sound' || s.reason === 'sound'),
+    likelyTypo: check.likelyTypo,
+    suggestedCorrection: check.best,
+    isKnownWord: !!check.known,
+    homophones: homophonesOf(raw),
     // ── Pronunciation (always offline, always available) ──
     pron,
     ipa: pron.ipa,
@@ -227,20 +214,18 @@ export function lookupOffline(query) {
     devanagariSyllables: deva.spaced,
     devanagariWarnings: deva.warnings,
     // How confident are we in this pronunciation?
-    pronConfidence: pron.source === 'lexicon' ? 'verified'
-      : pron.source === 'lexicon+rule' ? 'verified'
-      : 'derived',
+    pronConfidence: ['lexicon', 'names', 'lexicon+rule'].includes(pron.source) ? 'verified' : 'derived',
     pronSource: pron.source,
     // ── Coaching ──
     coaching: coachingFor(pron),
     howTo: howToSay(pron, deva),
     heteronyms: HETERONYMS[key] || null,
     // ── Meaning (offline where we have it) ──
-    meaning: dict?.meaning || null,
+    meaning: name?.gloss || dict?.meaning || null,
     hindi: dict?.hindi || null,
-    type: dict?.type || 'unknown',
+    type: name?.cat || dict?.type || 'unknown',
     legacyHindiPron: dict?.hindiPron || null,
-    meaningSource: dict ? 'offline' : null,
+    meaningSource: (name || dict) ? 'offline' : null,
   };
 }
 

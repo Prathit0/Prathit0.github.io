@@ -14,6 +14,36 @@
 // ─────────────────────────────────────────────────────────────
 
 import { LEXICON, HETERONYMS } from './lexicon.js';
+import { NAME_IPA } from './names.js';
+
+/**
+ * Fold accents and typographic punctuation so users can type names the easy
+ * way: "Hermès" → hermes, "jalapeño" → jalapeno, "Škoda" → skoda,
+ * "L'Oréal" → loreal, "Moët" → moet.
+ */
+export function foldWord(s) {
+  return String(s || '')
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')   // strip combining accents
+    .replace(/[ØøŁł]/g, m => ({ 'Ø': 'O', 'ø': 'o', 'Ł': 'L', 'ł': 'l' }[m]))
+    .replace(/[Ææ]/g, 'ae').replace(/[Œœ]/g, 'oe').replace(/[ß]/g, 'ss')
+    .toLowerCase()
+    .replace(/['’`]/g, '')             // L'Oréal → loreal, McDonald's → mcdonalds
+    .replace(/[&]/g, ' ')              // Dolce & Gabbana → dolce gabbana
+    .replace(/[._,]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** Look a whole string up in the curated lexicons, trying spacing variants. */
+function lookupCurated(key) {
+  const variants = [key, key.replace(/[\s-]+/g, ''), key.replace(/[\s-]+/g, ' '), key.replace(/-/g, ' ')];
+  for (const v of variants) {
+    if (LEXICON[v]) return { ipa: LEXICON[v], from: 'lexicon' };
+    if (NAME_IPA[v]) return { ipa: NAME_IPA[v], from: 'names' };
+  }
+  return null;
+}
 
 // ── IPA parsing ──────────────────────────────────────────────
 const MULTI_CHAR = ['tʃ', 'dʒ', 'eɪ', 'aɪ', 'aʊ', 'ɔɪ', 'oʊ', 'ɪə', 'eə', 'ʊə', 'əʊ'];
@@ -127,6 +157,7 @@ const RAW_RULES = [
   // ══ CONSONANT DIGRAPHS & CLUSTERS ══
   ['tch', '', '', ['tʃ']],
   ['dge', '', '', ['dʒ']],
+  ['cch', '', '', ['k']],                     // gnocchi, macchiato, zucchini
   ['sch', '', '^', ['s', 'k']],
   ['sch', '', '', ['ʃ']],
   ['ch', '', '', ['tʃ']],
@@ -633,30 +664,36 @@ function stripIsSafe(word, suffix, stem) {
  * @returns {{ syllables, phonemes, ipa, source, stressIndex }}
  */
 export function pronounce(rawWord) {
-  const word = String(rawWord || '').toLowerCase().trim().replace(/[^a-z'’\- ]/g, '');
+  const folded = foldWord(rawWord);
+  const word = folded.replace(/[^a-z\- ]/g, '').replace(/\s+/g, ' ').trim();
   if (!word) return null;
 
-  // Multi-word input: pronounce each word and join.
+  // 1. Whole-string lookup FIRST, before any multi-word splitting — otherwise
+  //    "louis vuitton" and "mercedes-benz" would be split and mangled.
+  const curated = lookupCurated(word);
+  if (curated) {
+    return finish(parseLexEntry(curated.ipa), curated.from === 'names' ? 'names' : 'lexicon', word);
+  }
+
+  // 2. Multi-word input with no curated entry: pronounce each word and join.
   if (/[\s\-]/.test(word)) {
     const parts = word.split(/[\s\-]+/).filter(Boolean);
     const all = parts.map(p => pronounce(p)).filter(Boolean);
     if (!all.length) return null;
     return {
+      word,
       syllables: all.flatMap(r => r.syllables),
       phonemes: all.flatMap(r => r.phonemes),
       ipa: all.map(r => r.ipa).join(' '),
+      ipaFlat: all.map(r => r.ipaFlat).join(' '),
+      stressIndex: all[0]?.stressIndex ?? 0,
       words: all,
-      source: all.every(r => r.source === 'lexicon') ? 'lexicon' : 'mixed',
+      source: all.every(r => r.source === 'lexicon' || r.source === 'names') ? 'lexicon' : 'mixed',
       multiword: true,
     };
   }
 
-  const clean = word.replace(/['’]/g, '');
-
-  // 1. Exact lexicon hit.
-  if (LEXICON[clean]) {
-    return finish(parseLexEntry(LEXICON[clean]), 'lexicon', clean);
-  }
+  const clean = word;
 
   // 2. Strip an inflectional suffix and pronounce the stem.
   //    The lexicon is tried first for every candidate stem; only if none hit

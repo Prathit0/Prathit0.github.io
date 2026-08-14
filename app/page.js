@@ -8,7 +8,7 @@ import Learn from './components/Learn.js';
 import Drills from './components/Drills.js';
 import ProgressView from './components/Progress.js';
 
-import { lookupOffline, lookup, findSuggestions, searchPrefix } from './lib/lookup.js';
+import { lookupOffline, lookup, findSuggestions, searchPrefix, buildIndex } from './lib/lookup.js';
 import { CHALLENGE_WORDS } from './lib/drills.js';
 import { CRITICAL_RULES } from './lib/rules.js';
 import { speak, onVoicesReady } from './lib/tts.js';
@@ -18,6 +18,12 @@ import {
   addAttempt, recordPhonemeOutcomes, getWeakPhonemes, scheduleReview, getDueReviews,
   recordPractice, loadProgress, exportAll, importAll, clearEverything,
 } from './lib/storage.js';
+
+// A rotating sample of the "most people say this wrong" set for the home screen.
+const MISPRONOUNCED_PICKS = [
+  'Porsche', 'Nike', 'Hermès', 'Peugeot', 'Lamborghini', 'Nutella',
+  'Nestlé', 'Volkswagen', 'Versace', 'Moët', 'Adobe', 'Nvidia',
+];
 
 const TABS = [
   { id: 'word', label: 'Word', icon: Icon.Search },
@@ -55,6 +61,13 @@ export default function App() {
     getFavorites().then(setFavorites).catch(() => {});
     getWeakPhonemes().then(w => setWeakPhonemes(w.map(x => x.phoneme))).catch(() => {});
     getDueReviews(99).then(d => setDueCount(d.length)).catch(() => {});
+
+    // Warm the fuzzy-search index while the browser is idle. It runs the G2P
+    // engine over ~2,400 words to build the phonetic index, so doing it here
+    // keeps the first search instant.
+    const warm = () => { try { buildIndex(); } catch {} };
+    if (typeof requestIdleCallback === 'function') requestIdleCallback(warm, { timeout: 2500 });
+    else setTimeout(warm, 800);
   }, []);
 
   const showToast = useCallback((msg) => {
@@ -76,7 +89,7 @@ export default function App() {
     const offline = lookupOffline(q);
     if (!offline) { setLoading(false); showToast('Could not read that word'); return; }
     setResult(offline);
-    setSuggestions(offline.meaning ? [] : findSuggestions(q));
+    setSuggestions(offline.similar || []);
 
     isFavorite(q.toLowerCase()).then(setIsFav).catch(() => setIsFav(false));
 
@@ -202,9 +215,11 @@ export default function App() {
 
               {typeahead.length > 0 && (
                 <div className="uh-typeahead">
-                  {typeahead.map(w => (
-                    <button key={w} className="uh-btn uh-ta-item" onClick={() => runSearch(w)}>
-                      <Icon.Search s={13} /> {w}
+                  {typeahead.map(t => (
+                    <button key={t.word} className="uh-btn uh-ta-item" onClick={() => runSearch(t.word)}>
+                      <Icon.Search s={13} />
+                      <span style={{ flex: 1, minWidth: 0 }}>{t.word}</span>
+                      {t.kind === 'name' && <Tag color={C.accentText}>name</Tag>}
                     </button>
                   ))}
                 </div>
@@ -315,19 +330,36 @@ function WordTab({
           </div>
         )}
 
+        {/* Spelling correction, shown BEFORE the card — the pronunciation of a
+            misspelling is real but almost never what the user wanted. */}
+        {result.likelyTypo && result.suggestedCorrection && (
+          <Card style={{ padding: 16, border: `1px solid ${C.warn}55`, background: C.warnSoft }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 9 }}>
+              <span style={{ fontSize: 15 }}>✎</span>
+              <span style={{ fontSize: 13, fontWeight: 700, color: C.warn }}>
+                Did you mean <strong style={{ color: C.text }}>{result.suggestedCorrection.word}</strong>?
+              </span>
+            </div>
+            <p style={{ fontSize: 12.5, color: C.dim, lineHeight: 1.55, marginBottom: 11 }}>
+              "{result.word}" is not a word we know — it {result.suggestedCorrection.detail} as
+              {' '}"{result.suggestedCorrection.word}". The pronunciation below is what "{result.word}"
+              {' '}would sound like if it were a real English word.
+            </p>
+            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+              <Btn kind="primary" onClick={() => onSearch(result.suggestedCorrection.word)}>
+                Go to "{result.suggestedCorrection.word}"
+              </Btn>
+              {suggestions.slice(1, 4).map(s => (
+                <Btn key={s.key} kind="plain" onClick={() => onSearch(s.word)}>{s.word}</Btn>
+              ))}
+            </div>
+          </Card>
+        )}
+
         <WordCard
           result={result} settings={settings} isFav={isFav}
           onToggleFav={onToggleFav} onPractise={onPractise} onSearch={onSearch}
         />
-
-        {suggestions.length > 0 && (
-          <Card style={{ padding: 15 }}>
-            <div style={{ fontSize: 12, fontWeight: 700, color: C.warn, marginBottom: 8 }}>Did you mean?</div>
-            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-              {suggestions.map(s => <Btn key={s} kind="plain" onClick={() => onSearch(s)}>{s}</Btn>)}
-            </div>
-          </Card>
-        )}
 
         {history.length > 1 && (
           <Card style={{ padding: 16 }}>
@@ -374,6 +406,20 @@ function WordTab({
           <Btn onClick={() => onGoTab('practise')}><Icon.Target s={14} /> Practise sounds</Btn>
         </div>
       </Card>
+
+      <div>
+        <SectionTitle
+          sub="Brand names almost everyone gets wrong. Tap to hear the real one."
+          right={<Btn kind="plain" style={{ fontSize: 12, padding: '6px 11px' }} onClick={() => onGoTab('practise')}>See all</Btn>}
+        >
+          You&apos;re saying these wrong
+        </SectionTitle>
+        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+          {MISPRONOUNCED_PICKS.map(w => (
+            <Btn key={w} kind="plain" onClick={() => onSearch(w)}>{w}</Btn>
+          ))}
+        </div>
+      </div>
 
       <div>
         <SectionTitle sub="Words that trip up almost everyone. Tap one to start.">Try these</SectionTitle>
