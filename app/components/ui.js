@@ -57,6 +57,8 @@ export const Icon = {
   Refresh: (p) => <svg width={p?.s || 16} height={p?.s || 16} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8" /><path d="M21 3v5h-5" /></svg>,
   Info: (p) => <svg width={p?.s || 18} height={p?.s || 18} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 16v-4M12 8h.01" /></svg>,
   Spark: (p) => <svg width={p?.s || 16} height={p?.s || 16} fill="currentColor" viewBox="0 0 24 24"><path d="m12 2 2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z" /></svg>,
+  Game: (p) => <svg width={p?.s || 20} height={p?.s || 20} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01" /><rect x="2" y="6" width="20" height="12" rx="5" /></svg>,
+  HomeIcon: (p) => <svg width={p?.s || 20} height={p?.s || 20} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="M9 22V13h6v9" /></svg>,
 };
 
 export function Card({ children, style, onClick, hover }) {

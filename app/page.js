@@ -29,7 +29,7 @@ const TABS = [
   { id: 'word', label: 'Word', icon: Icon.Search },
   { id: 'check', label: 'Check', icon: Icon.Mic },
   { id: 'learn', label: 'Learn', icon: Icon.Book },
-  { id: 'practise', label: 'Practise', icon: Icon.Target },
+  { id: 'practise', label: 'Games', icon: Icon.Game },
   { id: 'progress', label: 'You', icon: Icon.Chart },
 ];
 
@@ -164,6 +164,19 @@ export default function App() {
   const goToWord = useCallback((w) => { runSearch(w); }, [runSearch]);
   const goToCheck = useCallback(() => { setTab('check'); window.scrollTo({ top: 0 }); }, []);
 
+  /** Home = the Word tab with the landing view, not the last search result. */
+  const goHome = useCallback(() => {
+    setTab('word');
+    setResult(null);
+    setQuery('');
+    setTypeahead([]);
+    setSuggestions([]);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  // Already home? Then the home button would do nothing — hide it.
+  const atHome = tab === 'word' && !result;
+
   return (
     <>
       {/* dangerouslySetInnerHTML, not {CSS}: as a text child React HTML-escapes
@@ -176,23 +189,41 @@ export default function App() {
 
           {/* ── Header ───────────────────────────────────── */}
           <header style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
-            <div style={{
-              width: 34, height: 34, borderRadius: 10, flexShrink: 0,
-              background: `linear-gradient(135deg, ${C.accent}, #9a7cff)`,
-              display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff',
-            }}><Icon.Volume s={17} /></div>
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <h1 style={{ fontSize: 16.5, fontWeight: 750, letterSpacing: '-.3px', lineHeight: 1.2 }}>
-                Ucharan Helper
-              </h1>
-              <p style={{ fontSize: 11, color: C.muted, lineHeight: 1.3 }}>English pronunciation trainer</p>
-            </div>
+            {/* The whole logo block is the home button. */}
+            <button className="uh-btn" onClick={goHome} title="Home"
+              style={{
+                display: 'flex', alignItems: 'center', gap: 10, flex: 1, minWidth: 0,
+                background: 'none', border: 'none', padding: 0, cursor: 'pointer',
+                color: 'inherit', textAlign: 'left', fontFamily: 'inherit',
+              }}>
+              <span style={{
+                width: 34, height: 34, borderRadius: 10, flexShrink: 0,
+                background: `linear-gradient(135deg, ${C.accent}, #9a7cff)`,
+                display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff',
+              }}><Icon.Volume s={17} /></span>
+              <span style={{ flex: 1, minWidth: 0 }}>
+                <span style={{ fontSize: 16.5, fontWeight: 750, letterSpacing: '-.3px', lineHeight: 1.2, display: 'block' }}>
+                  Ucharan Helper
+                </span>
+                <span style={{ fontSize: 11, color: C.muted, lineHeight: 1.3, display: 'block' }}>
+                  English pronunciation trainer
+                </span>
+              </span>
+            </button>
+
             {streak > 0 && (
               <span style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: 13, fontWeight: 700, color: C.warn }}>
                 <Icon.Flame s={14} /> {streak}
               </span>
             )}
-            <IconBtn size={34} onClick={() => setShowSettings(true)} title="Settings"><Icon.Gear s={17} /></IconBtn>
+            {atHome ? (
+              <IconBtn size={34} onClick={() => setShowSettings(true)} title="Settings"><Icon.Gear s={17} /></IconBtn>
+            ) : (
+              <>
+                <IconBtn size={34} onClick={goHome} title="Home"><Icon.HomeIcon s={17} /></IconBtn>
+                <IconBtn size={34} onClick={() => setShowSettings(true)} title="Settings"><Icon.Gear s={17} /></IconBtn>
+              </>
+            )}
           </header>
 
           {/* ── Search (always visible on the word tab) ───── */}

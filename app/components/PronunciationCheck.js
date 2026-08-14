@@ -8,16 +8,18 @@ import { listenOnce, buildReport, speechRecognitionSupported, phonemeOutcomes } 
 import { getPhoneme } from '../lib/phonemes.js';
 
 export default function PronunciationCheck({ result, settings, onResult, onPickWord }) {
-  const [state, setState] = useState('idle');   // idle | recording | analysing | done | error
+  const [state, setState] = useState('idle');   // idle | waiting | speaking | analysing | done | error
   const [report, setReport] = useState(null);
   const [level, setLevel] = useState(0);
   const [error, setError] = useState(null);
   const [playbackUrl, setPlaybackUrl] = useState(null);
+  const [partial, setPartial] = useState('');
 
   const recRef = useRef(null);
   const rafRef = useRef(null);
   const asrRef = useRef(null);
   const urlRef = useRef(null);
+  const stoppingRef = useRef(false);
 
   const asrOK = speechRecognitionSupported();
   const micOK = micSupported();
@@ -35,14 +37,20 @@ export default function PronunciationCheck({ result, settings, onResult, onPickW
   }, []);
 
   const stop = useCallback(async () => {
+    if (stoppingRef.current) return;
+    stoppingRef.current = true;
+
     cancelAnimationFrame(rafRef.current);
     setLevel(0);
     setState('analysing');
 
-    try { asrRef.current?.stop(); } catch {}
+    // Ask the recogniser to finalise, and stop the recorder, AT THE SAME TIME.
+    // Waiting for one before starting the other used to add hundreds of ms.
+    try { asrRef.current?.stop?.(); } catch {}
+    const audioPromise = recRef.current ? recRef.current.stop().catch(() => null) : Promise.resolve(null);
+    const asrPromise = asrRef.current?.promise ?? Promise.resolve([]);
 
-    let audio = null;
-    try { audio = await recRef.current?.stop(); } catch {}
+    const [audio, alternatives] = await Promise.all([audioPromise, asrPromise.catch(() => [])]);
     recRef.current = null;
 
     if (audio?.url) {
@@ -51,26 +59,26 @@ export default function PronunciationCheck({ result, settings, onResult, onPickW
       setPlaybackUrl(audio.url);
     }
 
-    // The recognition promise was started alongside the recorder.
-    let alternatives = [];
-    try { alternatives = (await asrRef.current?.promise) || []; } catch { alternatives = []; }
-
     const rep = buildReport({
       word: result.word,
       pron: result.pron,
-      alternatives,
+      alternatives: alternatives || [],
       samples: audio?.samples || null,
       sampleRate: audio?.sampleRate || 0,
     });
 
     setReport(rep);
     setState('done');
+    setPartial('');
     onResult?.(rep, phonemeOutcomes(rep, result.pron));
   }, [result, onResult]);
 
   const start = useCallback(async () => {
     setError(null);
     setReport(null);
+    setPartial('');
+    stoppingRef.current = false;
+
     try {
       const rec = await startRecording();
       recRef.current = rec;
@@ -80,23 +88,36 @@ export default function PronunciationCheck({ result, settings, onResult, onPickW
         const handle = {};
         handle.promise = listenOnce({
           accent: settings.accent,
-          timeoutMs: 9000,
-          onReady: (r) => { handle.stop = r.stop; },
+          timeoutMs: 7000,
+          onReady: (r) => { handle.stop = r.stop; handle.abort = r.abort; },
+          onPartial: (t) => setPartial(t),
         }).catch(() => []);
         asrRef.current = handle;
       } else {
         asrRef.current = { promise: Promise.resolve([]) };
       }
 
-      setState('recording');
+      setState('waiting');
+
+      // Voice-activity loop: end the take automatically once speech stops,
+      // so there is no second tap and no fixed wait.
+      const started = Date.now();
       const tick = () => {
+        if (!recRef.current) return;
         setLevel(rec.level());
+        const phase = rec.detect();
+
+        if (phase === 'speaking') setState('speaking');
+
+        const elapsed = Date.now() - started;
+        // Speech finished, or the take has run long, or nobody spoke at all.
+        if (phase === 'ended' || elapsed > 7000 || (!rec.hasSpeech() && elapsed > 4500)) {
+          stop();
+          return;
+        }
         rafRef.current = requestAnimationFrame(tick);
       };
-      tick();
-
-      // Hard cap so a forgotten recording does not run forever.
-      setTimeout(() => { if (recRef.current) stop(); }, 9000);
+      rafRef.current = requestAnimationFrame(tick);
     } catch (e) {
       setError(
         e?.name === 'NotAllowedError'
@@ -144,40 +165,69 @@ export default function PronunciationCheck({ result, settings, onResult, onPickW
 
       {/* ── Record ───────────────────────────────────────── */}
       <Card style={{ padding: 24, textAlign: 'center' }}>
-        <button
-          className="uh-btn"
-          onClick={state === 'recording' ? stop : start}
-          disabled={state === 'analysing'}
-          style={{
-            width: 92, height: 92, borderRadius: 46, border: 'none',
-            cursor: state === 'analysing' ? 'wait' : 'pointer',
-            background: state === 'recording'
-              ? `radial-gradient(circle, ${C.bad}, #c2404f)`
-              : `linear-gradient(135deg, ${C.accent}, #9a7cff)`,
-            color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center',
-            margin: '0 auto', position: 'relative',
-            boxShadow: state === 'recording'
-              ? `0 0 0 ${8 + level * 26}px rgba(244,112,127,${0.16 - level * 0.08})`
-              : `0 8px 30px rgba(124,108,247,.32)`,
-            transition: 'box-shadow .07s linear',
-          }}
-        >
-          {state === 'recording' ? <Icon.Stop s={30} />
-            : state === 'analysing' ? <span className="uh-spin" style={{ width: 26, height: 26, border: '3px solid rgba(255,255,255,.3)', borderTopColor: '#fff', borderRadius: '50%' }} />
-              : <Icon.Mic s={34} />}
-        </button>
+        {(() => {
+          const live = state === 'waiting' || state === 'speaking';
+          return (
+            <button
+              className="uh-btn"
+              onClick={live ? stop : start}
+              disabled={state === 'analysing'}
+              style={{
+                width: 92, height: 92, borderRadius: 46, border: 'none',
+                cursor: state === 'analysing' ? 'wait' : 'pointer',
+                background: state === 'speaking'
+                  ? `radial-gradient(circle, ${C.bad}, #c2404f)`
+                  : state === 'waiting'
+                    ? `radial-gradient(circle, ${C.good}, #14a374)`
+                    : `linear-gradient(135deg, ${C.accent}, #9a7cff)`,
+                color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center',
+                margin: '0 auto', position: 'relative',
+                boxShadow: live
+                  ? `0 0 0 ${8 + level * 26}px ${state === 'speaking' ? 'rgba(244,112,127,' : 'rgba(34,201,143,'}${(0.18 - level * 0.09).toFixed(3)})`
+                  : `0 8px 30px rgba(124,108,247,.32)`,
+                transition: 'box-shadow .07s linear, background .2s',
+              }}
+            >
+              {live ? <Icon.Stop s={30} />
+                : state === 'analysing' ? <span className="uh-spin" style={{ width: 26, height: 26, border: '3px solid rgba(255,255,255,.3)', borderTopColor: '#fff', borderRadius: '50%' }} />
+                  : <Icon.Mic s={34} />}
+            </button>
+          );
+        })()}
 
         <div style={{ marginTop: 14, fontSize: 14, fontWeight: 650 }}>
-          {state === 'recording' ? 'Listening… tap to stop'
-            : state === 'analysing' ? 'Analysing your recording…'
-              : report ? 'Tap to try again'
-                : 'Tap and say the word'}
+          {state === 'waiting' ? 'Listening — go ahead'
+            : state === 'speaking' ? 'Hearing you…'
+              : state === 'analysing' ? 'Scoring…'
+                : report ? 'Tap to try again'
+                  : 'Tap and say the word'}
         </div>
         <div style={{ fontSize: 12, color: C.muted, marginTop: 5, lineHeight: 1.5 }}>
-          {state === 'recording'
-            ? 'Speak the word clearly, once.'
-            : 'Say it once, at a natural volume, in a quiet room.'}
+          {state === 'waiting' ? 'Say the word once. It stops on its own when you finish.'
+            : state === 'speaking' ? 'Stops automatically when you stop talking.'
+              : state === 'analysing' ? ''
+                : 'Say it once, at a natural volume. No need to tap stop.'}
         </div>
+
+        {/* Live transcript — the single biggest thing that makes the check
+            feel responsive rather than like a black box. */}
+        {(partial || state === 'analysing') && (
+          <div style={{
+            marginTop: 13, padding: '10px 14px', borderRadius: 11,
+            background: C.surface, border: `1px solid ${C.border}`,
+            fontSize: 14, minHeight: 40, display: 'flex',
+            alignItems: 'center', justifyContent: 'center', gap: 8,
+          }}>
+            {partial ? (
+              <>
+                <span style={{ fontSize: 11, color: C.muted, textTransform: 'uppercase', letterSpacing: '.6px', fontWeight: 700 }}>heard</span>
+                <span style={{ fontWeight: 650 }}>{partial}</span>
+              </>
+            ) : (
+              <span style={{ fontSize: 12.5, color: C.muted }}>working it out…</span>
+            )}
+          </div>
+        )}
 
         {error && (
           <div style={{ marginTop: 14, padding: '10px 13px', borderRadius: 10, background: C.badSoft, border: `1px solid ${C.bad}44`, fontSize: 13, color: C.bad, lineHeight: 1.5 }}>

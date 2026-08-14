@@ -7,8 +7,10 @@ import { speak } from '../lib/tts.js';
 import { getPhoneme } from '../lib/phonemes.js';
 import { pronounce } from '../lib/g2p.js';
 import NamesBrowser from './NamesBrowser.js';
+import Games from './Games.js';
 
 const MODES = [
+  { id: 'games', label: 'Games', icon: '🎮' },
   { id: 'names', label: 'Brands & names', icon: '🏷️' },
   { id: 'pairs', label: 'Minimal pairs', icon: '👂' },
   { id: 'twisters', label: 'Tongue twisters', icon: '🌀' },
@@ -17,7 +19,7 @@ const MODES = [
 ];
 
 export default function Drills({ settings, weakPhonemes, onPickWord, initialMode }) {
-  const [mode, setMode] = useState(initialMode || 'names');
+  const [mode, setMode] = useState(initialMode || 'games');
   const [drill, setDrill] = useState(null);
 
   if (drill) {
@@ -27,9 +29,9 @@ export default function Drills({ settings, weakPhonemes, onPickWord, initialMode
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
       <div>
-        <h1 style={{ fontSize: 24, fontWeight: 750, letterSpacing: '-.4px' }}>Practice</h1>
+        <h1 style={{ fontSize: 24, fontWeight: 750, letterSpacing: '-.4px' }}>Games &amp; practice</h1>
         <p style={{ fontSize: 13, color: C.dim, marginTop: 4, lineHeight: 1.5 }}>
-          Targeted exercises. Start with the contrasts you keep getting wrong.
+          Play to build your ear, then drill the sounds you keep getting wrong.
         </p>
       </div>
 
@@ -42,6 +44,7 @@ export default function Drills({ settings, weakPhonemes, onPickWord, initialMode
         ))}
       </div>
 
+      {mode === 'games' && <Games settings={settings} onPickWord={onPickWord} />}
       {mode === 'names' && <NamesBrowser settings={settings} onPickWord={onPickWord} />}
       {mode === 'pairs' && <PairList weakPhonemes={weakPhonemes} settings={settings} onStart={setDrill} />}
       {mode === 'twisters' && <Twisters settings={settings} />}

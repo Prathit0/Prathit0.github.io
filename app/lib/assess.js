@@ -33,43 +33,78 @@ const ACCENT_LANG = { indian: 'en-IN', british: 'en-GB', american: 'en-US' };
 
 /**
  * Run one round of speech recognition.
- * Resolves with the list of alternatives (best first), or [] if nothing was heard.
+ *
+ * Built for LATENCY. Three things matter:
+ *  • interimResults is on, so the caller can show words as they are heard
+ *    instead of staring at a spinner.
+ *  • The moment a FINAL result arrives we resolve — we never wait for the
+ *    recogniser's own end-of-session event, which can lag by a second or more.
+ *  • If the session ends without a final result we fall back to the best
+ *    interim we saw, rather than throwing away a perfectly usable transcript
+ *    and reporting "no speech".
+ *
+ * @param onPartial called with the live transcript as it updates
+ * @returns alternatives (best first), or [] if genuinely nothing was heard
  */
-export function listenOnce({ accent = 'american', timeoutMs = 7000, onReady } = {}) {
+export function listenOnce({ accent = 'american', timeoutMs = 7000, onReady, onPartial } = {}) {
   return new Promise((resolve, reject) => {
     const Ctor = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!Ctor) return reject(new Error('unsupported'));
 
     const rec = new Ctor();
     rec.lang = ACCENT_LANG[accent] || 'en-US';
-    rec.interimResults = false;
+    rec.interimResults = true;
     rec.maxAlternatives = 5;
     rec.continuous = false;
 
     let settled = false;
-    const finish = (val) => { if (!settled) { settled = true; try { rec.stop(); } catch {} resolve(val); } };
+    let lastInterim = '';
 
-    const timer = setTimeout(() => finish([]), timeoutMs);
+    const finish = (val) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      try { rec.abort(); } catch {}     // abort, not stop — returns immediately
+      resolve(val);
+    };
+
+    const timer = setTimeout(() => {
+      finish(lastInterim ? [{ transcript: lastInterim, confidence: 0.4 }] : []);
+    }, timeoutMs);
 
     rec.onresult = (e) => {
-      clearTimeout(timer);
-      const res = e.results[0];
-      const alts = [];
-      for (let i = 0; i < res.length; i++) {
-        alts.push({ transcript: (res[i].transcript || '').trim(), confidence: res[i].confidence ?? 0 });
+      // Walk every result; take the first final one, else remember the interim.
+      for (let r = 0; r < e.results.length; r++) {
+        const res = e.results[r];
+        if (res.isFinal) {
+          const alts = [];
+          for (let i = 0; i < res.length; i++) {
+            const t = (res[i].transcript || '').trim();
+            if (t) alts.push({ transcript: t, confidence: res[i].confidence ?? 0 });
+          }
+          if (alts.length) return finish(alts);
+        } else {
+          const t = (res[0]?.transcript || '').trim();
+          if (t) { lastInterim = t; onPartial?.(t); }
+        }
       }
-      finish(alts);
     };
+
     rec.onerror = (e) => {
-      clearTimeout(timer);
-      if (e.error === 'no-speech' || e.error === 'aborted') return finish([]);
-      if (!settled) { settled = true; reject(new Error(e.error || 'recognition-failed')); }
+      if (e.error === 'no-speech' || e.error === 'aborted') {
+        return finish(lastInterim ? [{ transcript: lastInterim, confidence: 0.4 }] : []);
+      }
+      if (!settled) { settled = true; clearTimeout(timer); reject(new Error(e.error || 'recognition-failed')); }
     };
-    rec.onend = () => { clearTimeout(timer); finish([]); };
+
+    // Session closed without a final result — use the best interim we have.
+    rec.onend = () => finish(lastInterim ? [{ transcript: lastInterim, confidence: 0.5 }] : []);
 
     try { rec.start(); } catch (err) { clearTimeout(timer); return reject(err); }
-    // Hand the instance back so the caller can stop it early.
-    onReady?.({ stop: () => { try { rec.stop(); } catch {} } });
+    onReady?.({
+      stop: () => { try { rec.stop(); } catch {} },       // asks for a final result
+      abort: () => { try { rec.abort(); } catch {} },     // gives up immediately
+    });
   });
 }
 

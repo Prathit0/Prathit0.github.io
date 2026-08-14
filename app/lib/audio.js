@@ -42,14 +42,63 @@ export async function startRecording() {
   src.connect(analyser);
   const buf = new Float32Array(analyser.fftSize);
 
+  // ── Voice activity detection ──
+  // The old flow made you tap to start, speak, then tap again to stop, and
+  // capped every attempt at a fixed 9 seconds. That is what made checking
+  // feel slow. Instead we learn the room's noise floor for ~250 ms, then
+  // watch for speech and end the take shortly after you stop talking.
+  let noiseFloor = 0.02;
+  let calibFrames = 0;
+  let speechStarted = false;
+  let quietFrames = 0;
+  let loudFrames = 0;
+
+  const rawLevel = () => {
+    analyser.getFloatTimeDomainData(buf);
+    let sum = 0;
+    for (let i = 0; i < buf.length; i++) sum += buf[i] * buf[i];
+    return Math.sqrt(sum / buf.length);
+  };
+
   return {
     /** Current input level, 0..1 — for a live meter. */
     level() {
-      analyser.getFloatTimeDomainData(buf);
-      let sum = 0;
-      for (let i = 0; i < buf.length; i++) sum += buf[i] * buf[i];
-      return Math.min(1, Math.sqrt(sum / buf.length) * 4);
+      return Math.min(1, rawLevel() * 4);
     },
+
+    /**
+     * Call once per animation frame. Returns the current phase:
+     *   'calibrating' | 'waiting' | 'speaking' | 'ended'
+     * 'ended' means speech started and has now stopped — time to finish.
+     */
+    detect() {
+      const v = rawLevel();
+
+      // ~250 ms of calibration at 60fps.
+      if (calibFrames < 15) {
+        calibFrames++;
+        noiseFloor = calibFrames === 1 ? v : noiseFloor * 0.7 + v * 0.3;
+        return 'calibrating';
+      }
+
+      const onThreshold = Math.max(0.012, noiseFloor * 3.2);
+      const offThreshold = Math.max(0.008, noiseFloor * 2.0);
+
+      if (!speechStarted) {
+        // Require a few consecutive loud frames so a cough or a click does
+        // not trigger the take.
+        loudFrames = v > onThreshold ? loudFrames + 1 : 0;
+        if (loudFrames >= 3) { speechStarted = true; quietFrames = 0; }
+        return speechStarted ? 'speaking' : 'waiting';
+      }
+
+      // ~450 ms of quiet ends the take. Long enough to survive the pause
+      // inside a word like "sixth", short enough to feel instant.
+      quietFrames = v < offThreshold ? quietFrames + 1 : 0;
+      return quietFrames >= 27 ? 'ended' : 'speaking';
+    },
+
+    hasSpeech: () => speechStarted,
     async stop() {
       const done = new Promise(res => { rec.onstop = res; });
       rec.stop();

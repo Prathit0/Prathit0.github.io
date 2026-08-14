@@ -104,8 +104,14 @@ IPA with stress marks, syllable strip with the `da-DA-da` rhythm, correct Devana
 sounds Hindi speakers get wrong, heteronym warnings, meaning.
 
 **Pronunciation check**
-Record yourself. The app runs browser speech recognition, converts the transcript to
-phonemes with the same engine used for the target, and aligns the two sequences
+Tap once and speak — it stops on its own. A voice-activity detector calibrates the room's
+noise floor for ~250 ms, waits for speech, and ends the take ~450 ms after you stop
+talking, so there is no second tap and no fixed wait. Interim recognition results stream in
+live, and the recorder and recogniser are finalised in parallel. Tap-to-report is around a
+second, against up to nine before.
+
+Then: the app converts the transcript to phonemes with the same engine used for the target
+and aligns the two sequences
 (Needleman–Wunsch with a phonetically aware cost function). Substitution costs are lowered
 for known Hindi-speaker confusions, so `/v/→/w/` aligns as a *substitution* and can be
 named precisely rather than being reported as a deletion plus an insertion.
@@ -119,6 +125,25 @@ Six rule sections — vowel spelling, consonants, word stress, schwa & rhythm, c
 speech, and Hindi→English interference — with worked examples and exceptions. Plus every
 sound of English with articulation instructions, self-check tests, allophones and minimal
 pairs.
+
+**Games**
+Nine games, all generated from the app's own phonetic data, so the questions never run out
+and never disagree with what the word cards teach:
+
+| game | what it trains |
+|---|---|
+| Brand Blitz | the wrong answer is the *documented real-world mistake*, not a random string |
+| Stress Detective | find the syllable carrying the beat |
+| Hear the Difference | minimal pairs, by ear |
+| Rhyme Time | rhyme computed from phonemes — "though" does not rhyme with "through" |
+| Count the Beats | syllable count, which spelling constantly lies about |
+| Silent Letter Hunt | find the letter that is written but never spoken |
+| Sound Hunter | given a sound, find the word containing it |
+| Odd One Out | two words share a vowel *phoneme*, not a spelling |
+| Crack the Code | read IPA back to the word |
+
+Scoring has a streak bonus, best scores persist, and a run ends with every missed question
+plus its explanation.
 
 **Practice**
 Minimal-pair ear training (sorted to target *your* weak sounds), tongue twisters with a
