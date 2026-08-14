@@ -144,6 +144,13 @@ const RAW_RULES = [
   ['cious', '', '$', ['ʃ', 'ə', 's']],
   ['geous', '', '$', ['dʒ', 'ə', 's']],
   ['gious', '', '$', ['dʒ', 'ə', 's']],
+  // "-ive" is /ɪv/ as a suffix (active, positive, imperative) but /aɪv/ in the
+  // monosyllables (five, drive, hive). Match the suffix shapes explicitly and
+  // leave bare "-ive" to the magic-e rule.
+  ['ative', '', '$', ['ə', 't', 'ɪ', 'v']],
+  ['itive', '', '$', ['ɪ', 't', 'ɪ', 'v']],
+  ['sive', '', '$', ['s', 'ɪ', 'v']],
+  ['tive', '', '$', ['t', 'ɪ', 'v']],
   ['ture', '', '$', ['tʃ', 'ɝ']],
   ['tures', '', '$', ['tʃ', 'ɝ', 'z']],
   ['sure', 'V', '$', ['ʒ', 'ɝ']],
@@ -239,6 +246,9 @@ const RAW_RULES = [
   ['or', 'w', '', ['ɝ']],                     // word, work, world
   ['or', '', '$', ['ɝ']],                     // doctor, actor (reduced later)
   ['or', '', '', ['ɔ', 'r']],
+  // "er" before a vowel is /ɛr/, not the r-coloured /ɝ/: imperative, generate,
+  // America, period, very. The r belongs to the NEXT syllable there.
+  ['er', '', 'V', ['ɛ', 'r']],
   ['er', '', '', ['ɝ']],
   ['ir', '', '', ['ɝ']],
   ['ur', '', '', ['ɝ']],
@@ -464,7 +474,7 @@ const ANTEPENULT = ['ity', 'ety', 'ical', 'ically', 'ience', 'iency', 'ify', 'ul
 // the stem, and these ride along unstressed.
 const NEUTRAL_SUFFIX = ['ically', 'ness', 'ment', 'ful', 'less', 'able', 'ible', 'ing', 'ary', 'ory', 'est', 'ish', 'hood', 'ship', 'ed', 'es', 'ly', 'er', 's', 'y'];
 // Prefixes that are normally unstressed.
-const UNSTRESSED_PREFIX = ['a', 'be', 'de', 're', 'in', 'im', 'un', 'con', 'com', 'ex', 'pre', 'pro', 'per', 'sub', 'dis', 'mis', 'en', 'em', 'ad', 'ab', 'ob', 'sur', 'trans', 'inter', 'super'];
+const UNSTRESSED_PREFIX = ['a', 'be', 'de', 're', 'in', 'im', 'un', 'con', 'com', 'ex', 'pre', 'pro', 'per', 'sub', 'dis', 'mis', 'en', 'em', 'ad', 'ab', 'ob', 'sur', 'sus', 'pur', 'trans', 'inter', 'super'];
 
 function assignStress(syllables, word) {
   const n = syllables.length;
@@ -505,9 +515,15 @@ function assignStress(syllables, word) {
       target = 0;
     } else if (stemSyl === 2) {
       // Two syllables: stress the first, unless it opens with a common
-      // unstressed prefix (be-GIN, a-BOUT, re-TURN, con-TROL).
+      // unstressed prefix AND the second syllable is heavy enough to pull the
+      // stress (pre-DICT, de-FINE, ob-TAIN, con-CLUDE).
+      //
+      // The test used to be "is the first vowel already reduced?", which
+      // could never fire: reduction happens BECAUSE a syllable is unstressed,
+      // so at this point every vowel is still full. That bug stressed the
+      // whole pre-/de-/re-/con- verb family on the wrong syllable.
       const prefixed = UNSTRESSED_PREFIX.some(p => stem.startsWith(p) && stem.length > p.length + 1);
-      target = (prefixed && ['ə', 'ɪ'].includes(syllables[0].nucleus)) ? 1 : 0;
+      target = (prefixed && isHeavy(syllables[1])) ? 1 : 0;
     } else {
       // Three or more: antepenultimate is the English default.
       target = Math.max(0, stemSyl - 3);
@@ -525,6 +541,16 @@ function assignStress(syllables, word) {
   }
 
   return syllables;
+}
+
+// A syllable is "heavy" if its vowel is long or a diphthong, or it closes
+// with a consonant cluster. Heavy syllables attract stress in the Latinate
+// two-syllable verbs (pre-DICT, con-CLUDE); light ones do not (PRO-fit,
+// PROB-lem), which is what separates the two families.
+const LONG_NUCLEI = new Set(['i', 'u', 'eɪ', 'aɪ', 'aʊ', 'oʊ', 'ɔɪ', 'ɑ', 'ɔ', 'ɝ']);
+function isHeavy(syl) {
+  if (!syl) return false;
+  return LONG_NUCLEI.has(syl.nucleus) || syl.coda.length >= 2;
 }
 
 /** Rough syllable count from spelling: vowel-letter groups, minus silent -e. */

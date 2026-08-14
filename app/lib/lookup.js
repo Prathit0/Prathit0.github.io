@@ -17,10 +17,11 @@ import { NAMES } from './names.js';
 import { getPhoneme, PRIORITY_SOUNDS } from './phonemes.js';
 import { HETERONYMS } from './lexicon.js';
 import { findSimilar, spellCheck, homophonesOf, searchPrefix as fuzzyPrefix, buildIndex } from './fuzzy.js';
+import { lookupDefinition, collectSynonyms, ensureWordlist } from './dictionaryData.js';
 
 const apiCache = new Map();
 
-export { buildIndex };
+export { buildIndex, ensureWordlist };
 
 /** Ranked "did you mean?" candidates, with the reason each one matched. */
 export function findSuggestions(query, maxResults = 5) {
@@ -102,7 +103,14 @@ export function howToSay(pron, deva) {
 async function fetchMeaning(word) {
   if (apiCache.has(word)) return apiCache.get(word);
   try {
-    const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`);
+    // Bound the wait: an unreachable API used to leave this promise pending,
+    // which stalled the enrichment step behind it.
+    const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = ctl ? setTimeout(() => ctl.abort(), 4000) : null;
+    const res = await fetch(
+      `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`,
+      ctl ? { signal: ctl.signal } : undefined,
+    ).finally(() => { if (timer) clearTimeout(timer); });
     if (!res.ok) { apiCache.set(word, null); return null; }
     const data = await res.json();
     if (!Array.isArray(data) || !data.length) { apiCache.set(word, null); return null; }
@@ -114,9 +122,14 @@ async function fetchMeaning(word) {
         if (defs.length < 4 && d.definition) defs.push({ type: m.partOfSpeech, def: d.definition, example: d.example || null });
       }
     }
+    const syn = [];
+    for (const m of entry.meanings || []) {
+      for (const w of m.synonyms || []) if (!syn.includes(w) && syn.length < 12) syn.push(w);
+    }
     const result = {
       meaning: defs[0]?.def || null,
       allDefinitions: defs,
+      synonyms: syn,
       type: entry.meanings?.[0]?.partOfSpeech || 'unknown',
       refIPA: entry.phonetic || entry.phonetics?.find(p => p.text)?.text || null,
       audioUrl: entry.phonetics?.find(p => p.audio)?.audio || null,
@@ -141,22 +154,43 @@ async function fetchMeaning(word) {
 export async function lookup(query, { online = true } = {}) {
   const raw = String(query || '').trim();
   if (!raw) return null;
-  const key = raw.toLowerCase();
+  const key = foldWord(raw);
 
   const base = lookupOffline(raw);
   if (!base) return null;
 
-  // If we already have a meaning offline, we are done.
-  if (base.meaning || !online) return base;
+  // 1. Curated brand/place gloss or the built-in dictionary — already present.
+  //    2. The full offline dictionary (WordNet): 82k words with definitions,
+  //    examples and synonyms, fetched as a ~25 KB shard.
+  let withDict = base;
+  try {
+    const senses = await lookupDefinition(key);
+    if (senses?.length) {
+      const synonyms = collectSynonyms(senses, 12);
+      withDict = {
+        ...base,
+        meaning: base.meaning || senses[0].def,
+        allDefinitions: senses.map(s => ({ type: s.pos, def: s.def, example: s.example })),
+        synonyms,
+        type: base.type === 'unknown' ? senses[0].pos : base.type,
+        meaningSource: base.meaningSource || 'dictionary',
+        isKnownWord: true,
+      };
+    }
+  } catch { /* offline dictionary is best-effort */ }
+
+  // 3. Only reach for the network if we still have nothing.
+  if (withDict.meaning || !online) return withDict;
 
   const api = await fetchMeaning(key);
-  if (!api) return base;
+  if (!api) return withDict;
 
   return {
-    ...base,
+    ...withDict,
     meaning: api.meaning,
     allDefinitions: api.allDefinitions,
-    type: base.type === 'unknown' ? api.type : base.type,
+    synonyms: withDict.synonyms?.length ? withDict.synonyms : api.synonyms,
+    type: withDict.type === 'unknown' ? api.type : withDict.type,
     refIPA: api.refIPA,
     audioUrl: api.audioUrl,
     meaningSource: 'online',

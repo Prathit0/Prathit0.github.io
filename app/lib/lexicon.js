@@ -362,6 +362,16 @@ export const LEXICON = {
   'weather': 'ˈwɛ.ðɝ', 'welcome': 'ˈwɛl.kəm', 'zucchini': 'zu.ˈki.ni',
   'cafe': 'kæ.ˈfeɪ', 'resume': 'ˈrɛ.zə.ˌmeɪ', 'naive': 'naɪ.ˈiv', 'cliche': 'kli.ˈʃeɪ',
   'lidl': 'ˈli.dəl', 'aldi': 'ˈɑl.di', 'costco': 'ˈkɑst.koʊ',
+
+  // "-er" before a vowel is normally /ɛr/, but a handful take /ɪr/.
+  'period': 'ˈpɪ.ri.əd', 'serious': 'ˈsɪ.ri.əs', 'series': 'ˈsɪ.riz',
+  'experience': 'ɪk.ˈspɪ.ri.əns', 'material': 'mə.ˈtɪ.ri.əl',
+  'imperial': 'ɪm.ˈpɪ.ri.əl', 'mysterious': 'mɪ.ˈstɪ.ri.əs',
+  'expensive': 'ɪk.ˈspɛn.sɪv', 'extensive': 'ɪk.ˈstɛn.sɪv',
+  'offensive': 'ə.ˈfɛn.sɪv', 'defensive': 'dɪ.ˈfɛn.sɪv',
+  'effective': 'ɪ.ˈfɛk.tɪv', 'objective': 'əb.ˈdʒɛk.tɪv',
+  'native': 'ˈneɪ.tɪv', 'creative': 'kri.ˈeɪ.tɪv', 'positive': 'ˈpɑ.zə.tɪv',
+  'negative': 'ˈnɛ.ɡə.tɪv', 'sensitive': 'ˈsɛn.sə.tɪv',
 };
 
 // Weak (unstressed) forms — the reduced pronunciations used in connected

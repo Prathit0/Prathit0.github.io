@@ -96,6 +96,31 @@ volkswagon     → volkswagen      (starts the same way)
 2,415 words indexed in ~55 ms; a query takes ~3 ms. The same index powers
 homophone detection ("see" ↔ "sea") and the type-ahead.
 
+## The full English dictionary, offline
+
+Two datasets ship in `public/`, neither in the JS bundle, both fetched lazily:
+
+| file | size | what it does |
+|---|---|---|
+| `wordlist.txt` | 297,322 words | membership only — "is this real English?" |
+| `dict/<xx>.json` | 82,784 words, 528 shards | definitions, examples and synonyms |
+
+The word list is what stops ordinary words being reported as misspellings. It is
+held as one string plus an `Int32Array` line index and binary-searched, which costs
+about 4 MB of memory instead of the ~12 MB an array of 297k JS strings would.
+
+Definitions are sharded on the **first two letters**, so defining a word downloads
+~25 KB rather than the whole dictionary (one-letter shards peaked at 1.4 MB). Lemma
+fallback means "predicted", "predicting" and "predicts" all resolve to "predict".
+
+Crucially, membership returns **`true` / `false` / `null`** — `null` meaning the list
+has not loaded yet. The app never claims a word is misspelled on a `null`; guessing
+from the small curated corpus is exactly what wrongly flagged "predict" and
+"imperative" as typos.
+
+Sources: WordNet 3.0 (Princeton University) and an-array-of-english-words (MIT, from
+SCOWL). See `NOTICE`. Regenerate with `node scripts/build-dictionary.mjs`.
+
 ## Features
 
 **Word card**

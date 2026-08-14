@@ -364,8 +364,10 @@ export default function WordCard({ result, settings, isFav, onToggleFav, onPract
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 9 }}>
           <h3 style={{ fontSize: 12, fontWeight: 700, color: C.dim, textTransform: 'uppercase', letterSpacing: '1px' }}>Meaning</h3>
           {result.meaningSource && (
-            <Tag color={result.meaningSource === 'offline' ? C.good : C.accent}>
-              {result.meaningSource === 'offline' ? 'offline' : 'online'}
+            // "dictionary" is the bundled WordNet data — offline, like the
+            // curated entries. Only the API fallback is genuinely online.
+            <Tag color={result.meaningSource === 'online' ? C.accent : C.good}>
+              {result.meaningSource === 'online' ? 'online' : 'offline'}
             </Tag>
           )}
         </div>
@@ -398,6 +400,23 @@ export default function WordCard({ result, settings, isFav, onToggleFav, onPract
           </div>
         )}
       </Card>
+
+      {/* ── Synonyms ─────────────────────────────────────── */}
+      {result.synonyms?.length > 0 && (
+        <Card style={{ padding: 20 }}>
+          <h3 style={{ fontSize: 12, fontWeight: 700, color: C.dim, textTransform: 'uppercase', letterSpacing: '1px', marginBottom: 5 }}>
+            Synonyms
+          </h3>
+          <p style={{ fontSize: 12.5, color: C.muted, marginBottom: 12, lineHeight: 1.5 }}>
+            Tap any word to hear it and see its own breakdown.
+          </p>
+          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+            {result.synonyms.map(s => (
+              <Btn key={s} kind="plain" onClick={() => onSearch?.(s)}>{s}</Btn>
+            ))}
+          </div>
+        </Card>
+      )}
 
       {/* ── Homophones ───────────────────────────────────── */}
       {result.homophones?.length > 0 && (

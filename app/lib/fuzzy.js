@@ -23,6 +23,7 @@ import { pronounce, foldWord } from './g2p.js';
 import { DICTIONARY, KNOWN_NAMES } from './dictionary.js';
 import { NAMES } from './names.js';
 import { LEXICON } from './lexicon.js';
+import { isRealWord, wordlistReady } from './dictionaryData.js';
 
 // ── QWERTY adjacency, so keyboard slips cost less than real changes ──
 const NEIGHBOURS = {
@@ -136,9 +137,34 @@ export function buildIndex() {
 
 export function indexReady() { return !!CORPUS; }
 export function corpusSize() { return CORPUS ? CORPUS.length : 0; }
+
+/**
+ * Is this a real word?
+ *
+ * Two tiers. The curated corpus (~2,400 words) is what drives phonetic
+ * suggestions; the 297k word list decides whether something is English at
+ * all. Using only the small corpus for this was the bug that reported
+ * "predict" and "imperative" as misspellings.
+ *
+ * @returns true | false | null — null means the word list has not loaded, so
+ * we genuinely do not know. Callers must not treat null as "not a word".
+ */
 export function isKnownWord(w) {
   if (!CORPUS) buildIndex();
-  return BY_WORD.has(foldWord(w));
+  const folded = foldWord(w);
+  if (BY_WORD.has(folded)) return true;
+
+  const real = isRealWord(folded);
+  if (real === true) return true;
+
+  // Inflections: the big list holds most forms, but check the stem too so
+  // "predicting" is recognised even if only "predict" is listed.
+  if (real === false) {
+    const p = pronounce(folded);
+    if (p?.word && p.word !== folded && isRealWord(p.word) === true) return true;
+    return false;
+  }
+  return null;   // list not loaded yet
 }
 
 function gather(index, grams, cap = 900) {
@@ -229,10 +255,17 @@ export function spellCheck(query, similar) {
   if (!CORPUS) buildIndex();
   const q = foldWord(query);
   if (!q) return { likelyTypo: false, best: null };
-  if (BY_WORD.has(q)) return { likelyTypo: false, best: null, known: true };
+
+  // A word is only a candidate typo if we can positively establish it is NOT
+  // English. `null` means the 297k word list has not loaded — in that case we
+  // stay silent rather than guess, because guessing here is what told users
+  // that "predict" and "imperative" were not words.
+  const known = isKnownWord(q);
+  if (known === true) return { likelyTypo: false, best: null, known: true };
+  if (known === null) return { likelyTypo: false, best: null, known: null, undecided: true };
 
   const best = similar?.[0];
-  if (!best) return { likelyTypo: false, best: null };
+  if (!best) return { likelyTypo: false, best: null, known: false };
 
   // A single strong candidate, or one that clearly beats the runner-up, is a
   // convincing correction; a cluster of mediocre ones is not.

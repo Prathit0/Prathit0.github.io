@@ -8,7 +8,7 @@ import Learn from './components/Learn.js';
 import Drills from './components/Drills.js';
 import ProgressView from './components/Progress.js';
 
-import { lookupOffline, lookup, findSuggestions, searchPrefix, buildIndex } from './lib/lookup.js';
+import { lookupOffline, lookup, findSuggestions, searchPrefix, buildIndex, ensureWordlist } from './lib/lookup.js';
 import { CHALLENGE_WORDS } from './lib/drills.js';
 import { CRITICAL_RULES } from './lib/rules.js';
 import { speak, onVoicesReady } from './lib/tts.js';
@@ -50,7 +50,9 @@ export default function App() {
   const [dueCount, setDueCount] = useState(0);
   const [progressKey, setProgressKey] = useState(0);
   const [streak, setStreak] = useState(0);
+  const [dictReady, setDictReady] = useState(false);
   const inputRef = useRef(null);
+  const searchToken = useRef(0);
 
   // ── Boot ──────────────────────────────────────────────────
   useEffect(() => {
@@ -65,7 +67,13 @@ export default function App() {
     // Warm the fuzzy-search index while the browser is idle. It runs the G2P
     // engine over ~2,400 words to build the phonetic index, so doing it here
     // keeps the first search instant.
-    const warm = () => { try { buildIndex(); } catch {} };
+    // Also fetch the 297k-word list in the background. Until it lands the app
+    // simply does not claim a word is misspelled — guessing from the small
+    // curated corpus is what wrongly flagged "predict" and "imperative".
+    const warm = () => {
+      try { buildIndex(); } catch {}
+      ensureWordlist().then(ok => setDictReady(!!ok)).catch(() => {});
+    };
     if (typeof requestIdleCallback === 'function') requestIdleCallback(warm, { timeout: 2500 });
     else setTimeout(warm, 800);
   }, []);
@@ -76,9 +84,24 @@ export default function App() {
   }, []);
 
   // ── Search ────────────────────────────────────────────────
+  // When the word list finishes loading, re-evaluate the result on screen:
+  // a "did you mean?" shown before it landed may no longer be warranted.
+  useEffect(() => {
+    if (!dictReady || !result) return;
+    const fresh = lookupOffline(result.word);
+    if (fresh && fresh.likelyTypo !== result.likelyTypo) {
+      setResult(r => (r ? { ...r, likelyTypo: fresh.likelyTypo, suggestedCorrection: fresh.suggestedCorrection } : r));
+    }
+  }, [dictReady]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const runSearch = useCallback(async (raw) => {
     const q = String(raw ?? query).trim();
     if (!q) return;
+
+    // Every search gets a token. A slow lookup that resolves after the user
+    // has moved on must NOT overwrite the newer result — that race showed one
+    // word's "did you mean?" banner on top of a completely different word.
+    const token = ++searchToken.current;
 
     setQuery(q);
     setTypeahead([]);
@@ -100,15 +123,17 @@ export default function App() {
       }).then(() => getHistory().then(setHistory)).catch(() => {});
     }
 
-    // Then enrich with an online meaning if we do not have one.
-    if (!offline.meaning) {
-      try {
-        const full = await lookup(q, { online: true });
-        if (full) setResult(full);
-      } catch { /* offline is fine */ }
+    // Then enrich with a definition and synonyms — from the bundled offline
+    // dictionary first, and only then the network.
+    try {
+      const full = await lookup(q, { online: true });
+      if (full && searchToken.current === token) setResult(full);
+    } catch { /* offline is fine */ }
+
+    if (searchToken.current === token) {
+      setLoading(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-    setLoading(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [query, settings.autoSave, showToast]);
 
   const onQueryChange = (v) => {
