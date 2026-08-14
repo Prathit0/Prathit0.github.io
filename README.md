@@ -1,0 +1,131 @@
+# Ucharan Helper
+
+An English pronunciation trainer for Hindi speakers. Search any word to get its real
+pronunciation — IPA, syllable division, stress and Devanagari — plus step-by-step
+instructions for what your mouth has to do. Then record yourself and find out which
+specific sound came out wrong.
+
+Everything runs in the browser. No account, no server, no upload.
+
+---
+
+## Why the pronunciation is now correct
+
+The original version mapped **letters** to Devanagari with a lookup table. Devanagari
+consonants carry an inherent `a` that must be cancelled with a halant or replaced by a
+matra, so a letter-by-letter mapping cannot produce valid script. Any word outside the
+hardcoded dictionary came out broken:
+
+| word | old output | correct |
+|---|---|---|
+| make | मअकए | मेक |
+| the | थए | द़ा |
+| one | ओनए | वन |
+| light | लइट | लाइट |
+| city | कइटी | सिटी |
+| police | पओलइकए | पलीस |
+
+It also had no concept of stress, schwa, syllables or the IPA — the things that actually
+decide whether a word is understood.
+
+This version replaces that with a phonetic pipeline:
+
+```
+word
+ └─ lexicon lookup            ~900 irregular & high-frequency words (lexicon.js)
+ └─ morphological stripping   -s -ed -ing -ly -er, with spelling repair
+ └─ letter-to-sound rules     ~200 context-sensitive rules (g2p.js)
+ └─ syllabification           maximal onset principle
+ └─ stress assignment         suffix-driven, then default by word shape
+ └─ vowel reduction           unstressed vowels → schwa
+ └─ Devanagari rendering      from PHONEMES, assembled syllable by syllable
+```
+
+Because the script is built from sounds rather than letters, it is always well-formed —
+verified across all 1,439 words in the dictionary.
+
+---
+
+## Features
+
+**Word card**
+IPA with stress marks, syllable strip with the `da-DA-da` rhythm, correct Devanagari
+(with the four sounds that have no Hindi equivalent flagged), per-word coaching for the
+sounds Hindi speakers get wrong, heteronym warnings, meaning.
+
+**Pronunciation check**
+Record yourself. The app runs browser speech recognition, converts the transcript to
+phonemes with the same engine used for the target, and aligns the two sequences
+(Needleman–Wunsch with a phonetically aware cost function). Substitution costs are lowered
+for known Hindi-speaker confusions, so `/v/→/w/` aligns as a *substitution* and can be
+named precisely rather than being reported as a deletion plus an insertion.
+
+In parallel it analyses the raw audio — short-time RMS envelope → syllable nuclei → beat
+count and stress placement. That part is independent of the recogniser and measures your
+actual rhythm.
+
+**Learn**
+Six rule sections — vowel spelling, consonants, word stress, schwa & rhythm, connected
+speech, and Hindi→English interference — with worked examples and exceptions. Plus every
+sound of English with articulation instructions, self-check tests, allophones and minimal
+pairs.
+
+**Practice**
+Minimal-pair ear training (sorted to target *your* weak sounds), tongue twisters with a
+speed control, rhythm drills, and the words that trip up almost everyone.
+
+**Progress**
+Per-phoneme accuracy from your own recordings, a weak-sounds list with fixes, a daily
+streak, and a spaced-repetition queue seeded automatically from words you got wrong.
+
+---
+
+## Honest limitations
+
+- Browser speech recognition is a **word** recogniser, not a phoneme recogniser. It
+  reliably catches errors that change the word — the ones that break understanding — but a
+  perfect score is not proof of a perfect accent. The UI says so.
+- Sound-by-sound checking needs Chrome or Edge. Elsewhere the app falls back to
+  rhythm-only feedback, measured from your audio.
+- Words tagged **rule-derived** were worked out from spelling. English orthography is
+  irregular enough that unusual proper nouns can still be wrong; words tagged **verified**
+  come from the lexicon.
+- Devanagari is an approximation by nature. `/θ/ ð/ v/ w/` have no Hindi equivalent, so
+  they are written with a nukta and flagged rather than silently mapped to the wrong sound.
+- The default model accent is **American**, not Indian. An `en-IN` voice reproduces the
+  exact features a learner is trying to change, so it is offered for comparison but not as
+  the default model.
+
+---
+
+## Structure
+
+```
+app/
+  page.js                  app shell, tabs, search, settings
+  lib/
+    phonemes.js            all 40 sounds: articulation, traps, minimal pairs
+    lexicon.js             IPA for irregular & high-frequency words, heteronyms
+    g2p.js                 grapheme→phoneme, syllabification, stress, reduction
+    devanagari.js          phoneme→Devanagari (correct script assembly)
+    rules.js               the teaching content for the Learn hub
+    align.js               phoneme alignment + the L1 confusion table
+    assess.js              the pronunciation-check pipeline
+    audio.js               recording + energy-envelope rhythm analysis
+    tts.js                 speech synthesis & voice selection
+    storage.js             IndexedDB: history, stats, spaced repetition
+    drills.js              minimal pairs, twisters, rhythm sentences
+    lookup.js              assembles everything a word card needs
+    dictionary.js          meanings & Hindi translations
+  components/              ui.js, WordCard, PronunciationCheck, Learn, Drills, Progress
+```
+
+## Running it
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build && npm run start
+```
+
+Microphone access requires HTTPS (or localhost).

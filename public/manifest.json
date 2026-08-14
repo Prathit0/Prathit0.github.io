@@ -1,12 +1,14 @@
 {
-  "name": "Ucharan Helper",
+  "name": "Ucharan Helper — English Pronunciation Trainer",
   "short_name": "Ucharan",
-  "description": "English pronunciation guide with Hindi Devanagari script",
+  "description": "Real phonetics for every English word — IPA, syllables, stress and Devanagari — plus a microphone check that names the exact sound you got wrong and how to fix it.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0f0a1a",
-  "theme_color": "#6c5ce7",
+  "background_color": "#0d0f16",
+  "theme_color": "#0d0f16",
   "orientation": "portrait",
+  "categories": ["education", "productivity"],
+  "lang": "en",
   "icons": [
     {
       "src": "/icon-192.png",

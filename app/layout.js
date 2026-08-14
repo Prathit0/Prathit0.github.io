@@ -1,15 +1,23 @@
 export const metadata = {
-  title: "Ucharan Helper - English Pronunciation Guide with Hindi",
-  description: "Learn correct English pronunciation with Hindi Devanagari script. Search any word, name, or brand. Hear pronunciation in Indian, British & American accents. Free, offline-first PWA.",
-  keywords: "english pronunciation, hindi pronunciation, ucharan, english to hindi, pronunciation guide, how to pronounce, indian english",
-  viewport: "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no",
-  themeColor: "#0f0a1a",
+  title: "Ucharan Helper — English Pronunciation Trainer",
+  description:
+    "Learn to pronounce any English word correctly. IPA, syllables, stress and Hindi Devanagari for every word, step-by-step instructions for your mouth, and a microphone check that tells you exactly which sound came out wrong. Built for Indian learners. Works offline.",
+  keywords:
+    "english pronunciation, pronunciation checker, IPA, hindi pronunciation, ucharan, how to pronounce, indian english accent, word stress, schwa, minimal pairs, speech practice",
   manifest: "/manifest.json",
   openGraph: {
-    title: "Ucharan Helper - English Pronunciation Guide",
-    description: "Learn correct English pronunciation with Hindi script. Search any word and hear it spoken.",
+    title: "Ucharan Helper — English Pronunciation Trainer",
+    description:
+      "Real phonetics for every word, plus a microphone check that names the exact sound you got wrong and how to fix it.",
     type: "website",
   },
+};
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#0d0f16",
 };
 
 export default function RootLayout({ children }) {
@@ -19,13 +27,13 @@ export default function RootLayout({ children }) {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;750&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap"
           rel="stylesheet"
         />
         <link rel="icon" href="/favicon.ico" />
         <link rel="apple-touch-icon" href="/icon-192.png" />
       </head>
-      <body style={{ margin: 0, padding: 0 }}>{children}</body>
+      <body>{children}</body>
     </html>
   );
 }
