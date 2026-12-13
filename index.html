@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CrowdPing</title>
+<meta name="claude:search" content="CrowdPing is a low-data friend finder for concerts and festivals. You join a crew with a short code, type where you are in one text box, and see everyone's latest check-in with how long ago it was sent. It falls back to SMS, turns your screen into a flashing colour beacon, and adds a GPS compass and Bluetooth signal meter when self-hosted. A dark plum phone app with bright per-person colours, like a find-my-friends or meetup locator.">
+<meta name="theme-color" content="#170c1f">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="crowdping-api" content="https://jekgwsbjmftertmxyzhs.supabase.co/functions/v1/crowdping">
+<style>
+:root{color-scheme:dark;--bg:#170c1f;--pan:#22122c;--pan2:#2d1939;--line:#43295a;--ink:#fdf2f8;--mute:#c9adcc;--acc:#ff4f8b;--acc-ink:#24000f;--warn:#ffc94a;--r:16px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;padding-bottom:92px}
+h1,h2,h3{margin:0;line-height:1.08;font-weight:800;letter-spacing:-.015em}h2{font-size:20px}p{margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+input,textarea,select{font-size:16px;background:#130a19;border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}[hidden]{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--pan2);color:var(--ink);font-weight:650;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}.btn.big{min-height:52px;font-size:17px;width:100%}.btn.ghost{background:transparent}.btn:disabled{opacity:.45;cursor:not-allowed}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:12px}
+.wrap{max-width:1120px;margin:0 auto;padding:16px}.hint{font-size:14px;color:var(--mute)}.row{display:flex;gap:8px;flex-wrap:wrap}.row>input{flex:1 1 150px;width:auto}
+label.f{display:grid;gap:6px;font-weight:650}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+claude-header{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:21px;letter-spacing:-.02em;margin-inline-end:auto}
+.logo svg{width:30px;height:30px;flex:none}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--mute);padding:5px 11px;border:1px solid var(--line);border-radius:99px;white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--mute)}
+.pill[data-s=ok] i{background:#fff}.pill[data-s=wait] i{background:var(--warn)}.pill[data-s=off] i{background:var(--acc)}
+</style>
+<claude-header>
+<div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="4.5" fill="#ff4f8b"/><circle cx="16" cy="16" r="9.5" fill="none" stroke="#ff4f8b" stroke-width="2" opacity=".6"/><circle cx="16" cy="16" r="14.5" fill="none" stroke="#ff4f8b" stroke-width="2" opacity=".3"/></svg>CrowdPing</div>
+<span class="pill" id="net" data-s="wait" role="status"><i></i><span id="netTxt">Starting…</span></span>
+</claude-header>
+
+<style>
+.tabs{position:fixed;inset:auto 0 0 0;z-index:30;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#110816;border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+.tabs button{display:grid;justify-items:center;align-content:center;gap:2px;min-height:52px;border:0;background:none;color:var(--mute);font-size:13px;font-weight:650;border-radius:12px;cursor:pointer}
+.tabs svg{width:24px;height:24px}.tabs [aria-current=page]{color:var(--acc)}
+@media (min-width:900px){body{padding-bottom:32px}.tabs{position:static;max-width:520px;margin:14px auto 0;border:1px solid var(--line);border-radius:16px;padding:4px}.tabs button{min-height:44px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px}}
+</style>
+<nav class="tabs" id="tabs" aria-label="Sections" hidden>
+<button type="button" data-tab="crew" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17.5 14.5c2.3 0 3.9 1.4 4.5 4"/></svg>Crew</button>
+<button type="button" data-tab="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg>Find</button>
+<button type="button" data-tab="setup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Setup</button>
+</nav>
+
+<style>
+.onb{display:grid;gap:16px}
+.hero{display:grid;gap:14px;padding-top:6px}
+.hero h1{font-size:clamp(34px,7.6vw,52px);line-height:1.04;max-width:15ch}
+.hero p{font-size:17px;color:var(--mute);max-width:60ch}
+.scene{width:100%;height:auto;display:block;border-radius:var(--r);background:#1d0f27;border:1px solid var(--line)}
+@media (min-width:900px){.onb{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start;column-gap:24px}.hero{grid-row:span 2}}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
+legend{font-weight:650;margin-bottom:8px;padding:0}
+.sw{position:relative;width:44px;height:44px}
+.sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;width:100%;height:100%}
+.sw span{display:block;width:100%;height:100%;border-radius:50%;background:var(--c);border:3px solid transparent;box-shadow:inset 0 0 0 2px var(--pan)}
+.sw input:checked+span{border-color:#fff}.sw input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.or{text-align:center;color:var(--mute);font-size:14px}
+.err{color:var(--warn);font-size:14px}
+.sampleNote{font-size:13px;color:var(--mute);margin-bottom:8px}
+.board{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.m{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--pan);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.m.old{opacity:.6}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:18px;color:#1a0b14;background:var(--c)}
+.mt{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.nm{font-weight:750;font-size:17px}.tm{font-size:13px;color:var(--mute)}
+.tx{font-size:17px;margin-top:2px;overflow-wrap:anywhere}
+.mf{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:8px;font-size:14px;color:var(--mute)}
+.tag{font-size:13px;font-weight:700;padding:1px 9px;border-radius:99px;background:var(--pan2);color:var(--mute)}
+.tag.hot{background:var(--warn);color:#2a1a00}
+.dir{display:inline-flex;align-items:center;gap:5px;color:var(--ink);font-weight:700}.dir svg{width:16px;height:16px}
+</style>
+<section id="onb" class="wrap onb">
+<div class="hero">
+<h1>Find your crew when the network dies</h1>
+<p>Set this up before you reach the venue. After that it runs on tiny text check-ins, and falls back to SMS, a flashing screen beacon, GPS and Bluetooth when even those don't get through.</p>
+<svg class="scene" id="scene" viewBox="0 0 360 210" role="img" aria-label="A crowd in front of a stage, with three friends marked in colour and the distance from you to one of them"></svg>
+</div>
+<form class="card" id="onbForm" novalidate>
+<label class="f">Your name<input id="onbName" maxlength="16" autocomplete="nickname" placeholder="e.g. Riya"></label>
+<fieldset id="onbColors"><legend>Your beacon colour</legend></fieldset>
+<button class="btn pri big" type="submit">Start a new crew</button>
+<p class="or">or join a friend's crew</p>
+<div class="row"><input id="onbCode" maxlength="8" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Crew code, e.g. K7XQ2" aria-label="Crew code"><button class="btn" type="button" id="onbJoin">Join</button></div>
+<p class="err" id="onbErr" role="alert"></p>
+</form>
+<div>
+<p class="sampleNote">Sample crew: yours appears here once you start or join one.</p>
+<ul class="board" id="sampleBoard"></ul>
+</div>
+</section>
+
+<style>
+.g2{display:grid;gap:16px}
+@media (min-width:900px){.g2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;column-gap:24px}}
+.col{display:grid;gap:16px}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.meet{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.meetTxt{font-size:23px;font-weight:800;line-height:1.15;overflow-wrap:anywhere}.meetTxt.none{font-size:18px;font-weight:650}
+.meet .btn{background:rgba(255,255,255,.4);border-color:transparent;color:var(--acc-ink)}
+.meet input{background:#fff;color:#24000f;border-color:transparent}
+.q{font-size:23px;font-weight:800;line-height:1.1}
+.compose textarea{font-size:18px;resize:vertical;min-height:84px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.chips button{flex:none;min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--pan2);cursor:pointer;font-size:15px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.tog{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-weight:600;color:var(--ink)}
+.tog input{width:22px;height:22px;accent-color:var(--acc);margin:0;flex:none}
+.prev{font-size:14px;color:var(--mute);background:#130a19;border-radius:10px;padding:8px 10px;overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:8px}.acts .pri{flex:1 1 100%}.acts .btn:not(.pri){flex:1 1 0}
+.status{font-size:15px;min-height:22px}.status.warn{color:var(--warn)}
+.boardHd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.boardHd .hint{margin-inline-end:auto}
+.empty{color:var(--mute);padding:4px 2px}
+details>summary{cursor:pointer;font-weight:700;min-height:28px}
+</style>
+<main id="app" hidden>
+<section id="tab-crew" class="wrap g2">
+<div class="col">
+<div class="card meet" id="meetBox">
+<div class="hd"><h2>If we get split up</h2><button class="btn" type="button" id="meetEdit">Change</button></div>
+<p class="meetTxt" id="meetTxt"></p>
+<form class="row" id="meetForm" hidden><input id="meetIn" maxlength="100" placeholder="e.g. Gate 4 chai stall, 10:30 pm" aria-label="Meeting point"><button class="btn" type="submit">Save</button></form>
+</div>
+<form class="card compose" id="cmp">
+<label class="q" for="cmpTxt">Where are you right now?</label>
+<textarea id="cmpTxt" maxlength="120" rows="2" placeholder="e.g. Left of stage, under the big speaker tower"></textarea>
+<div class="chips" id="chips" aria-label="Quick places"></div>
+<div class="meta"><label class="tog"><input type="checkbox" id="gpsTog">Add my GPS position</label><span id="cnt">0/120</span></div>
+<p class="hint" id="gpsHint" hidden></p>
+<p class="prev" id="prev"></p>
+<div class="acts">
+<button class="btn pri big" type="submit" id="sendBtn">Send to crew</button>
+<a class="btn" id="smsBtn" href="sms:">Text crew</a>
+<button class="btn" type="button" id="shareBtn">Share</button>
+<button class="btn" type="button" id="copyBtn">Copy</button>
+</div>
+<p class="status" id="cmpStatus" aria-live="polite"></p>
+</form>
+</div>
+<div class="col">
+<div class="boardHd"><h2>Your crew</h2><span class="hint" id="boardSub"></span><button class="btn ghost" type="button" id="refreshBtn">Refresh</button></div>
+<ul class="board" id="board"></ul>
+<p class="empty" id="boardEmpty">No check-ins from friends yet. They show up here after their first update.</p>
+<details class="card">
+<summary>Got a location by SMS or WhatsApp? Paste it</summary>
+<textarea id="pasteIn" rows="3" placeholder="Paste the whole message, e.g. Rahul 9:40pm: Food stalls, last counter. GPS 19.07612,72.87751 (9m) -CrowdPing"></textarea>
+<div class="row"><input id="pasteName" maxlength="16" placeholder="From (if the message has no name)" aria-label="Sender name"><button class="btn" type="button" id="pasteBtn">Add to board</button></div>
+<p class="status" id="pasteStatus" aria-live="polite"></p>
+</details>
+</div>
+</section>
+
+<style>
+.g3{display:grid;gap:16px}
+@media (min-width:900px){.g3{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}}
+.banner{background:var(--pan2);border:1px dashed var(--line);border-radius:var(--r);padding:12px 14px;font-size:15px;margin-bottom:16px}
+.tool p{color:var(--mute)}.tool b{color:var(--ink)}
+.seg{display:flex;gap:8px}
+.seg label{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1px solid var(--line);border-radius:12px;cursor:pointer;font-weight:600}
+.seg input{accent-color:var(--acc);width:18px;height:18px;margin:0}
+.ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--pan2);color:var(--acc);flex:none}.ico svg{width:24px;height:24px}
+details p{margin-top:8px}
+</style>
+<section id="tab-find" class="wrap" hidden>
+<p class="banner" id="sandboxNote" hidden>Inside Claude's preview the page frame blocks Bluetooth, GPS and the compass. They switch on when CrowdPing runs from its own web address (the self-hosted version).</p>
+<div class="g3">
+<article class="card tool">
+<div class="hd"><h2>Screen beacon</h2><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></svg></span></div>
+<p>Hold your phone up high. Your crew looks for a flashing <b id="myColorName">pink</b> screen. Needs no network.</p>
+<div class="seg" role="radiogroup" aria-label="Beacon style"><label><input type="radio" name="bmode" value="pulse">Pulse</label><label><input type="radio" name="bmode" value="steady">Steady</label></div>
+<label class="tog" id="torchRow"><input type="checkbox" id="torchTog">Strobe the flashlight too (Android)</label>
+<button class="btn pri big" type="button" id="beaconBtn">Light up my screen</button>
+<p class="hint">Pulse flashes twice a second, below the three-per-second limit linked to seizures. Use Steady if anyone nearby is sensitive.</p>
+</article>
+<article class="card tool">
+<div class="hd"><h2>Compass to a friend</h2><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/></svg></span></div>
+<p>Points at a friend's last GPS position. GPS needs no internet; expect 5–20 m accuracy in open ground and worse under a roof.</p>
+<select id="cmpFriend" aria-label="Friend"></select>
+<button class="btn pri big" type="button" id="compassBtn">Start compass</button>
+<p class="hint" id="compassHint"></p>
+</article>
+<article class="card tool">
+<div class="hd"><h2>Bluetooth signal finder</h2><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7 10 10-5 4V3l5 4L7 17"/></svg></span></div>
+<p>For the last 10–20 metres. Pick your friend's watch, band, earbuds or phone from the list and follow the meter: stronger means closer.</p>
+<button class="btn pri big" type="button" id="btBtn">Scan nearby devices</button>
+<p class="hint" id="btHint">Works in Chrome on Android and on laptops. iPhone browsers don't support Bluetooth.</p>
+<details><summary>Why it can't find a phone on its own</summary><p>Websites can listen for Bluetooth but can't broadcast it, so two phones running a website never see each other. Your friend needs something that broadcasts: a smartwatch or fitness band, earbuds out of their case, or a free advertiser app such as nRF Connect (Android) or LightBlue (iPhone), named e.g. "CP-Rahul". Bodies absorb Bluetooth, so in a packed crowd expect 10–20 m of range and a jumpy signal: follow the trend, not single readings.</p></details>
+</article>
+</div>
+</section>
+
+<style>
+.g2s{display:grid;gap:16px}
+@media (min-width:700px){.g2s{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+.code{font-size:42px;font-weight:800;letter-spacing:.06em;line-height:1}
+.check,.why{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.check label{display:flex;gap:12px;align-items:flex-start;min-height:44px;cursor:pointer}
+.check input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--acc);flex:none}
+.why li{padding-inline-start:22px;position:relative}
+.why li::before{content:"";position:absolute;left:4px;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--acc)}
+</style>
+<section id="tab-setup" class="wrap g2s" hidden>
+<article class="card">
+<h2>Crew code</h2>
+<p class="code" id="setCode"></p>
+<p class="hint">Anyone with this code can read and post check-ins for this crew.</p>
+<div class="row"><button class="btn pri" type="button" id="inviteBtn">Copy invite</button><button class="btn ghost" type="button" id="leaveBtn">Leave crew</button></div>
+<p class="hint" id="syncMode"></p>
+</article>
+<article class="card">
+<h2>You</h2>
+<label class="f">Name<input id="setName" maxlength="16" autocomplete="nickname"></label>
+<fieldset id="setColors"><legend>Beacon colour</legend></fieldset>
+</article>
+<article class="card">
+<h2>SMS backup numbers</h2>
+<textarea id="phones" rows="4" placeholder="Rahul 98200 12345&#10;Anita +91 99300 67890" aria-label="Crew phone numbers"></textarea>
+<p class="hint">One per line. Kept on this phone only; Text crew puts them all in one SMS.</p>
+</article>
+<article class="card">
+<h2>Before you leave home</h2>
+<ul class="check" id="checklist"></ul>
+</article>
+<article class="card">
+<h2>When the network dies</h2>
+<ul class="why">
+<li>Each check-in is about 200 bytes, so it can slip through when bigger apps time out. The app keeps retrying on its own.</li>
+<li>If nothing gets through, tap Text crew. SMS often works when data doesn't, because networks carry it on a separate, higher-priority channel.</li>
+<li>GPS needs no internet. The compass only needs your friend's last position, which can arrive by SMS.</li>
+<li>The screen beacon and Bluetooth finder need no network at all: use them for the last 20 metres.</li>
+</ul>
+<p class="hint" id="dataUsed"></p>
+</article>
+</section>
+</main>
+
+<style>
+.ov{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center}
+.ov .x{position:absolute;top:12px;right:12px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--pan2);font-size:26px;line-height:1;cursor:pointer}
+.ov h2{font-size:28px}
+.huge{font-size:clamp(40px,12vw,72px);font-weight:800;line-height:1}
+.ovp{max-width:38ch;font-size:16px;color:var(--mute)}
+#beaconOv{cursor:pointer;background:#000}
+#beaconOv .bn{background:#000;color:#fff;padding:10px 24px;border-radius:99px;font-size:clamp(32px,10vw,64px);font-weight:800}
+#beaconOv p{background:#000;color:#fff;padding:6px 14px;border-radius:99px;font-size:15px}
+.dial{position:relative;width:min(72vw,300px);aspect-ratio:1;border-radius:50%;border:2px solid var(--line);background:#20112a}
+.rose,.arw{position:absolute;inset:0;transition:transform .25s linear}
+.rose b{position:absolute;top:8px;left:50%;transform:translateX(-50%);font-size:16px;color:var(--mute)}
+.arw svg{width:100%;height:100%;display:block}
+.meter{width:min(86vw,420px);height:28px;border-radius:99px;background:var(--pan2);overflow:hidden;border:1px solid var(--line)}
+.meter i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);z-index:70;background:#fff;color:#1a0b14;padding:10px 16px;border-radius:12px;font-weight:650;font-size:15px;width:max-content;max-width:min(92vw,460px);box-shadow:0 8px 30px rgba(0,0,0,.45)}
+</style>
+<div class="ov" id="beaconOv" role="dialog" aria-modal="true" aria-label="Screen beacon" tabindex="-1" hidden><div class="bn" id="bName"></div><p>Tap anywhere to stop</p></div>
+<div class="ov" id="compassOv" role="dialog" aria-modal="true" aria-label="Compass" hidden>
+<button class="x" type="button" data-close aria-label="Close compass">×</button>
+<h2 id="cName"></h2>
+<div class="dial"><div class="rose" id="rose"><b>N</b></div><div class="arw" id="arw"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8 68 62 50 52 32 62Z" fill="#ff4f8b"/><circle cx="50" cy="50" r="5" fill="#fdf2f8"/></svg></div></div>
+<div class="huge" id="cDist">…</div>
+<p class="ovp" id="cInfo"></p>
+</div>
+<div class="ov" id="btOv" role="dialog" aria-modal="true" aria-label="Bluetooth signal finder" hidden>
+<button class="x" type="button" data-close aria-label="Close Bluetooth finder">×</button>
+<h2 id="btName"></h2>
+<div class="meter"><i id="btBar"></i></div>
+<div class="huge" id="btLabel" style="font-size:clamp(30px,9vw,48px)">Listening…</div>
+<p class="ovp" id="btInfo"></p>
+<label class="tog"><input type="checkbox" id="btSound" checked>Beep and vibrate faster when closer</label>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const COLORS = [['pink', '#ff4f8b'], ['red', '#ff4545'], ['orange', '#ff8a1f'], ['yellow', '#ffd21f'], ['mint', '#2be3a0'], ['cyan', '#2fd3ff'], ['blue', '#6a8dff'], ['violet', '#b07bff']];
+const CHIPS = ['Left of stage', 'Right of stage', 'Front barricade', 'Near the sound desk', 'Food stalls', 'Washrooms', 'Bar', 'Merch stand', 'Entry gate', 'Exit gate', 'Medical tent', 'Charging point'];
+const CHECK = [['join', 'Everyone opens CrowdPing and joins the crew at home, on Wi-Fi'], ['meet', 'Meeting point and time agreed (top of the Crew tab)'], ['nums', 'Crew phone numbers added under SMS backup numbers'], ['batt', 'Phone charged to 100%, power bank packed'], ['open', 'App left open in a tab, or added to the home screen'], ['color', 'Everyone knows each other\'s beacon colour']];
+const MAX = 120, KEEP = 12 * 36e5, KEY = 'crowdping.v1';
+const API = (document.querySelector('meta[name="crowdping-api"]') || {}).content || '/api';
+const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="#22122c"/></svg>';
+const isArt = () => !!(window.claude && typeof window.claude.use === 'function');
+let ART = isArt();
+let S = null, db = null, pollT = 0, busy = false, fails = 0, nextTry = 0, toastT = 0, leaveT = 0, lastFocus = null;
+let geoW = null, myPos = null, geoErr = '', target = null, heading = null, oriOn = false, rot = 0, roseRot = 0;
+let bT = 0, wake = null, torchTr = null;
+let btDev = null, btAbort = null, btEma = null, btLast = 0, btIv = 0, btMode = '', btHist = [], btPresent = null, ac = null, beepT = 0;
+const Sync = { mode: 'pending', ro: false, err: null, live: false, last: 0, unsub: [] };
+const rowEls = new Map();
+
+const now = () => Date.now();
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const withTimeout = (pr, ms) => Promise.race([pr, new Promise((_, rej) => setTimeout(() => rej({ code: 'timeout' }), ms))]);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const okColor = c => /^#[0-9a-f]{6}$/i.test(c) ? c : '#c9adcc';
+const colorName = c => (COLORS.find(x => x[1] === c) || ['bright'])[0];
+const synced = () => Sync.mode === 'db' || Sync.mode === 'http';
+
+function load() {
+  let d = null;
+  try { d = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+  S = Object.assign({ me: null, crew: null, meet: null, phones: '', pings: {}, queue: { ping: null, meet: null }, sent: null, smsAt: null, check: {}, tab: 'crew', bytes: 0, cursor: 0, backend: false, gps: false, bmode: REDUCED ? 'steady' : 'pulse' }, d && typeof d === 'object' ? d : {});
+  if (!S.queue || typeof S.queue !== 'object') S.queue = { ping: null, meet: null };
+  if (!S.pings || typeof S.pings !== 'object') S.pings = {};
+  if (!S.check || typeof S.check !== 'object') S.check = {};
+  for (const id in S.pings) if (!S.pings[id] || now() - S.pings[id].ts > KEEP) delete S.pings[id];
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+function rand(n, abc) { const a = new Uint8Array(n); crypto.getRandomValues(a); return [...a].map(b => abc[b % abc.length]).join(''); }
+const newId = () => rand(10, 'abcdefghijklmnopqrstuvwxyz0123456789');
+const newCode = () => rand(5, 'ABCDEFGHJKMNPQRSTUVWXYZ23456789');
+function hash(s) { let h = 7; for (const c of s) h = (h * 31 + c.codePointAt(0)) >>> 0; return h.toString(36); }
+
+function clock(ts) { const d = new Date(ts), h = d.getHours(); return (h % 12 || 12) + ':' + String(d.getMinutes()).padStart(2, '0') + (h < 12 ? 'am' : 'pm'); }
+function ago(ts) { const s = Math.max(0, (now() - ts) / 1000); if (s < 45) return 'just now'; const m = Math.round(s / 60); if (m < 60) return m + ' min ago'; return Math.floor(m / 60) + ' h ' + (m % 60) + ' min ago'; }
+
+const rad = d => d * Math.PI / 180;
+function dist(a, b) { const dLa = rad(b.lat - a.lat), dLo = rad(b.lon - a.lon); const x = Math.sin(dLa / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLo / 2) ** 2; return 12742000 * Math.asin(Math.min(1, Math.sqrt(x))); }
+function bearing(a, b) { const y = Math.sin(rad(b.lon - a.lon)) * Math.cos(rad(b.lat)); const x = Math.cos(rad(a.lat)) * Math.sin(rad(b.lat)) - Math.sin(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.cos(rad(b.lon - a.lon)); return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360; }
+const cardinal = b => ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(b / 45) % 8];
+const fmtDist = m => m < 1000 ? Math.max(5, Math.round(m / 5) * 5) + ' m' : (m / 1000).toFixed(1) + ' km';
+const turn = (from, to) => from + ((((to - from) % 360) + 540) % 360 - 180);
+
+/* ---------- SMS text: build and read back ---------- */
+const GSM = /^[@£$¥èéùìòÇ\nØø\rÅåΔ_ΦΓΛΩΠΨΣΘΞÆæßÉ !"#¤%&'()*+,\-.\/0-9:;<=>?¡A-ZÄÖÑÜ§¿a-zäöñüà^{}\\[~\]|€]*$/;
+function smsCount(t) { if (GSM.test(t)) { let n = 0; for (const c of t) n += '^{}\\[~]|€'.includes(c) ? 2 : 1; return n <= 160 ? 1 : Math.ceil(n / 153); } return t.length <= 70 ? 1 : Math.ceil(t.length / 67); }
+function msgFor(p) { let t = p.name + ' ' + clock(p.ts) + ': ' + p.text; if (p.lat != null) { if (!/[.!?]$/.test(t)) t += '.'; t += ' GPS ' + p.lat.toFixed(5) + ',' + p.lon.toFixed(5) + ' (' + Math.round(p.acc || 0) + 'm)'; } return t + ' -CrowdPing'; }
+function todayAt(h, m, ap) { if (h < 1 || h > 12 || m > 59) return null; const d = new Date(); d.setHours((h % 12) + (ap === 'p' ? 12 : 0), m, 0, 0); let t = d.getTime(); if (t > now() + 5 * 6e4) t -= 864e5; return t; }
+function parseMsg(raw, from) {
+  let s = String(raw || '').replace(/\s+/g, ' ').trim().replace(/^\[[^\]]{3,40}\]\s*[^:]{1,40}:\s*/, '');
+  if (!s) return null;
+  const g = s.match(/(-?\d{1,2}\.\d{3,})\s*,\s*(-?\d{1,3}\.\d{3,})(?:\s*\(\s*(\d{1,5})\s*m\s*\))?/);
+  let name = '', ts = null, text = s;
+  const h = s.match(/^(.{1,24}?)\s+(\d{1,2}):(\d{2})\s*([ap])\.?\s?m\.?\s*:\s*(.*)$/i);
+  const h2 = h ? null : s.match(/^([^:\d]{1,16}):\s*(.+)$/);
+  if (h) { name = h[1].trim(); ts = todayAt(+h[2], +h[3], h[4].toLowerCase()); text = h[5]; }
+  else if (h2) { name = h2[1].trim(); text = h2[2]; }
+  text = text.replace(/\s*-\s*CrowdPing\b.*$/i, '').replace(/https?:\/\/\S+/g, '')
+    .replace(/\.?\s*(?:GPS\s*)?-?\d{1,2}\.\d{3,}\s*,\s*-?\d{1,3}\.\d{3,}(?:\s*\(\s*\d{1,5}\s*m\s*\))?/i, '')
+    .replace(/^[\s,.;:-]+|[\s,;:-]+$/g, '');
+  if (!text && !g) return null;
+  if (!name && !from) return { needName: true };
+  const p = { name: (name || from).slice(0, 16), text: (text || 'Shared a GPS position').slice(0, MAX), ts: ts || now(), src: 'sms' };
+  if (g) { const la = +g[1], lo = +g[2]; if (Math.abs(la) <= 90 && Math.abs(lo) <= 180) { p.lat = la; p.lon = lo; p.acc = g[3] ? +g[3] : null; } }
+  return p;
+}
+function phoneList() { return String(S.phones || '').split(/[\n,;]+/).map(l => { const m = l.match(/\+?\d[\d\s-]{6,}\d/); return m ? m[0].replace(/[\s-]/g, '') : ''; }).filter(Boolean).slice(0, 20); }
+function smsHref(body) { const n = phoneList(), b = encodeURIComponent(body); if (IOS) return n.length > 1 ? 'sms://open?addresses=' + n.join(',') + '&body=' + b : 'sms:' + (n[0] || '') + '&body=' + b; return 'sms:' + n.join(',') + '?body=' + b; }
+
+/* ---------- small UI helpers ---------- */
+function toast(t) { const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { el.hidden = true; }, 3400); }
+function status(t, warn) { const el = $('#cmpStatus'); el.textContent = t; el.classList.toggle('warn', !!warn); }
+async function copy(t, msg) {
+  try { await navigator.clipboard.writeText(t); toast(msg); return; } catch (e) {}
+  const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+  document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} ta.remove();
+  toast(ok ? msg : 'Copy was blocked. Long-press the message preview to copy it.');
+}
+function show(sel) { lastFocus = document.activeElement; const o = $(sel); o.hidden = false; const x = o.querySelector('[data-close]'); if (x) x.focus(); else o.focus(); }
+function hide(sel) { const o = $(sel); if (o.hidden) return; o.hidden = true; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+function swatches(el, name) { el.insertAdjacentHTML('beforeend', COLORS.map(([n, c]) => '<label class="sw" title="' + n + '"><input type="radio" name="' + name + '" value="' + c + '" aria-label="' + n + '"><span style="--c:' + c + '"></span></label>').join('')); }
+
+/* ---------- board ---------- */
+function rowHTML(p, isMe, ex) {
+  const stale = now() - p.ts > 10 * 6e4;
+  let meta = '';
+  if (ex && ex.dist) meta += '<span class="dir">' + PIN + esc(ex.dist) + '</span>';
+  if (p.src === 'sms') meta += '<span class="tag">via SMS</span>';
+  if (isMe && S.queue.ping && S.queue.ping.ts === p.ts) meta += '<span class="tag hot">waiting to send</span>';
+  if (stale) meta += '<span class="tag">may have moved</span>';
+  if (ex && ex.compass) meta += '<button class="btn" type="button" data-compass="' + esc(p.id) + '">Compass</button>';
+  return '<span class="av" style="--c:' + okColor(p.color) + '">' + esc([...(p.name || '?')][0].toUpperCase()) + '</span><div><div class="mt"><b class="nm">' + esc(p.name) + '</b>' + (isMe ? '<span class="tag">you</span>' : '') +
+    '<span class="tm" data-ts="' + Number(p.ts) + '">' + ago(p.ts) + ' · ' + clock(p.ts) + '</span></div><p class="tx">' + esc(p.text) + '</p>' + (meta ? '<div class="mf">' + meta + '</div>' : '') + '</div>';
+}
+function renderBoard() {
+  if (!S.me) return;
+  const ul = $('#board'), seen = new Set();
+  const list = Object.values(S.pings).filter(p => p && now() - p.ts < KEEP).sort((a, b) => ((a.id === S.me.id) - (b.id === S.me.id)) || b.ts - a.ts);
+  for (const p of list) {
+    const isMe = p.id === S.me.id, ex = {};
+    if (!isMe && p.lat != null) { if (myPos) ex.dist = fmtDist(dist(myPos, p)) + ' ' + cardinal(bearing(myPos, p)); ex.compass = !ART; }
+    const sig = [p.ts, p.text, p.name, p.color, p.src, ex.dist, ex.compass, isMe && S.queue.ping && S.queue.ping.ts === p.ts, now() - p.ts > 6e5].join('|');
+    let li = rowEls.get(p.id);
+    if (!li) { li = document.createElement('li'); li.className = 'm'; rowEls.set(p.id, li); }
+    if (li.dataset.sig !== sig) { li.dataset.sig = sig; li.innerHTML = rowHTML(p, isMe, ex); }
+    li.classList.toggle('old', now() - p.ts > 6e5);
+    if (ul.children[seen.size] !== li) ul.insertBefore(li, ul.children[seen.size] || null);
+    seen.add(p.id);
+  }
+  for (const [id, li] of rowEls) if (!seen.has(id)) { li.remove(); rowEls.delete(id); }
+  $('#boardEmpty').hidden = list.some(p => p.id !== S.me.id);
+}
+function renderSample() {
+  const ul = $('#sampleBoard'); if (ul.childElementCount) return;
+  const t = now();
+  const rows = [
+    [{ id: 's1', name: 'Anita', color: '#ffd21f', text: 'Right of stage, by the yellow flag pole', ts: t - 2 * 6e4 }, { dist: '140 m NE' }],
+    [{ id: 's2', name: 'Rahul', color: '#2fd3ff', text: 'Food stalls, last counter near the exit', ts: t - 6 * 6e4, src: 'sms' }, { dist: '310 m W' }],
+    [{ id: 's3', name: 'Kabir', color: '#2be3a0', text: 'Washroom queue at Gate 3', ts: t - 14 * 6e4 }, {}]
+  ];
+  ul.innerHTML = rows.map(([p, ex]) => '<li class="m' + (t - p.ts > 6e5 ? ' old' : '') + '">' + rowHTML(p, false, ex) + '</li>').join('');
+}
+function drawScene() {
+  const svg = $('#scene'); if (svg.childElementCount) return;
+  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const F = [[250, 92, '#ffd21f', 'Anita'], [92, 150, '#2fd3ff', 'Rahul'], [196, 176, '#ff4f8b', 'You']];
+  let h = '<defs><linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>';
+  h += '<path d="M120 36 78 196H156Z M240 36 204 196H282Z" fill="url(#beam)"/><path d="M54 0H306L288 34H72Z" fill="#3a2149"/><rect x="72" y="34" width="216" height="4" fill="#ff4f8b" opacity=".75"/>';
+  for (let i = 0; i < 240; i++) { const x = 8 + rnd() * 344, y = 52 + (rnd() ** 0.8) * 152; if (F.some(f => Math.hypot(f[0] - x, f[1] - y) < 14)) continue; h += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="2.6" fill="#5b3a6e"/>'; }
+  h += '<path d="M196 176 250 92" stroke="#fdf2f8" stroke-width="1.6" stroke-dasharray="4 4"/><rect x="230" y="126" width="78" height="24" rx="12" fill="#fdf2f8"/><text x="269" y="142.5" text-anchor="middle" font-size="13" font-weight="700" fill="#170c1f">140 m NE</text>';
+  F.forEach(([x, y, c, n]) => { h += '<circle cx="' + x + '" cy="' + y + '" r="22" fill="' + c + '" opacity=".15"/><circle cx="' + x + '" cy="' + y + '" r="13" fill="none" stroke="' + c + '" stroke-width="2" opacity=".65"/><circle cx="' + x + '" cy="' + y + '" r="6.5" fill="' + c + '"/><text x="' + (x + 17) + '" y="' + (y + 5) + '" font-size="14" font-weight="700" fill="#fdf2f8">' + n + '</text>'; });
+  svg.innerHTML = h;
+}
+
+/* ---------- compose ---------- */
+function draft() {
+  const p = { id: S.me.id, name: S.me.name, color: S.me.color, text: $('#cmpTxt').value.replace(/\s+/g, ' ').trim().slice(0, MAX), ts: now(), src: 'app' };
+  if (S.gps && myPos && !ART) { p.lat = myPos.lat; p.lon = myPos.lon; p.acc = myPos.acc; }
+  return p;
+}
+function updDraft() {
+  const n = $('#cmpTxt').value.length;
+  $('#cnt').textContent = n + '/' + MAX; $('#cnt').style.color = n > 100 ? 'var(--warn)' : '';
+  if (!S.me) return;
+  const p = draft(), msg = p.text ? msgFor(p) : '';
+  $('#prev').textContent = msg ? 'SMS: ' + msg + ' · ' + smsCount(msg) + ' SMS' : 'Your SMS preview shows here. Short landmarks work best: stage side, big signs, gate numbers.';
+  $('#smsBtn').href = smsHref(msg || 'Where are you? -CrowdPing');
+}
+function renderChips() {
+  const extra = S.me ? ['Flashing my ' + colorName(S.me.color) + ' beacon', 'Heading to the meeting point'] : [];
+  $('#chips').innerHTML = extra.concat(CHIPS).map(c => '<button type="button">' + esc(c) + '</button>').join('');
+}
+function record(p) { S.pings[p.id] = p; S.queue.ping = p; save(); renderBoard(); updDraft(); setNet(); }
+function kick() { if (synced()) { fails = 0; setTimeout(tick, 30); } cmpStatus(); }
+function cmpStatus() {
+  const q = S.queue.ping; let t = '', warn = false;
+  if (q && S.smsAt === q.ts && !synced()) t = ART ? 'Tried to open your SMS app (' + clock(q.ts) + '). If nothing opened, tap Copy and paste it into an SMS.' : 'Opened your SMS app with this check-in (' + clock(q.ts) + '). Make sure it actually sends.';
+  else if (q && Sync.ro) { t = 'You can read this crew here but not post: only the page owner and invited editors can. Use Text crew instead.'; warn = true; }
+  else if (q && Sync.mode === 'none') { t = 'Saved on this phone only (no live sync here). Use Text crew or Share so your crew gets it.'; warn = true; }
+  else if (q && fails > 0) { const s = Math.max(0, Math.ceil((nextTry - now()) / 1000)); t = 'No signal yet, so it\'s saved. Retrying ' + (s ? 'in ' + s + ' s' : 'now') + '. Or tap Text crew.'; warn = true; }
+  else if (q) t = Sync.mode === 'pending' ? 'Saved. Connecting to your crew…' : 'Sending…';
+  else if (S.sent) t = 'Sent to crew at ' + clock(S.sent) + '.';
+  status(t, warn);
+}
+function renderMeet() {
+  const has = S.meet && S.meet.text;
+  $('#meetTxt').textContent = has ? S.meet.text : 'Agree a spot and a time now, while you can still talk.';
+  $('#meetTxt').classList.toggle('none', !has);
+  $('#meetEdit').textContent = has ? 'Change' : 'Set it';
+}
+function takeMeet(text, ts) {
+  ts = Number(ts) || 0;
+  if (S.queue.meet && S.queue.meet.ts > ts) return;
+  if (!S.meet || ts >= (S.meet.ts || 0)) { S.meet = { text: String(text).slice(0, 100), ts }; renderMeet(); }
+}
+
+/* ---------- sync: Claude page store, your own /api, or none ---------- */
+function setNet() {
+  const q = !!(S.queue.ping || S.queue.meet); let s = 'off', t = 'SMS mode';
+  if (Sync.mode === 'pending') { s = 'wait'; t = 'Connecting…'; }
+  else if (Sync.mode === 'none') t = q ? 'Not synced · SMS mode' : 'SMS mode';
+  else if (!S.crew) { s = 'ok'; t = 'Ready'; }
+  else if (Sync.ro) { s = 'wait'; t = 'Read only'; }
+  else if (fails > 0) { s = 'wait'; t = q ? 'No signal · 1 waiting' : 'No signal · retrying'; }
+  else if (Sync.err) { s = 'wait'; t = Sync.err === 'slow' ? 'Waiting for signal…' : 'Sync paused'; }
+  else if (Sync.mode === 'db' && Sync.live) { s = 'ok'; t = 'Live'; }
+  else if (Sync.last) { s = 'ok'; t = 'Synced ' + ago(Sync.last).replace(' ago', ''); }
+  else { s = 'wait'; t = 'Connecting…'; }
+  $('#net').dataset.s = s; $('#netTxt').textContent = t;
+  $('#boardSub').textContent = Sync.mode === 'db' ? (Sync.live ? 'live' : '') : Sync.mode === 'http' ? (Sync.last ? 'updated ' + ago(Sync.last) : '') : 'no live sync';
+}
+function merge(r) {
+  if (!r || typeof r.id !== 'string' || !r.id) return;
+  const p = { id: r.id.slice(0, 40), name: String(r.name || 'Friend').slice(0, 16), color: okColor(r.color), text: String(r.text || '').slice(0, MAX), ts: Number(r.ts) || now(), src: r.src === 'sms' ? 'sms' : 'app' };
+  if (r.lat != null && r.lon != null && Number.isFinite(+r.lat) && Number.isFinite(+r.lon)) { p.lat = +r.lat; p.lon = +r.lon; p.acc = r.acc != null && Number.isFinite(+r.acc) ? Math.round(+r.acc) : null; }
+  const o = S.pings[p.id];
+  if (!o || p.ts >= o.ts) S.pings[p.id] = p;
+}
+function applyRemote(d) {
+  if (!d || typeof d !== 'object') return;
+  if (Number.isFinite(d.now)) S.cursor = d.now - 5000;
+  if (Array.isArray(d.pings)) d.pings.forEach(merge);
+  if (d.meet && typeof d.meet.meet === 'string') takeMeet(d.meet.meet, d.meet.ts);
+  Sync.last = now(); save(); renderBoard(); renderFriends();
+}
+function wire(p) { const w = { id: p.id, name: p.name, color: p.color, text: p.text, ts: p.ts }; if (p.lat != null) { w.lat = p.lat; w.lon = p.lon; w.acc = p.acc; } return w; }
+async function http(method, path, body) {
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 15000);
+  try {
+    const o = { method, signal: ctl.signal, cache: 'no-store' };
+    if (body) o.body = JSON.stringify(body); // sent as text/plain: no CORS preflight round trip
+    const r = await fetch(API + path + '?since=' + Math.max(0, Math.floor(S.cursor || 0)), o);
+    const txt = await r.text();
+    S.bytes += 350 + (o.body ? o.body.length : 0) + txt.length;
+    if (!r.ok) throw { code: 'http' + r.status };
+    return JSON.parse(txt);
+  } finally { clearTimeout(t); }
+}
+function done(p) { if (S.queue.ping === p) S.queue.ping = null; S.sent = p.ts; }
+async function flush() {
+  const crew = S.crew;
+  if (Sync.mode === 'http') {
+    if (S.queue.meet) { const m = S.queue.meet; applyRemote(await http('POST', '/c/' + crew + '/meet', { meet: m.text, ts: m.ts })); if (S.queue.meet === m) S.queue.meet = null; }
+    if (S.queue.ping) { const p = S.queue.ping; applyRemote(await http('POST', '/c/' + crew, wire(p))); done(p); }
+  } else {
+    if (S.queue.meet) { const m = S.queue.meet; await withTimeout(db.doc('crews/' + crew).set({ meet: m.text, ts: m.ts }), 20000); if (S.queue.meet === m) S.queue.meet = null; }
+    if (S.queue.ping) { const p = S.queue.ping, w = wire(p); delete w.id; await withTimeout(db.doc('crews/' + crew + '/pings/' + p.id).set(w), 20000); done(p); }
+  }
+  save();
+}
+function schedule(ms) { clearTimeout(pollT); nextTry = now() + ms; pollT = setTimeout(tick, ms); }
+async function tick() {
+  clearTimeout(pollT);
+  if (busy || !S.crew || !S.me || !synced()) return;
+  if (Sync.mode === 'http' && document.hidden) return;
+  const pending = () => !Sync.ro && (S.queue.meet || S.queue.ping);
+  busy = true;
+  try {
+    if (pending()) await flush();
+    else if (Sync.mode === 'http') applyRemote(await http('GET', '/c/' + S.crew));
+    fails = 0;
+    if (Sync.mode === 'http') schedule(pending() ? 400 : 20000); else if (pending()) schedule(400);
+  } catch (e) {
+    if (e && e.code === 'invalid_argument') Sync.ro = true;
+    else { fails++; schedule(Math.min(60000, 5000 * 2 ** Math.min(fails, 4))); }
+  } finally { busy = false; }
+  setNet(); cmpStatus(); renderBoard(); renderSetup();
+}
+function unsubscribe() { Sync.unsub.forEach(f => { try { f(); } catch (e) {} }); Sync.unsub = []; Sync.live = false; }
+function subscribe() {
+  unsubscribe(); if (!db || !S.crew) return;
+  const crew = S.crew; let fresh = false;
+  Sync.err = null;
+  const timer = setTimeout(() => { if (!fresh) { Sync.err = 'slow'; setNet(); } }, 10000);
+  try {
+    Sync.unsub.push(db.collection('crews/' + crew + '/pings').onSnapshot(snap => {
+      if (crew !== S.crew) return;
+      if (!snap.metadata.fromCache) { fresh = true; clearTimeout(timer); Sync.err = null; Sync.live = true; Sync.last = now(); }
+      snap.docs.forEach(d => { const v = d.data(); if (v) merge(Object.assign({}, v, { id: d.id })); });
+      save(); renderBoard(); renderFriends(); setNet();
+    }, e => { clearTimeout(timer); Sync.live = false; Sync.err = (e && e.code) || 'error'; setNet(); }));
+    Sync.unsub.push(db.doc('crews/' + crew).onSnapshot(snap => {
+      if (crew !== S.crew || !snap.exists) return;
+      const v = snap.data();
+      if (v && typeof v.meet === 'string') { takeMeet(v.meet, v.ts); save(); }
+    }, () => {}));
+  } catch (e) { clearTimeout(timer); Sync.err = 'error'; setNet(); }
+}
+async function initDb() {
+  Sync.mode = 'pending'; setNet();
+  try { db = await window.claude.use('db'); } catch (e) { db = null; }
+  Sync.mode = db ? 'db' : 'none';
+  if (db && S.crew) subscribe();
+  setNet(); cmpStatus(); renderSetup(); tick();
+}
+async function initHttp() {
+  const local = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  if (location.protocol !== 'https:' && !local) { Sync.mode = 'none'; setNet(); renderSetup(); return; }
+  Sync.mode = S.backend ? 'http' : 'pending'; setNet();
+  if (S.backend) tick();
+  try {
+    const r = await fetch(API + '/health', { cache: 'no-store' });
+    const j = r.ok ? await r.json() : null;
+    if (j && j.ok) { S.backend = true; if (Sync.mode !== 'http') { Sync.mode = 'http'; tick(); } }
+    else { S.backend = false; Sync.mode = 'none'; }
+    save();
+  } catch (e) { if (!S.backend) Sync.mode = 'none'; }
+  setNet(); cmpStatus(); renderSetup();
+}
+
+/* ---------- GPS and compass (self-hosted only) ---------- */
+function gpsHintUpd() {
+  const h = $('#gpsHint'), tog = $('#gpsTog');
+  if (ART) { tog.checked = false; tog.disabled = true; h.hidden = false; h.textContent = 'GPS is blocked inside Claude\'s preview; it works in the self-hosted version.'; return; }
+  if (!navigator.geolocation) { tog.disabled = true; h.hidden = false; h.textContent = 'This browser has no location access.'; return; }
+  tog.checked = !!S.gps; h.hidden = !S.gps;
+  if (S.gps) h.textContent = geoErr || (myPos ? 'GPS fix: accurate to about ' + myPos.acc + ' m.' : 'Waiting for GPS… outdoors this can take up to a minute.');
+}
+function startGeo() {
+  if (geoW != null || ART || !navigator.geolocation) return;
+  geoW = navigator.geolocation.watchPosition(p => {
+    geoErr = ''; myPos = { lat: +p.coords.latitude.toFixed(5), lon: +p.coords.longitude.toFixed(5), acc: Math.round(p.coords.accuracy) };
+    gpsHintUpd(); updDraft(); renderBoard(); drawCompass();
+  }, err => { geoErr = err.code === 1 ? 'Location is blocked. Allow it for this site in your browser settings.' : 'No GPS fix yet. Step out from under roofs if you can.'; gpsHintUpd(); drawCompass(); }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 60000 });
+}
+function stopGeo() { if (geoW != null) navigator.geolocation.clearWatch(geoW); geoW = null; }
+function waitFix(ms) { return new Promise(res => { const t0 = now(); (function chk() { if (myPos || now() - t0 > ms) return res(); setTimeout(chk, 250); })(); }); }
+async function startOri() {
+  if (oriOn) return;
+  const DOE = window.DeviceOrientationEvent; if (!DOE) return;
+  if (typeof DOE.requestPermission === 'function') { try { if (await DOE.requestPermission() !== 'granted') return; } catch (e) { return; } }
+  const onOri = e => {
+    let hd = null;
+    if (typeof e.webkitCompassHeading === 'number' && !isNaN(e.webkitCompassHeading)) hd = e.webkitCompassHeading;
+    else if (e.absolute && e.alpha != null) hd = 360 - e.alpha;
+    if (hd == null) return;
+    hd = (hd + ((screen.orientation && screen.orientation.angle) || 0) + 360) % 360;
+    heading = heading == null ? hd : (turn(heading, hd) * 0.25 + heading * 0.75 + 360) % 360;
+    drawCompass();
+  };
+  addEventListener('ondeviceorientationabsolute' in window ? 'deviceorientationabsolute' : 'deviceorientation', onOri);
+  oriOn = true;
+}
+async function openCompass(id) {
+  if (ART || !S.pings[id]) return;
+  target = id; $('#cName').textContent = 'To ' + S.pings[id].name;
+  show('#compassOv'); startGeo(); drawCompass(); await startOri(); drawCompass();
+}
+function closeCompass() { hide('#compassOv'); target = null; if (!S.gps) stopGeo(); }
+function drawCompass() {
+  if ($('#compassOv').hidden || !target) return;
+  const p = S.pings[target], info = $('#cInfo'), big = $('#cDist');
+  if (!p || p.lat == null) { big.textContent = '?'; info.textContent = 'This friend hasn\'t shared a GPS position.'; return; }
+  if (!myPos) { big.textContent = '…'; info.textContent = geoErr || 'Finding your GPS position. Outdoors this can take up to a minute.'; return; }
+  const d = dist(myPos, p), b = bearing(myPos, p);
+  rot = turn(rot, heading == null ? b : b - heading);
+  roseRot = turn(roseRot, heading == null ? 0 : -heading);
+  $('#arw').style.transform = 'rotate(' + rot + 'deg)'; $('#rose').style.transform = 'rotate(' + roseRot + 'deg)';
+  big.textContent = fmtDist(d);
+  const close = d <= (p.acc || 15) + myPos.acc;
+  info.textContent = (close ? 'You\'re inside GPS accuracy: switch to the screen beacon or Bluetooth. ' : cardinal(b) + ' of you. ') + 'Their fix is from ' + ago(p.ts) + ' (±' + (p.acc || '?') + ' m), yours ±' + myPos.acc + ' m.' + (heading == null ? ' No compass reading on this device: the arrow assumes the top of your phone points north.' : '');
+}
+
+/* ---------- screen beacon + flashlight ---------- */
+async function beaconOn() {
+  const ov = $('#beaconOv'), c = S.me.color, pulse = S.bmode === 'pulse';
+  $('#bName').textContent = S.me.name; ov.style.background = c; show('#beaconOv');
+  let on = true;
+  if (pulse) bT = setInterval(() => { on = !on; ov.style.background = on ? c : '#000'; if (torchTr) torch(on); }, 250);
+  try { if (ov.requestFullscreen) await ov.requestFullscreen(); } catch (e) {}
+  try { if (navigator.wakeLock) wake = await navigator.wakeLock.request('screen'); } catch (e) {}
+  if ($('#torchTog').checked && !ART) startTorch();
+}
+function beaconOff() {
+  clearInterval(bT); bT = 0; hide('#beaconOv');
+  try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
+  try { if (wake) wake.release(); } catch (e) {} wake = null;
+  if (torchTr) { try { torchTr.stop(); } catch (e) {} torchTr = null; }
+}
+async function startTorch() {
+  try {
+    const st = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } } });
+    const tr = st.getVideoTracks()[0], caps = tr.getCapabilities ? tr.getCapabilities() : {};
+    if (!caps.torch || $('#beaconOv').hidden) { tr.stop(); if (!caps.torch) toast('This phone or browser can\'t control the flashlight.'); return; }
+    torchTr = tr; torch(true);
+  } catch (e) { toast('Flashlight access was blocked.'); }
+}
+function torch(on) { if (torchTr) torchTr.applyConstraints({ advanced: [{ torch: on }] }).catch(() => {}); }
+
+/* ---------- Bluetooth signal finder (self-hosted, Chromium) ---------- */
+async function btStart() {
+  const hint = $('#btHint');
+  if (ART) { hint.textContent = 'Blocked inside Claude\'s preview: open the self-hosted version.'; return; }
+  if (!navigator.bluetooth) { hint.textContent = IOS ? 'iPhone browsers don\'t support Bluetooth. Use the screen beacon or the compass.' : 'This browser has no Bluetooth access. Use Chrome on Android or a laptop.'; return; }
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); } catch (e) { ac = null; }
+  try { btDev = await navigator.bluetooth.requestDevice({ acceptAllDevices: true }); }
+  catch (e) { hint.textContent = e && e.name === 'NotFoundError' ? 'No device picked. Ask your friend to switch on a watch, band, earbuds or an advertiser app, then scan again. On Android, Location must be on.' : 'Bluetooth scan failed: ' + ((e && e.message) || e); return; }
+  $('#btName').textContent = btDev.name || 'Unnamed device';
+  btEma = null; btLast = 0; btHist = []; btPresent = null; btMode = 'presence';
+  show('#btOv');
+  if (typeof btDev.watchAdvertisements === 'function') {
+    try { btAbort = new AbortController(); btDev.addEventListener('advertisementreceived', onAdv); await btDev.watchAdvertisements({ signal: btAbort.signal }); btMode = 'rssi'; } catch (e) { btMode = 'presence'; }
+  }
+  btIv = setInterval(drawBt, 1000);
+  if (btMode === 'presence') presence(btDev);
+  drawBt(); beepLoop();
+}
+function onAdv(e) { if (typeof e.rssi !== 'number') return; btLast = now(); btEma = btEma == null ? e.rssi : btEma * 0.7 + e.rssi * 0.3; btHist.push([btLast, btEma]); while (btHist.length && btHist[0][0] < btLast - 8000) btHist.shift(); }
+async function presence(dev) {
+  while (btDev === dev && !$('#btOv').hidden) {
+    try { await withTimeout(dev.gatt.connect(), 8000); btPresent = true; btLast = now(); try { dev.gatt.disconnect(); } catch (e) {} } catch (e) { btPresent = false; }
+    drawBt(); await sleep(4000);
+  }
+}
+function drawBt() {
+  if ($('#btOv').hidden) return;
+  const bar = $('#btBar'), lab = $('#btLabel'), info = $('#btInfo');
+  if (btMode === 'rssi') {
+    const quiet = btLast ? (now() - btLast) / 1000 : 0;
+    if (btEma == null || quiet > 6) { bar.style.width = '0%'; lab.textContent = btEma == null ? 'Listening…' : 'Lost the signal'; info.textContent = btEma == null ? 'Waiting for the device to broadcast. It must be switched on and out of its case.' : 'Nothing heard for ' + Math.round(quiet) + ' s. It may be out of range, asleep, or connected to its phone.'; return; }
+    bar.style.width = Math.max(4, Math.min(100, (btEma + 100) / 60 * 100)) + '%';
+    lab.textContent = btEma >= -55 ? 'Very close' : btEma >= -67 ? 'Close' : btEma >= -80 ? 'Nearby' : 'Far or blocked';
+    const old = btHist.find(x => x[0] >= now() - 5000), tr = old ? btEma - old[1] : 0;
+    info.textContent = (btEma >= -55 ? 'Within a few metres: look around and use the beacon.' : btEma >= -67 ? 'Roughly 5–10 m.' : btEma >= -80 ? 'Roughly 10–25 m.' : 'Over 25 m, or bodies are blocking it.') + ' ' + (tr > 3 ? 'Getting warmer.' : tr < -3 ? 'Getting colder: turn around.' : 'Walk slowly and watch the trend.') + ' Signal ' + Math.round(btEma) + ' dBm.';
+  } else {
+    bar.style.width = btPresent ? '60%' : '0%';
+    lab.textContent = btPresent == null ? 'Checking…' : btPresent ? 'In range' : 'No answer';
+    info.textContent = 'This browser can\'t read signal strength, so it checks whether the device answers a connection. Many earbuds refuse, so "No answer" doesn\'t prove they\'re far. For a live meter, turn on "Experimental Web Platform features" in chrome://flags.' + (btLast ? ' Last answer ' + ago(btLast) + '.' : '');
+  }
+}
+function beep() { if (!ac) return; try { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime; o.frequency.value = 1100; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.25, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + 0.1); } catch (e) {} }
+function beepLoop() {
+  clearTimeout(beepT); if ($('#btOv').hidden) return;
+  let gap = 0;
+  if (btMode === 'rssi' && btEma != null && now() - btLast < 6000) gap = Math.round(1400 - Math.max(0, Math.min(1, (btEma + 95) / 50)) * 1250);
+  else if (btMode === 'presence' && btPresent) gap = 900;
+  if (gap && $('#btSound').checked) { beep(); try { if (navigator.vibrate) navigator.vibrate(25); } catch (e) {} }
+  beepT = setTimeout(beepLoop, gap || 1000);
+}
+function btStop() {
+  clearInterval(btIv); clearTimeout(beepT);
+  try { if (btAbort) btAbort.abort(); } catch (e) {} btAbort = null;
+  if (btDev) { try { btDev.removeEventListener('advertisementreceived', onAdv); } catch (e) {} try { if (btDev.gatt.connected) btDev.gatt.disconnect(); } catch (e) {} }
+  btDev = null; hide('#btOv');
+}
+
+/* ---------- screens ---------- */
+function renderFriends() {
+  const sel = $('#cmpFriend'); if (!S.me || document.activeElement === sel) return;
+  const fs = Object.values(S.pings).filter(p => p.id !== S.me.id && p.lat != null && now() - p.ts < KEEP).sort((a, b) => b.ts - a.ts), cur = sel.value;
+  sel.innerHTML = fs.length ? fs.map(p => '<option value="' + esc(p.id) + '">' + esc(p.name) + ' · ' + ago(p.ts) + '</option>').join('') : '<option value="">No one has shared a GPS position yet</option>';
+  if (fs.some(p => p.id === cur)) sel.value = cur;
+  $('#compassBtn').disabled = !fs.length || ART;
+  $('#compassHint').textContent = ART ? 'Needs the self-hosted version.' : fs.length ? '' : 'Friends appear here when they send a check-in with GPS on, or you paste an SMS that has GPS in it.';
+}
+function renderFind() {
+  $('#sandboxNote').hidden = !ART;
+  $('#myColorName').textContent = colorName(S.me.color);
+  $('#torchRow').hidden = ART || IOS || !(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+  $$('input[name=bmode]').forEach(r => { r.checked = r.value === S.bmode; });
+  $('#btBtn').disabled = ART;
+  if (ART) $('#btHint').textContent = 'Needs the self-hosted version (Chrome on Android or a laptop).';
+}
+function renderChecklist() {
+  const ul = $('#checklist');
+  if (!ul.childElementCount) ul.innerHTML = CHECK.map(([k, t]) => '<li><label><input type="checkbox" value="' + k + '"><span>' + esc(t) + '</span></label></li>').join('');
+  ul.querySelectorAll('input').forEach(i => { i.checked = !!S.check[i.value]; });
+}
+function renderSetup() {
+  if (!S.me) return;
+  $('#setCode').textContent = S.crew || '';
+  if (document.activeElement !== $('#setName')) $('#setName').value = S.me.name;
+  const r = document.querySelector('input[name=sc][value="' + okColor(S.me.color) + '"]'); if (r) r.checked = true;
+  if (document.activeElement !== $('#phones')) $('#phones').value = S.phones || '';
+  $('#syncMode').textContent = ({ db: 'Live sync through this Claude page. Only the page owner and people they invite as editors can post; everyone else can read.', http: 'Live sync through your own server. Check-ins are tiny and retried automatically.', none: 'No live sync where this page is running. Check-ins travel by Text crew or Share, then get pasted in.', pending: 'Connecting…' })[Sync.mode] || '';
+  $('#dataUsed').textContent = Sync.mode === 'http' ? 'Data used by CrowdPing on this phone so far: about ' + (S.bytes / 1024).toFixed(1) + ' KB.' : '';
+  renderChecklist();
+}
+function renderAll() { renderChips(); renderMeet(); updDraft(); gpsHintUpd(); renderBoard(); renderFriends(); renderSetup(); renderFind(); setNet(); cmpStatus(); }
+function go(tab) {
+  if (!['crew', 'find', 'setup'].includes(tab)) tab = 'crew';
+  S.tab = tab; save();
+  ['crew', 'find', 'setup'].forEach(t => { $('#tab-' + t).hidden = t !== tab; });
+  $$('#tabs button').forEach(b => { if (b.dataset.tab === tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  if (tab === 'find') renderFriends();
+  window.scrollTo(0, 0);
+}
+function showApp() { $('#onb').hidden = true; $('#app').hidden = false; $('#tabs').hidden = false; renderAll(); go(S.tab); }
+function showOnb() { $('#onb').hidden = false; $('#app').hidden = true; $('#tabs').hidden = true; drawScene(); renderSample(); }
+function setCrew(code) {
+  S.crew = code; S.pings = {}; S.cursor = 0; S.queue = { ping: null, meet: null }; S.meet = null; S.sent = null; S.smsAt = null; S.tab = 'crew';
+  rowEls.forEach(li => li.remove()); rowEls.clear(); fails = 0; Sync.ro = false; save();
+  if (Sync.mode === 'db') subscribe();
+  if (Sync.mode === 'http') tick();
+}
+function startCrew(code) {
+  const name = $('#onbName').value.replace(/\s+/g, ' ').trim().slice(0, 16), err = $('#onbErr');
+  if (!name) { err.textContent = 'Add your name so friends know who\'s who.'; $('#onbName').focus(); return false; }
+  const color = (document.querySelector('input[name=oc]:checked') || {}).value || COLORS[0][1];
+  S.me = { id: (S.me && S.me.id) || newId(), name, color: okColor(color) };
+  err.textContent = ''; setCrew(code); showApp(); return true;
+}
+
+/* ---------- events ---------- */
+$('#onbForm').addEventListener('submit', e => { e.preventDefault(); if (startCrew(newCode())) toast('Crew created. Copy the invite from Setup and send it to your friends.'); });
+$('#onbJoin').addEventListener('click', () => {
+  const c = $('#onbCode').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (!/^[A-Z0-9]{4,8}$/.test(c)) { $('#onbErr').textContent = 'Crew codes are 4 to 8 letters and numbers.'; $('#onbCode').focus(); return; }
+  if (startCrew(c)) toast('Joined crew ' + c + '.');
+});
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('button[data-tab]'); if (b) go(b.dataset.tab); });
+$('#cmpTxt').addEventListener('input', updDraft);
+$('#chips').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const ta = $('#cmpTxt'), v = ta.value.trim(), add = b.textContent;
+  ta.value = (v ? v.replace(/[.,;\s]+$/, '') + ', ' + add.charAt(0).toLowerCase() + add.slice(1) : add).slice(0, MAX);
+  updDraft();
+});
+$('#cmp').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!$('#cmpTxt').value.trim()) { status('Type where you are first. A landmark works best.', true); $('#cmpTxt').focus(); return; }
+  if (S.gps && !myPos && !ART) { status('Getting a GPS fix…'); await waitFix(6000); }
+  S.smsAt = null; record(draft()); kick();
+});
+$('#smsBtn').addEventListener('click', e => {
+  const p = draft();
+  if (!p.text) { e.preventDefault(); status('Type where you are first, then tap Text crew.', true); $('#cmpTxt').focus(); return; }
+  e.currentTarget.href = smsHref(msgFor(p));
+  S.smsAt = p.ts; record(p); kick();
+  if (ART) toast('If no SMS app opened, tap Copy and paste the message into an SMS.');
+  else if (!phoneList().length) toast('Tip: add your crew\'s numbers in Setup so Text crew fills them in.');
+});
+$('#shareBtn').addEventListener('click', async () => {
+  const p = draft(); if (!p.text) { status('Type where you are first.', true); return; }
+  const t = msgFor(p); S.smsAt = null; record(p); kick();
+  try { await navigator.share({ text: t }); } catch (e) { if (!e || e.name !== 'AbortError') copy(t, 'Copied. Paste it into WhatsApp or an SMS.'); }
+});
+$('#copyBtn').addEventListener('click', () => {
+  const p = draft(); if (!p.text) { status('Type where you are first.', true); return; }
+  S.smsAt = null; record(p); kick(); copy(msgFor(p), 'Copied. Paste it into an SMS or WhatsApp.');
+});
+$('#gpsTog').addEventListener('change', e => { S.gps = e.target.checked; save(); if (S.gps) startGeo(); else if ($('#compassOv').hidden) stopGeo(); gpsHintUpd(); updDraft(); });
+$('#meetEdit').addEventListener('click', () => { const f = $('#meetForm'); f.hidden = !f.hidden; if (!f.hidden) { $('#meetIn').value = S.meet ? S.meet.text : ''; $('#meetIn').focus(); } });
+$('#meetForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const t = $('#meetIn').value.replace(/\s+/g, ' ').trim().slice(0, 100); if (!t) return;
+  S.meet = { text: t, ts: now() }; S.queue.meet = S.meet; save(); renderMeet(); $('#meetForm').hidden = true;
+  if (synced()) { fails = 0; tick(); toast('Meeting point saved for the crew.'); } else toast('Saved on this phone. Tell your crew with Text crew.');
+});
+$('#refreshBtn').addEventListener('click', () => {
+  if (Sync.mode === 'http') { fails = 0; tick(); toast('Checking for updates…'); }
+  else if (Sync.mode === 'db') toast(Sync.live ? 'This crew updates live.' : 'Still connecting. Updates arrive on their own once it does.');
+  else toast('No live sync here. Paste friends\' SMS updates below the board.');
+});
+$('#board').addEventListener('click', e => { const b = e.target.closest('[data-compass]'); if (b) openCompass(b.dataset.compass); });
+$('#pasteBtn').addEventListener('click', () => {
+  const st = $('#pasteStatus'), p = parseMsg($('#pasteIn').value, $('#pasteName').value.replace(/\s+/g, ' ').trim());
+  if (!p) { st.textContent = 'Couldn\'t read that. Paste the whole message.'; st.classList.add('warn'); return; }
+  if (p.needName) { st.textContent = 'Who is this from? Type their name in From, then tap Add again.'; st.classList.add('warn'); $('#pasteName').focus(); return; }
+  const same = Object.values(S.pings).find(x => x.id !== S.me.id && x.name.toLowerCase() === p.name.toLowerCase());
+  p.id = same ? same.id : 'sms-' + hash(p.name.toLowerCase()); p.color = same ? same.color : '#c9adcc';
+  st.classList.remove('warn');
+  if (S.pings[p.id] && S.pings[p.id].ts > p.ts) { st.textContent = 'You already have a newer update from ' + p.name + '.'; return; }
+  S.pings[p.id] = p; save(); renderBoard(); renderFriends();
+  st.textContent = 'Added ' + p.name + '\'s update from ' + clock(p.ts) + (p.lat != null ? (ART ? ', with GPS.' : ', with GPS: tap Compass on their card.') : '.');
+  $('#pasteIn').value = '';
+});
+$('#compassBtn').addEventListener('click', () => { const id = $('#cmpFriend').value; if (id) openCompass(id); });
+$('#beaconBtn').addEventListener('click', beaconOn);
+$('#beaconOv').addEventListener('click', beaconOff);
+$$('input[name=bmode]').forEach(r => r.addEventListener('change', () => { S.bmode = r.value; save(); }));
+$('#btBtn').addEventListener('click', btStart);
+$$('[data-close]').forEach(b => b.addEventListener('click', () => { if (b.closest('#compassOv')) closeCompass(); else btStop(); }));
+$('#setName').addEventListener('change', e => { const v = e.target.value.replace(/\s+/g, ' ').trim().slice(0, 16); if (v) { S.me.name = v; save(); updDraft(); } else e.target.value = S.me.name; });
+$('#setColors').addEventListener('change', e => { if (e.target.name === 'sc') { S.me.color = okColor(e.target.value); save(); renderChips(); renderFind(); } });
+$('#phones').addEventListener('input', e => { S.phones = e.target.value.slice(0, 1000); save(); updDraft(); });
+$('#checklist').addEventListener('change', e => { const i = e.target; if (i.type === 'checkbox') { S.check[i.value] = i.checked; save(); } });
+$('#inviteBtn').addEventListener('click', () => {
+  let t = 'Join my CrowdPing crew. Code: ' + S.crew + '.';
+  t += ART ? ' Open the CrowdPing page I shared and enter the code.' : ' Open ' + location.origin + location.pathname + '?crew=' + S.crew + ' before the gig and keep it open.';
+  if (S.meet && S.meet.text) t += ' If we get split up: ' + S.meet.text.replace(/[.\s]+$/, '') + '.';
+  copy(t, 'Invite copied. Paste it into your group chat.');
+});
+$('#leaveBtn').addEventListener('click', e => {
+  const b = e.currentTarget;
+  if (!leaveT) { b.textContent = 'Tap again to leave'; leaveT = setTimeout(() => { leaveT = 0; b.textContent = 'Leave crew'; }, 4000); return; }
+  clearTimeout(leaveT); leaveT = 0; b.textContent = 'Leave crew';
+  unsubscribe(); S.crew = null; S.pings = {}; S.queue = { ping: null, meet: null }; S.meet = null; S.sent = null; save();
+  rowEls.forEach(li => li.remove()); rowEls.clear(); $('#onbName').value = S.me.name; showOnb(); setNet();
+});
+addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('#beaconOv').hidden) beaconOff(); if (!$('#compassOv').hidden) closeCompass(); if (!$('#btOv').hidden) btStop(); });
+addEventListener('online', () => { fails = 0; tick(); });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) return;
+  tick();
+  if (!$('#beaconOv').hidden && navigator.wakeLock) navigator.wakeLock.request('screen').then(w => { wake = w; }).catch(() => {});
+});
+setInterval(() => { if (S.queue.ping && fails > 0) cmpStatus(); }, 1000);
+setInterval(() => {
+  $$('.tm[data-ts]').forEach(el => { const ts = +el.dataset.ts; el.textContent = ago(ts) + ' · ' + clock(ts); });
+  if (S.me && S.crew) { setNet(); renderBoard(); renderFriends(); updDraft(); }
+}, 20000);
+
+/* ---------- start ---------- */
+load();
+swatches($('#onbColors'), 'oc'); swatches($('#setColors'), 'sc');
+{ const c = (S.me && okColor(S.me.color)) || COLORS[Math.floor(Math.random() * COLORS.length)][1]; const r = document.querySelector('input[name=oc][value="' + c + '"]'); if (r) r.checked = true; }
+if (S.me) $('#onbName').value = S.me.name;
+{ const qc = new URLSearchParams(location.search).get('crew'); if (qc && /^[A-Za-z0-9]{4,8}$/.test(qc)) $('#onbCode').value = qc.toUpperCase(); }
+$('#shareBtn').hidden = ART || !navigator.share;
+if (S.me && S.crew) showApp(); else showOnb();
+if (ART) initDb();
+else {
+  initHttp();
+  setTimeout(() => { if (!ART && isArt()) { ART = true; $('#shareBtn').hidden = true; initDb(); if (S.me && S.crew) renderAll(); } }, 1500);
+  if (location.protocol === 'https:' || location.hostname === 'localhost') {
+    const add = (rel, href) => { const l = document.createElement('link'); l.rel = rel; l.href = href; document.head.appendChild(l); };
+    add('manifest', 'manifest.webmanifest'); add('apple-touch-icon', 'icon-192.png');
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+}
+}
+</script>
+</body>
+</html>
