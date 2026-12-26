@@ -1,6 +1,6 @@
 // CrowdPing service worker: keeps the app itself on the phone so it opens with zero signal.
 // Check-ins (/api/...) always go to the network; the page queues and retries them itself.
-const CACHE = 'crowdping-v1';
+const CACHE = 'crowdping-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {
