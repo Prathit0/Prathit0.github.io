@@ -116,6 +116,9 @@ function when(src, now, past) {
   else if (take(/\b(?:at\s+)?midnight\b/i)) { setTime(0); part = 'late'; }
   if ((m = take(/\b(?:in the |this )?(morning|afternoon|evening|subah|dopahar|shaam|sham)\b(?:\s+(?:ko|me|mein))?/i))) { const w = m[1].toLowerCase(), t = { morning: 9, subah: 9, afternoon: 15, dopahar: 13, evening: 18, shaam: 18, sham: 18 }[w]; if (!time) setTime(t); else if (t >= 13 && +time.slice(0, 2) < 12) setTime(+time.slice(0, 2) + 12, +time.slice(3)); if (/this/i.test(m[0])) on = today; }
 
+  // "in 20 minutes" is a time today
+  if ((m = take(/\b(?:in|after)\s+(\d{1,3}|half an|an|one|two)\s*(min|mins|minutes?|hours?|hrs?)\b|\b(\d{1,3})\s*(minute|min|ghante|ghanta)\s+(?:baad|me|mein)\b/i))) { const q = (m[1] || m[3]).toLowerCase(), n = { 'half an': 0.5, an: 1, one: 1, two: 2 }[q] || +q, g = new Date(+now + n * (/^[hg]/i.test(m[2] || m[4]) ? 36e5 : 6e4)); on = iso(g); setTime(g.getHours(), g.getMinutes()); return { s, on, time, rep, hit }; }
+
   // dates
   const back = past, far = (dd, mm, yy) => { let g = new Date(yy || now.getFullYear(), mm, dd, 12); if (g.getMonth() !== mm) return null; if (!yy) { if (!back && iso(g) < today) g = new Date(now.getFullYear() + 1, mm, dd, 12); if (back && iso(g) > today) g = new Date(now.getFullYear() - 1, mm, dd, 12); } return iso(g); };
   const yr = (v) => (v ? (String(v).length === 2 ? 2000 + +v : +v) : 0);
@@ -178,6 +181,12 @@ export function read(raw, now = new Date(), learnt = {}, force = '') {
   if (!force && lines.length > 2 && lines.slice(1).every((x) => /^[-*•]|^\d+[.)]/.test(x))) return { k: 'note', text: lines[0].replace(/:$/, ''), list: bits(lines.slice(1).join('\n')).map((x) => ({ t: x, d: false })) };
   if (!force && (/^note\b\s*:?/i.test(t) || lines.length > 1)) return { k: 'note', text: lines.length > 1 && !/^note\b/i.test(t) ? t : t.replace(/^note\b\s*:?\s*/i, '') };
 
+  // "study polity for 1 hour" starts a clock now, unless it names a day
+  if (!force) {
+    const H = '(\\d{1,3}(?:\\.5)?)\\s*(min|mins|minutes?|hours?|hrs?|ghante?|ghanta)', a = t.match(new RegExp(`^(?:focus(?:\\s+on)?\\b\\s*)?(.*?)\\s*(?:\\bfor\\s+)?(?<!\\b(?:in|after|every)\\s+)\\b${H}\\b\\s*(?:now|abhi)?$`, 'i')), z = a ? null : t.match(new RegExp(`^${H}\\s+(?:of\\s+)?(\\D.*)$`, 'i'));
+    const what = a ? a[1] : z ? z[3] : '', n = a ? +a[2] : z ? +z[1] : 0, mins = Math.round(n * (/^[hg]/i.test((a ? a[3] : z ? z[2] : '')) ? 60 : 1)), w = n && when(what, now, false);
+    if (n && mins >= 5 && mins <= 240 && !w.on && !w.rep && !w.time && !/₹|\brs\b|\d\s*(?:min|hour|hr)/i.test(what)) return { k: 'focus', text: cut(what) || 'Focus', mins };
+  }
   const did = force === 'pay' || (force !== 'do' && (SPEND.test(t) || (GOT.test(t) && !TODO.test(t)))), ask = !did && (force === 'do' || TODO.test(t) || HINDI.test(t));
   // money with a sign on it is money whatever else is there
   const signed = /\bbalance\b/i.test(t) && !did ? null : t.match(new RegExp(`${SIGN}\\s*${AMT}(?:\\s*\\/-)?|${AMT}\\s*(?:₹|rs\\b\\.?|rupees?\\b|rupaye?\\b|bucks\\b|\\/-)`, 'i'));
@@ -216,7 +225,7 @@ export function readAll(raw, now = new Date(), learnt = {}) {
   if (sms.length > 1) { const all = sms.map((p) => (secret(p) ? null : bank(p, now, learnt))).filter(Boolean); if (all.length > 1) return all; }
   const one = read(t, now, learnt); if (!one || one.k === 'secret' || one.sms || one.list) return one ? [one] : [];
   const lines = t.split('\n').map((x) => x.trim()).filter(Boolean);
-  if (lines.length > 1) { const all = lines.map((x) => read(x, now, learnt)); if (all.every((x) => x && (x.k === 'do' || x.k === 'pay'))) return all; return [one]; }
+  if (lines.length > 1) { const all = lines.map((x) => { const y = read(x, now, learnt); return y?.k === 'focus' ? read(x, now, learnt, 'do') : y; }); if (all.every((x) => x && (x.k === 'do' || x.k === 'pay'))) return all; return [one]; }
   const bits = t.split(/,(?!\d)|;|\s\+\s|\s+(?:and|aur)\s+/i).map((x) => x.trim()).filter(Boolean);
   if (bits.length > 1) { const all = bits.map((x) => read(x, now, learnt)); if (all.every((x) => x?.k === 'pay')) return all; }
   return [one];

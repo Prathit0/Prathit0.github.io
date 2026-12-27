@@ -5,7 +5,7 @@ import { GLOW_KEY, V4_KEY, blankV4, fromV4, looksV3, looksV4, migrateV3, readV3 
 const KEY = 'lifepad_v5';
 export const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36);
 export const today = () => iso(new Date());
-export const blank = () => ({ v: 5, items: [], ticks: {}, own: [], did: {}, small: { goals: ['body', 'mind'], minutes: 10, event: 'none', date: '', start: today(), swaps: {} }, budget: 0, learnt: {}, moods: {} });
+export const blank = () => ({ v: 5, items: [], ticks: {}, own: [], did: {}, small: { goals: ['body', 'mind'], minutes: 10, event: 'none', date: '', start: today(), swaps: {} }, budget: 0, learnt: {}, moods: {}, focus: null, hours: [] });
 const read = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 const isObj = (x) => x && typeof x === 'object' && !Array.isArray(x);
 
@@ -24,13 +24,15 @@ export function clean(o) {
   b.own = (Array.isArray(o.own) ? o.own : []).filter((x) => isObj(x) && typeof x.name === 'string').map((x) => ({ id: str(x.id, 60) || uid(), name: str(x.name, 200) }));
   const s = isObj(o.small) ? o.small : {}; b.small = { ...b.small, goals: Array.isArray(s.goals) ? s.goals.filter((g) => ['body', 'skin', 'style', 'mind', 'voice'].includes(g)) : b.small.goals, minutes: [6, 10, 15, 25].includes(s.minutes) ? s.minutes : 10, event: ['none', 'interview', 'wedding', 'stage'].includes(s.event) ? s.event : 'none', date: date(s.date) || '', start: date(s.start) || today(), swaps: isObj(s.swaps) ? s.swaps : {} };
   b.budget = Math.max(0, +o.budget || 0); b.learnt = Object.fromEntries(Object.entries(isObj(o.learnt) ? o.learnt : {}).filter(([, v]) => typeof v === 'string')); b.moods = isObj(o.moods) ? o.moods : {};
+  b.focus = isObj(o.focus) && +o.focus.start && +o.focus.mins ? { text: str(o.focus.text, 200), mins: Math.min(240, +o.focus.mins), start: +o.focus.start } : null;
+  b.hours = (Array.isArray(o.hours) ? o.hours : []).filter((x) => isObj(x) && date(x.on) && +x.mins > 0).map((x) => ({ on: x.on, h: Math.min(23, Math.max(0, +x.h || 0)), mins: Math.min(300, +x.mins), got: Math.min(1, Math.max(0, +x.got || 0)), text: str(x.text, 200) }));
   return b;
 }
 const fromGlow = (g, d) => { if (g?.start && Array.isArray(g.goals) && g.goals.length) { d.small = { ...d.small, goals: g.goals, minutes: g.minutes || 10, event: g.event || 'none', date: g.date || '', start: g.start, swaps: g.swaps || {} }; Object.entries(g.done || {}).forEach(([day, l]) => { d.ticks[day] = [...new Set([...(d.ticks[day] || []), ...l])]; }); } return d; };
 export function merge(d, more) {
   const by = (a, b) => { const have = new Set(a.map((x) => x.id)); return [...a, ...b.filter((x) => !have.has(x.id))]; };
   const ticks = { ...d.ticks }; Object.entries(more.ticks || {}).forEach(([k, l]) => { ticks[k] = [...new Set([...(ticks[k] || []), ...l])]; });
-  return clean({ ...d, items: by(d.items, more.items || []), own: by(d.own, more.own || []), ticks, did: { ...(more.did || {}), ...d.did }, learnt: { ...(more.learnt || {}), ...d.learnt }, budget: d.budget || more.budget || 0, moods: { ...(more.moods || {}), ...d.moods } });
+  return clean({ ...d, items: by(d.items, more.items || []), own: by(d.own, more.own || []), ticks, did: { ...(more.did || {}), ...d.did }, learnt: { ...(more.learnt || {}), ...d.learnt }, budget: d.budget || more.budget || 0, hours: [...(d.hours || []), ...(more.hours || []).filter((x) => !(d.hours || []).some((y) => y.on === x.on && y.h === x.h && y.text === x.text))], moods: { ...(more.moods || {}), ...d.moods } });
 }
 // Old repeating reminders often carry the date they began on, so they are moved to their next day.
 const v4 = (o) => { const r = fromV4({ ...blankV4(), ...o }), now = today(); r.items = r.items.map((x) => { if (!x.rep || !x.on || x.on >= now) return x; let on = x.on, n = 0; while (on < now && n++ < 20000) on = next(x.rep, on); return { ...x, on }; }); return r; };
@@ -99,3 +101,11 @@ const stamp = (on, time, add = 0) => { const [h, m] = (time || '09:00').split(':
 const rule = (r) => `FREQ=${{ day: 'DAILY', week: 'WEEKLY', month: 'MONTHLY', year: 'YEARLY' }[r.u]}${r.n > 1 ? `;INTERVAL=${r.n}` : ''}${r.u === 'week' && r.d ? `;BYDAY=${r.d.map((x) => ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'][x]).join(',')}` : ''}${r.u === 'month' && r.dom ? `;BYMONTHDAY=${r.dom}` : ''}`;
 export const google = (x) => `https://calendar.google.com/calendar/render?${new URLSearchParams({ action: 'TEMPLATE', text: x.text, dates: `${stamp(x.on, x.time)}/${stamp(x.on, x.time, 15)}`, ...(x.rep ? { recur: `RRULE:${rule(x.rep)}` } : {}) })}`;
 export const calendar = (x) => { const esc = (s) => s.replace(/([\\;,])/g, '\\$1').replace(/\n/g, '\\n'); return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//LifePad//EN', 'BEGIN:VEVENT', `UID:${x.id}@lifepad`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, '')}`, `DTSTART:${stamp(x.on, x.time)}`, `DTEND:${stamp(x.on, x.time, 15)}`, `SUMMARY:${esc(x.text)}`, ...(x.rep ? [`RRULE:${rule(x.rep)}`] : []), 'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${esc(x.text)}`, 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n'); };
+
+/* ---------- time spent on one thing, from the older Hourly Target Tracker ---------- */
+export function focused(d, now = today()) {
+  const from = plus(now, -6), week = d.hours.filter((x) => x.on >= from && x.on <= now).reduce((a, x) => a + x.mins, 0), by = {};
+  d.hours.filter((x) => x.on >= plus(now, -41)).forEach((x) => { const b = (by[Math.floor(x.h / 2) * 2] ||= [0, 0]); b[0] += x.got; b[1]++; });
+  const best = Object.entries(by).filter(([, [, n]]) => n >= 3).sort((a, b) => b[1][0] / b[1][1] - a[1][0] / a[1][1] || b[1][1] - a[1][1])[0];
+  return { week, best: best && Object.values(by).reduce((a, x) => a + x[1], 0) >= 6 ? { h: +best[0], rate: Math.round((best[1][0] / best[1][1]) * 100), n: best[1][1] } : null };
+}

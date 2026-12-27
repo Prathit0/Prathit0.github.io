@@ -5,7 +5,7 @@ import { AREAS, EVENTS } from '../data/actions';
 import { HOLIDAYS } from '../data/holidays';
 import { actions, gap } from '../lib/plan';
 import { CATS, iso, plus, read, readAll, words } from '../lib/read';
-import { calendar, find, finish, fromFile, give, google, money, open, save, sheet, today as todayIs, uid, usual } from '../lib/store';
+import { calendar, find, finish, focused, fromFile, give, google, money, open, save, sheet, today as todayIs, uid, usual } from '../lib/store';
 import Tool from './Tool';
 
 const TABS = [['today', 'Today'], ['money', 'Money'], ['all', 'All']];
@@ -14,7 +14,9 @@ const D = (s, o) => new Date(s + 'T12:00:00').toLocaleDateString('en-IN', o);
 const clock = (t) => { const [h, m] = t.split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
 const dayName = (s, now) => (s === now ? 'today' : s === plus(now, 1) ? 'tomorrow' : s === plus(now, -1) ? 'yesterday' : gap(now, s) > 0 && gap(now, s) < 7 ? D(s, { weekday: 'long' }) : D(s, { weekday: 'short', day: 'numeric', month: 'short', ...(s.slice(0, 4) !== now.slice(0, 4) ? { year: 'numeric' } : {}) }));
 const often = (r) => (r.u === 'week' && r.d?.length === 5 && !r.d.includes(0) && !r.d.includes(6) ? 'every weekday' : r.u === 'week' && r.d ? `every ${r.n > 1 ? r.n + ' weeks on ' : ''}${r.d.map((x) => D(`2026-11-0${x + 1}`, { weekday: r.d.length > 1 ? 'short' : 'long' })).join(', ')}` : r.n > 1 ? `every ${r.n} ${r.u}s` : `every ${r.u}`);
+const span = (m) => [m >= 60 && `${Math.floor(m / 60)} ${m < 120 ? 'hour' : 'hours'}`, m % 60 > 0 && `${m % 60} minutes`].filter(Boolean).join(' ');
 const about = (x, now) => (x.k === 'secret' ? (x.why === 'card' ? 'That looks like a card number. LifePad will not keep it.' : 'That looks like a one-time code or a PIN. LifePad will not keep it.')
+  : x.k === 'focus' ? `${span(x.mins)} on the clock, starting now`
   : x.k === 'pay' ? `${x.in ? 'Got' : 'Spent'} ${rupees(x.amt)} ${dayName(x.on, now)}` : x.k === 'do' ? ['To do', x.on && `${dayName(x.on, now)}${x.time ? ` at ${clock(x.time)}` : ''}`, x.rep && often(x.rep), x.amt && rupees(x.amt)].filter(Boolean).join(', ') : x.list ? `A list of ${x.list.length}` : 'A note');
 
 // 21 bulbs round the mirror: five on top, six down each side, four at the bottom. Each thing finished this week lights one.
@@ -60,11 +62,13 @@ function Box({ d, now, put, setEdit, seed, tell }) {
   useEffect(() => { setCanHear(Boolean(window.SpeechRecognition || window.webkitSpeechRecognition)); return () => rec.current?.abort?.(); }, []);
   useEffect(() => { if (seed) setT(seed); }, [seed]);
   useEffect(() => { const e = box.current; if (e) { e.style.height = 'auto'; e.style.height = Math.min(220, e.scrollHeight + 4) + 'px'; } }, [t]);
-  const got = useMemo(() => { if (!t.trim()) return []; if (!force) return readAll(t, new Date(), d.learnt); const x = read(t, new Date(), d.learnt, force); return x ? [x] : []; }, [t, force, d.learnt]);
+  const busy = Boolean(d.focus), auto = useMemo(() => (t.trim() ? readAll(t, new Date(), d.learnt) : []), [t, d.learnt]), timed = !busy && auto.length === 1 && auto[0].k === 'focus';
+  const got = useMemo(() => { const as = force || (busy && auto.length === 1 && auto[0].k === 'focus' ? 'do' : ''); if (!as) return auto; const x = t.trim() ? read(t, new Date(), d.learnt, as) : null; return x ? [x] : []; }, [t, force, auto, busy, d.learnt]);
   const one = got.length === 1 ? got[0] : null, found = useMemo(() => (one && one.k !== 'secret' && !force ? find(d, t) : []), [d, t, one, force]), often1 = useMemo(() => usual(d, now), [d, now]);
   const reset = () => { setT(''); setForce(''); setCat(''); };
   const add = (list) => {
     const ok = list.filter((x) => x.k !== 'secret'); if (!ok.length) return;
+    if (ok[0].k === 'focus') { put((s) => ({ ...s, focus: { text: ok[0].text, mins: ok[0].mins, start: Date.now() } })); reset(); return; }
     const twice = ok.filter((x) => x.ref && d.items.some((y) => y.ref === x.ref && y.amt === x.amt)), fresh = ok.filter((x) => !twice.includes(x));
     if (!fresh.length) { tell('Already here, so nothing was added.'); reset(); return; }
     const made = fresh.map((x) => ({ id: uid(), at: Date.now(), k: x.k, text: x.text, ...(x.k === 'do' ? { on: x.on || null, time: x.time || '', rep: x.rep || null, amt: x.amt || null, cat: x.cat || 'other', done: null } : x.k === 'pay' ? { amt: x.amt, in: x.in, cat: (one && cat) || x.cat, on: x.on, ref: x.ref || '' } : { list: x.list || null }) }));
@@ -79,17 +83,17 @@ function Box({ d, now, put, setEdit, seed, tell }) {
     try { r.start(); setHear(true); } catch { setHear(false); }
   };
   return <form className="box" onSubmit={(e) => { e.preventDefault(); add(got); }}>
-    <div className="line1"><textarea ref={box} rows={1} value={t} aria-label="Type anything" placeholder="Type anything" enterKeyHint="done" autoCapitalize="sentences" onChange={(e) => { setT(e.target.value); if (!e.target.value) { setForce(''); setCat(''); } }} onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); add(got); } }} />
-      {t.trim() ? <button className="go" disabled={!got.some((x) => x.k !== 'secret')}>Add</button> : canHear && <button type="button" className="go" aria-pressed={hear} onClick={listen}>{hear ? 'Stop' : 'Speak'}</button>}</div>
+    <div className="line1"><textarea ref={box} rows={1} value={t} aria-label="Type anything" placeholder={busy ? 'Put a stray thought here' : 'Type anything'} enterKeyHint="done" autoCapitalize="sentences" onChange={(e) => { setT(e.target.value); if (!e.target.value) { setForce(''); setCat(''); } }} onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); add(got); } }} />
+      {t.trim() ? <button className="go" disabled={!got.some((x) => x.k !== 'secret')}>{one?.k === 'focus' ? 'Start' : 'Add'}</button> : canHear && <button type="button" className="go" aria-pressed={hear} onClick={listen}>{hear ? 'Stop' : 'Speak'}</button>}</div>
     {t.trim() ? <div className="guess" aria-live="polite">
       <p>{got.length > 1 ? `${got.length} things${got.every((x) => x.k === 'pay') ? `, ${rupees(got.reduce((a, x) => a + (x.in ? 0 : x.amt), 0))} spent` : ''}` : one ? about(one, now) : ''}</p>
       {got.length > 1 && <ul>{got.map((x, i) => <li key={i}><b>{x.text}</b> {about(x, now)}</li>)}</ul>}
-      {one && one.k !== 'secret' && <div className="pick">{[['do', 'To do'], ['pay', 'Money'], ['note', 'Note']].map(([k, n]) => <button type="button" key={k} aria-pressed={one.k === k} onClick={() => setForce(k)}>{n}</button>)}
+      {one && one.k !== 'secret' && <div className="pick">{[...(timed ? [['focus', 'Start now']] : []), ['do', 'To do'], ...(timed ? [] : [['pay', 'Money']]), ['note', 'Note']].map(([k, n]) => <button type="button" key={k} aria-pressed={one.k === k} onClick={() => setForce(k === 'focus' ? '' : k)}>{n}</button>)}
         {one.k === 'pay' && !one.in && <select aria-label="Kind of spending" value={cat || one.cat} onChange={(e) => setCat(e.target.value)}>{Object.entries(CATS).map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select>}</div>}
       {force === 'pay' && one?.k !== 'pay' && <p className="soft">Add an amount, like 250.</p>}
       {found.length > 0 && <ul className="found">{found.map((x) => <li key={x.id}><button type="button" onClick={() => setEdit(x.id)}><b>{x.text.slice(0, 90)}</b> {x.k === 'note' ? 'saved note' : about(x, now)}</button></li>)}</ul>}
     </div> : often1.length > 0 ? <div className="pick again" aria-label="Usual payments">{often1.map((x) => <button type="button" key={x.id} onClick={() => add([{ ...x, on: now, ref: '' }])}>{x.text} {rupees(x.amt)}</button>)}</div>
-      : !d.items.length && <ul className="try">{['Call the plumber tomorrow 5pm', 'chai 20, auto 85', 'Rent 25000 every month on 5th', 'Gate code 4471'].map((x) => <li key={x}><button type="button" onClick={() => { setT(x); box.current?.focus(); }}>{x}</button></li>)}</ul>}
+      : !d.items.length && !busy && <ul className="try">{['Call the plumber tomorrow 5pm', 'chai 20, auto 85', 'Rent 25000 every month on 5th', 'Study for 45 minutes', 'Gate code 4471'].map((x) => <li key={x}><button type="button" onClick={() => { setT(x); box.current?.focus(); }}>{x}</button></li>)}</ul>}
   </form>;
 }
 
@@ -103,13 +107,14 @@ function Today({ d, now, put, setEdit, seed, tell }) {
   const monday = plus(now, -((new Date(now + 'T12:00:00').getDay() + 6) % 7)), lit = Array.from({ length: 7 }, (_, i) => plus(monday, i)).reduce((n, k) => n + (d.did[k]?.length || 0) + (d.ticks[k]?.length || 0), 0);
   const tick = (id) => put((s) => { const l = s.ticks[now] || []; return { ...s, ticks: { ...s.ticks, [now]: l.includes(id) ? l.filter((x) => x !== id) : [...l, id] } }; });
   const done = (x) => put((s) => finish(s, x.id, now), x.amt ? `Done, and ${rupees(x.amt)} added to Money.` : x.rep ? 'Done. It comes back next time.' : 'Done.');
-  const m = money(d, now), week = Array.from({ length: 7 }, (_, i) => plus(now, i + 1)).map((k) => [k, open.filter((x) => x.on === k)]).filter(([, l]) => l.length);
+  const m = money(d, now), foc = focused(d, now), week = Array.from({ length: 7 }, (_, i) => plus(now, i + 1)).map((k) => [k, open.filter((x) => x.on === k)]).filter(([, l]) => l.length);
   const hol = HOLIDAYS.find((h) => h.date >= now && gap(now, h.date) <= 45), wd = hol && new Date(hol.date + 'T12:00:00').getDay();
   const swap = (i) => put((s) => ({ ...s, small: { ...s.small, swaps: { ...s.small.swaps, [now]: { ...s.small.swaps?.[now], [i]: (s.small.swaps?.[now]?.[i] || 0) + 1 } } } }));
   const Row = ({ x }) => <li className="row"><button className="tick" aria-label={`Finish ${x.text}`} onClick={() => done(x)} /><button className="what" onClick={() => setEdit(x.id)}><b>{x.text}</b>{(x.time || x.amt || x.rep || x.on !== now) && <span>{[x.on && x.on !== now && `from ${dayName(x.on, now)}`, x.time && clock(x.time), x.amt && rupees(x.amt), x.rep && often(x.rep)].filter(Boolean).join(', ')}</span>}</button>{x.time && x.on >= now && <a className="ring" href={google(x)} target="_blank" rel="noopener noreferrer" aria-label={`Set an alert for ${x.text} in Google Calendar`}>Alert</a>}</li>;
   return <div className="wide">
     <Mirror lit={Math.min(21, lit)}>
       <h1>{D(now, { weekday: 'long' })}, {D(now, { day: 'numeric', month: 'long' })}</h1>
+      {d.focus && <Clock f={d.focus} put={put} />}
       <Box {...{ d, now, put, setEdit, seed, tell }} />
       {late.length + due.length + some.length > 0 && <ul className="rows">{[...late, ...due, ...some.slice(0, 6)].map((x) => <Row key={x.id} x={x} />)}</ul>}
       {some.length > 6 && <a href="#all" className="plain">{some.length - 6} more without a date</a>}
@@ -119,6 +124,7 @@ function Today({ d, now, put, setEdit, seed, tell }) {
     </Mirror>
     <div className="side">
       {(d.budget > 0 || m.spent > 0) && <a className="big" href="#money">{d.budget ? <><strong>{m.todayLeft >= 0 ? rupees(m.todayLeft) : `${rupees(m.todayLeft)} over`}</strong><span>{m.todayLeft >= 0 ? 'safe to spend today' : 'today’s share'}. {m.left >= 0 ? `${rupees(m.left)} left for ${m.days} ${m.days === 1 ? 'day' : 'days'}${m.due ? `, after ${rupees(m.due)} of bills` : ''}.` : `This month is ${rupees(m.left)} over your limit.`}</span></> : <><strong>{rupees(m.spent)}</strong><span>spent this month. Set a monthly limit to see what is safe to spend each day.</span></>}</a>}
+      {foc.week > 0 && <section><h2>{span(foc.week)} of focus this week</h2><p>{foc.best ? `You finish the most between ${clock(`${foc.best.h}:00`)} and ${clock(`${(foc.best.h + 2) % 24}:00`)}: ${foc.best.rate}% of ${foc.best.n} sessions.` : 'After six sessions, LifePad shows which hours suit you best.'}</p></section>}
       {week.length > 0 && <section><h2>Next seven days</h2>{week.map(([k, l]) => <div className="day" key={k}><b>{D(k, { weekday: 'short', day: 'numeric' })}</b><ul>{l.map((x) => <li key={x.id}><button onClick={() => setEdit(x.id)}>{x.text}{x.time && `, ${clock(x.time)}`}{x.amt ? `, ${rupees(x.amt)}` : ''}</button></li>)}</ul></div>)}</section>}
       <section><h2>{lit ? `${lit} done this week` : 'Each thing you finish lights a bulb'}</h2><p>{lit ? (did.length ? `Today: ${did.map((x) => x.text).join(', ')}.` : 'The bulbs go out on Monday morning.') : 'There are 21, and they start again every Monday.'}</p></section>
       {hol && <section><h2>{hol.name}</h2><p>{D(hol.date, { weekday: 'long', day: 'numeric', month: 'long' })}. {wd === 1 || wd === 5 ? 'That makes a three-day weekend.' : wd === 2 ? 'Take Monday off and it is four days.' : wd === 4 ? 'Take Friday off and it is four days.' : ''}</p></section>}
@@ -128,6 +134,15 @@ function Today({ d, now, put, setEdit, seed, tell }) {
   </div>;
 }
 
+// One thing at a time. When the clock ends, one tap says how it went, and that shows which hours suit you.
+function Clock({ f, put }) {
+  const [t, setT] = useState(() => Date.now()), rung = useRef(false), end = f.start + f.mins * 6e4, left = Math.max(0, Math.ceil((end - t) / 1000)), over = left === 0;
+  const [stop, setStop] = useState(false);
+  useEffect(() => { const i = setInterval(() => setT(Date.now()), 500); return () => { clearInterval(i); document.title = 'LifePad: put it down here'; }; }, []);
+  useEffect(() => { document.title = over ? 'Time is up' : `${Math.ceil(left / 60)} min left`; if (over && !rung.current && Date.now() - end < 6e4) { rung.current = true; try { navigator.vibrate?.([200, 100, 200]); const A = new (window.AudioContext || window.webkitAudioContext)(); [0, 0.3, 0.6].forEach((d) => { const o = A.createOscillator(), g = A.createGain(); o.frequency.value = 880; g.gain.setValueAtTime(0.2, A.currentTime + d); g.gain.exponentialRampToValueAtTime(0.001, A.currentTime + d + 0.25); o.connect(g).connect(A.destination); o.start(A.currentTime + d); o.stop(A.currentTime + d + 0.26); }); } catch { /* sound is a bonus */ } } }, [left, over, end]);
+  const log = (got) => { const s = new Date(f.start), mins = Math.max(1, Math.round((Math.min(Date.now(), end) - f.start) / 6e4)); put((o) => ({ ...o, focus: null, hours: [...o.hours, { on: iso(s), h: s.getHours(), mins, got, text: f.text }], ...(got === 1 ? { did: { ...o.did, [iso(s)]: [...(o.did[iso(s)] || []), { id: 'f' + f.start, text: f.text }] } } : {}) }), `${span(mins)} saved.`); };
+  return <div className="count"><p>{f.text}</p>{over || stop ? <><h2>How did it go?</h2><div className="pick">{[['Finished it', 1], ['Some of it', 0.5], ['Not really', 0]].map(([n, v]) => <button key={n} onClick={() => log(v)}>{n}</button>)}</div>{!over && <button className="plain" onClick={() => setStop(false)}>Keep going</button>}</> : <><time role="timer">{Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}</time><button className="go" onClick={() => { if (Date.now() - f.start < 6e4) put((o) => ({ ...o, focus: null })); else setStop(true); }}>Stop</button></>}</div>;
+}
 function Sheet({ title, close, children }) {
   const box = useRef(null); useEffect(() => { const e = box.current; if (!e.open) e.showModal(); }, []);
   return <dialog className="sheet" ref={box} onClose={close} onClick={(e) => { if (e.target === box.current) box.current.close(); }} aria-label={title}><div><div className="hd"><h2>{title}</h2><button className="plain" onClick={() => box.current.close()}>Close</button></div>{children}</div></dialog>;

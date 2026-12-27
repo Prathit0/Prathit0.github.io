@@ -1,6 +1,6 @@
 import '@fontsource-variable/sofia-sans-semi-condensed';
 import './globals.css';
-const title = 'UPSC Saathi: the whole syllabus on one sheet', description = 'Darken a bubble when you have read a topic. Take CSAT tests with UPSC marking, find out when your guesses pay, and learn India\'s place in 13 world rankings. Free, no account, works without internet.';
+const title = 'UPSC Saathi: the whole syllabus on one sheet', description = 'Darken a bubble when you have read a topic. Take GS and CSAT tests with UPSC marking, find out when your guesses pay, and learn India\'s place in 13 world rankings. Free, no account, works without internet.';
 const B = process.env.NEXT_PUBLIC_BASE, SITE = process.env.NEXT_PUBLIC_SITE;
 export const metadata = {
   metadataBase: new URL(SITE + '/'), title, description, alternates: { canonical: './' },

@@ -2,7 +2,7 @@
 import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState } from 'react';
 import { useStore, add, drop, patch, id, day, shift, nice, daysTo, streakOf, backup, check, restore } from '../lib/store';
-import { Bubble, Csat, Guess } from './Test';
+import { Bubble, Exam, Guess } from './Test';
 import { PAPERS, TOTAL, MARKS, DAYS, SUBJECTS, MAINS, BOOKS } from '../data/syllabus';
 
 const India = dynamic(() => import('./India'), { ssr: false, loading: () => <p role="status" style={{ paddingTop: 28 }}>Opening…</p> });
@@ -60,7 +60,7 @@ function Today({ s, set, ready, go, due, tell }) {
     <section>
       {left !== null && !edit ? <><h1 className="big">{left > 0 ? `${left} day${left === 1 ? '' : 's'} to ${s.exam.name}` : left === 0 ? `${s.exam.name} is today` : `${s.exam.name} is over`}</h1>
         <p className="soft" style={{ marginTop: 8 }}>{nice(s.exam.date, { day: 'numeric', month: 'long', year: 'numeric' })}. <button style={{ textDecoration: 'underline', minHeight: 44 }} onClick={() => setEdit(true)}>Change</button></p></>
-        : <><h1 className="big">The whole UPSC syllabus on one sheet</h1><p style={{ marginTop: 10, maxWidth: '58ch' }}>Darken a bubble when you have read a topic, made notes or revised it. Take marked CSAT tests, find out when a guess pays, and learn where India stands. There is no account, and everything stays on this phone.</p>
+        : <><h1 className="big">The whole UPSC syllabus on one sheet</h1><p style={{ marginTop: 10, maxWidth: '58ch' }}>Darken a bubble when you have read a topic, made notes or revised it. Take GS and CSAT tests with UPSC marking, find out when a guess pays, and learn where India stands. There is no account, and everything stays on this phone.</p>
           <div className="set" style={{ margin: '16px 0 4px' }}>{EXAMS.map(([n, x]) => <button key={n} type="button" className="go" onClick={() => { set('exam', { name: n, date: x }); setEdit(false); }}>{n}, {nice(x, { day: 'numeric', month: 'long' })}</button>)}</div><form onSubmit={setExam}><label>Exam<input name="name" defaultValue={s.exam?.name || 'Prelims'} /></label><label>Date<input name="date" type="date" required defaultValue={s.exam?.date} /></label><button className="alt">Use this date</button></form></>}
     </section>
     {left > 0 && !edit && <Pace {...{ s, left, go }} />}
@@ -74,7 +74,7 @@ function Today({ s, set, ready, go, due, tell }) {
       <section><div className="head"><h3>Habits</h3></div><ul>{s.habits.map((h) => <li className="row" key={h.id}><div>{h.label}</div><Bubble on={log['habit_' + h.id]} mark="✓" label={`${h.label}, done`} onClick={() => now && flip('habit_' + h.id)} /></li>)}</ul></section>
     </div>
     <section className="two"><div><p className="sum">{mcq} of 20 MCQs</p><div className="meter"><i style={{ width: Math.min(100, mcq * 5) + '%' }} /></div></div><div><p className="sum">{ans} of 5 answers</p><div className="meter"><i style={{ width: Math.min(100, ans * 20) + '%' }} /></div></div></section>
-    <section className="set"><button className="go" onClick={() => go('test')}>Take a CSAT test</button><button className="alt" onClick={() => go('revise')}>All revision</button><button className="alt" onClick={() => go('sheet')}>{pct(darkened(s), TOTAL * 4)}% of the sheet is dark</button></section>
+    <section className="set"><button className="go" onClick={() => go('test')}>Take a test</button><button className="alt" onClick={() => go('revise')}>All revision</button><button className="alt" onClick={() => go('sheet')}>{pct(darkened(s), TOTAL * 4)}% of the sheet is dark</button></section>
   </>;
 }
 
@@ -117,8 +117,8 @@ function Sheet({ s, set, tell }) {
 }
 
 function Practice({ s, set, tell }) {
-  const [m, setM] = useState('csat'), Room = { csat: Csat, guess: Guess, pre: Pre, mains: Main }[m];
-  return <section>{!s.test && <div className="tabs" role="group" aria-label="What to practise" style={{ flexWrap: 'wrap', paddingBottom: 20 }}>{[['csat', 'CSAT test'], ['guess', 'Guess or skip'], ['mains', 'Mains answers'], ['pre', 'Log MCQs']].map(([k, n]) => <button key={k} className="alt" aria-pressed={m === k} onClick={() => setM(k)}>{n}</button>)}</div>}{s.test ? <Csat {...{ s, set, tell }} /> : <Room {...{ s, set, tell }} />}</section>;
+  const [m, setM] = useState('csat'), Room = { csat: Exam, guess: Guess, pre: Pre, mains: Main }[m];
+  return <section>{!s.test && <div className="tabs" role="group" aria-label="What to practise" style={{ flexWrap: 'wrap', paddingBottom: 20 }}>{[['csat', 'Take a test'], ['guess', 'Guess or skip'], ['mains', 'Mains answers'], ['pre', 'Log MCQs']].map(([k, n]) => <button key={k} className="alt" aria-pressed={m === k} onClick={() => setM(k)}>{n}</button>)}</div>}{s.test ? <Exam {...{ s, set, tell }} /> : <Room {...{ s, set, tell }} />}</section>;
 }
 function Pre({ s, set, tell }) {
   const [f, setF] = useState({ subject: SUBJECTS[0], total: 20, correct: '', year: '', notes: '' }), up = (k) => (e) => setF({ ...f, [k]: e.target.value });

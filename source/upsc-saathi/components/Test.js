@@ -1,28 +1,33 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { PARTS, PASS, SIZES, build, score } from '../lib/csat';
+import { PARTS as P1, PASS, SIZES, build, score } from '../lib/csat';
+import { POLITY } from '../data/polity';
+import { buildGs } from '../lib/gs';
 import { add, day, drop, id, nice } from '../lib/store';
 
+const PARTS = { ...P1, polity: 'Polity', place: 'Places on the map', rank: 'India in world rankings' };
+const GS = [[10, 12], [20, 24], [50, 60]], SUBJECT = { polity: 'Indian Polity', place: 'Geography', rank: 'Current Affairs' }; // the real GS paper: 100 questions in 120 minutes
+const make = (t) => (t.kind === 'gs' ? buildGs(t.size, t.seed, t.seen) : build(t.size, t.seed, t.seen)), each = (t) => (t.kind === 'gs' ? 2 : 2.5);
 const SURE = [['sure', 'Sure'], ['half', 'Half sure'], ['guess', 'Guess']];
 const two = (n) => String(n).padStart(2, '0'), signed = (n) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(Math.round(n * 100) / 100)}`;
 export const Bubble = ({ on, mark, label, onClick }) => <button className="b" aria-pressed={!!on} aria-label={label} onClick={onClick}><span aria-hidden="true">{mark}</span></button>;
 
-/* ---------- a marked CSAT test ---------- */
-export function Csat({ s, set, tell }) {
+/* ---------- a marked test, CSAT or GS ---------- */
+export function Exam({ s, set, tell }) {
   const [seen, setSeen] = useState(null); // the result being read
   if (s.test) return <Run {...{ s, set }} done={(r) => setSeen(r)} />;
   if (seen) return <Result r={seen} back={() => setSeen(null)} />;
-  const start = (size, mins) => { const now = Date.now(); set('test', { seed: Math.random().toString(36).slice(2, 10), size, start: now, end: now + mins * 6e4, at: 0, a: {}, seen: s.seen }); scrollTo(0, 0); };
+  const start = (kind, size, mins) => { const now = Date.now(); set('test', { kind, seed: Math.random().toString(36).slice(2, 10), size, start: now, end: now + mins * 6e4, at: 0, a: {}, seen: s.seen }); scrollTo(0, 0); };
   return <>
-    <h1 className="big">A CSAT test, marked the UPSC way</h1>
-    <p style={{ margin: '10px 0 18px', maxWidth: '62ch' }}>The same pace as the real paper: 90 seconds a question, 2.5 marks for a right answer, a third of that off for a wrong one. You need one mark in three to pass. Numbers and reasoning are made fresh each time, so no two tests are alike.</p>
-    <div className="set">{SIZES.map(([n, m]) => <button key={n} className={n === 20 ? 'go' : 'alt'} onClick={() => start(n, m)}>{n} questions, {m} minutes</button>)}</div>
-    {s.tests.length > 0 && <section><h2 style={{ marginBottom: 10 }}>Past tests</h2><ul>{s.tests.slice(0, 30).map((t) => <li className="row" key={t.id}><div>{t.score} of {t.max}<small>{nice(t.date)}, {t.ok} right, {t.bad} wrong, {t.blank} blank</small></div><b>{t.score >= t.max * PASS ? 'Pass' : 'Below'}</b><button className="x" aria-label={`Delete the test of ${nice(t.date)}`} onClick={() => { set('tests', drop(t.id)); tell('Test deleted.', () => set('tests', (l) => [t, ...l])); }}>✕</button></li>)}</ul></section>}
-    <p className="soft" style={{ marginTop: 22, maxWidth: '62ch' }}>These are practice questions written for this site, not past UPSC questions. The real paper has 80 questions and longer passages, so do full past papers from <a href="https://upsc.gov.in" rel="noopener">upsc.gov.in</a> too.</p>
+    <h1 className="big">A test, marked the UPSC way</h1>
+    <p style={{ margin: '10px 0 0', maxWidth: '62ch' }}>The pace and the negative marking of the real papers. A wrong answer costs a third of a right one.</p>
+    {[['gs', 'General Studies', 'Polity, places on the map, and India in world rankings. 2 marks each.', GS], ['csat', 'CSAT', 'Comprehension, numbers and reasoning. 2.5 marks each, and one mark in three to pass. Numbers are made fresh each time.', SIZES]].map(([k, n, about, sizes]) => <section key={k}><h2>{n}</h2><p style={{ margin: '6px 0 12px', maxWidth: '62ch' }}>{about}</p><div className="set">{sizes.map(([q, m]) => <button key={q} className={q === 20 ? 'go' : 'alt'} onClick={() => start(k, q, m)}>{q} questions, {m} minutes</button>)}</div></section>)}
+    {s.tests.length > 0 && <section><h2 style={{ marginBottom: 10 }}>Past tests</h2><ul>{s.tests.slice(0, 30).map((t) => <li className="row" key={t.id}><div>{t.kind === 'gs' ? 'GS' : 'CSAT'}, {t.score} of {t.max}<small>{nice(t.date)}, {t.ok} right, {t.bad} wrong, {t.blank} blank</small></div><b>{t.kind === 'gs' ? `${Math.round((t.score / t.max) * 100)}%` : t.score >= t.max * PASS ? 'Pass' : 'Below'}</b><button className="x" aria-label={`Delete the test of ${nice(t.date)}`} onClick={() => { set('tests', drop(t.id)); tell('Test deleted.', () => set('tests', (l) => [t, ...l])); }}>✕</button></li>)}</ul></section>}
+    <p className="soft" style={{ marginTop: 22, maxWidth: '62ch' }}>These are practice questions, not past UPSC questions, and GS here covers only three parts of the paper. Do full past papers from <a href="https://upsc.gov.in" rel="noopener">upsc.gov.in</a> too.</p>
   </>;
 }
 function Run({ s, set, done }) {
-  const t = s.test, qs = useMemo(() => build(t.size, t.seed, t.seen), [t.size, t.seed]), i = Math.min(t.at, qs.length - 1), q = qs[i], got = t.a[i] || [-1, '']; // eslint-disable-line react-hooks/exhaustive-deps
+  const t = s.test, qs = useMemo(() => make(t), [t.size, t.seed]), i = Math.min(t.at, qs.length - 1), q = qs[i], got = t.a[i] || [-1, '']; // eslint-disable-line react-hooks/exhaustive-deps
   const [now, setNow] = useState(() => Date.now()), [ask, setAsk] = useState(false), head = useRef(null);
   useEffect(() => { const x = setInterval(() => setNow(Date.now()), 500); return () => clearInterval(x); }, []);
   useEffect(() => { head.current?.focus({ preventScroll: true }); scrollTo(0, 0); }, [i]);
@@ -30,9 +35,11 @@ function Run({ s, set, done }) {
   const finish = () => {
     const conf = { sure: [0, 0], half: [0, 0], guess: [0, 0] }, parts = {}; let ok = 0, bad = 0;
     qs.forEach((x, k) => { const p = (parts[x.part] ||= [0, 0]); p[1]++; const [o, c] = t.a[k] || [-1]; if (o < 0) return; const r = o === x.c; if (r) { ok++; p[0]++; } else bad++; const y = conf[c] || conf.sure; y[1]++; if (r) y[0]++; });
-    const row = { id: id(), date: day(), size: t.size, seed: t.seed, seen: t.seen, a: t.a, ok, bad, blank: qs.length - ok - bad, score: score(ok, bad), max: qs.length * 2.5, mins: Math.max(1, Math.round((Math.min(Date.now(), t.end) - t.start) / 6e4)), conf, parts };
-    set('tests', (l) => [row, ...l].slice(0, 200)); if (ok + bad) set('prelims_log', add({ date: day(), subject: 'CSAT', total: ok + bad, correct: ok, year: '', time_taken: '', notes: `${t.size} question test` }));
-    set('seen', (l) => { const n = [...new Set([...l, ...qs.map((x) => x.pid).filter(Boolean)])]; return n.length >= 8 ? [] : n; }); set('test', null); done(row); scrollTo(0, 0);
+    const m = each(t), row = { id: id(), date: day(), kind: t.kind || 'csat', size: t.size, seed: t.seed, seen: t.seen, a: t.a, ok, bad, blank: qs.length - ok - bad, score: score(ok, bad, m), max: qs.length * m, mins: Math.max(1, Math.round((Math.min(Date.now(), t.end) - t.start) / 6e4)), conf, parts };
+    set('tests', (l) => [row, ...l].slice(0, 200)); 
+    const by = {}; qs.forEach((x, k) => { const o = t.a[k]?.[0] ?? -1; if (o < 0) return; const y = (by[t.kind === 'gs' ? SUBJECT[x.part] : 'CSAT'] ||= [0, 0]); y[1]++; if (o === x.c) y[0]++; });
+    Object.entries(by).forEach(([subject, [c, n]]) => set('prelims_log', add({ date: day(), subject, total: n, correct: c, year: '', time_taken: '', notes: `${t.size} question test` })));
+    set('seen', (l) => { let n = [...new Set([...l, ...qs.map((x) => x.pid).filter(Boolean)])]; const isLaw = (x) => /^p\d+$/.test(x); if (n.filter(isLaw).length >= POLITY.length) n = n.filter((x) => !isLaw(x)); if (n.filter((x) => !isLaw(x)).length >= 8) n = n.filter(isLaw); return n; }); set('test', null); done(row); scrollTo(0, 0);
   };
   useEffect(() => { if (left === 0) finish(); }, [left === 0]); // eslint-disable-line react-hooks/exhaustive-deps
   const go = (k) => { setAsk(false); up({ at: Math.max(0, Math.min(qs.length - 1, k)) }); };
@@ -50,11 +57,11 @@ function Run({ s, set, done }) {
   </div>;
 }
 function Result({ r, back }) {
-  const qs = useMemo(() => build(r.size, r.seed, r.seen), [r]), line = Math.round(r.max * PASS * 100) / 100;
+  const qs = useMemo(() => make(r), [r]), m = each(r), line = Math.round(r.max * PASS * 100) / 100;
   return <>
     <h1 className="big">{r.score} of {r.max}</h1>
-    <p style={{ margin: '8px 0 18px', maxWidth: '60ch' }}>{r.score >= line ? `That clears the pass line, which is ${line} here.` : `The pass line here is ${line}, so you were ${Math.round((line - r.score) * 100) / 100} short.`} {r.ok} right, {r.bad} wrong and {r.blank} blank in {r.mins} {r.mins === 1 ? 'minute' : 'minutes'}. Wrong answers cost you {Math.round((r.bad * 250) / 3) / 100}.</p>
-    <div className="two"><section style={{ paddingTop: 0 }}><h2 style={{ marginBottom: 8 }}>How sure you were</h2><ul>{SURE.map(([k, l]) => { const [a, n] = r.conf[k]; return <li className="row" key={k}><div>{l}<small>{n ? `${a} right out of ${n}` : 'none'}</small></div><b>{n ? `${signed(score(a, n - a))} marks` : ''}</b></li>; })}</ul></section>
+    <p style={{ margin: '8px 0 18px', maxWidth: '60ch' }}>{r.kind === 'gs' ? 'The Prelims cut-off changes every year, so watch your own trend. ' : r.score >= line ? `That clears the pass line, which is ${line} here.` : `The pass line here is ${line}, so you were ${Math.round((line - r.score) * 100) / 100} short.`} {r.ok} right, {r.bad} wrong and {r.blank} blank in {r.mins} {r.mins === 1 ? 'minute' : 'minutes'}. Wrong answers cost you {Math.round((r.bad * m * 100) / 3) / 100}.</p>
+    <div className="two"><section style={{ paddingTop: 0 }}><h2 style={{ marginBottom: 8 }}>How sure you were</h2><ul>{SURE.map(([k, l]) => { const [a, n] = r.conf[k]; return <li className="row" key={k}><div>{l}<small>{n ? `${a} right out of ${n}` : 'none'}</small></div><b>{n ? `${signed(score(a, n - a, m))} marks` : ''}</b></li>; })}</ul></section>
       <section style={{ paddingTop: 0 }}><h2 style={{ marginBottom: 8 }}>By part</h2><ul>{Object.entries(r.parts).map(([k, [a, n]]) => <li className="row" key={k}><div>{PARTS[k]}</div><b>{a} of {n}</b></li>)}</ul></section></div>
     <section><h2 style={{ marginBottom: 10 }}>Every question, with the reason</h2>{qs.map((q, i) => { const o = r.a[i]?.[0] ?? -1, ok = o === q.c; return <details className="rev" key={i} open={!ok && o >= 0}><summary><b>{i + 1}. {o < 0 ? 'Blank' : ok ? 'Right' : 'Wrong'}</b><span>{q.q.split('\n')[0]}</span></summary><div>{q.passage && (i === 0 || qs[i - 1].passage !== q.passage) && <blockquote>{q.passage}</blockquote>}<p style={{ whiteSpace: 'pre-line' }}>{q.q}</p><p><b>{'ABCD'[q.c]}. {q.o[q.c]}</b>{o >= 0 && !ok && ` You chose ${'ABCD'[o]}. ${q.o[o]}`}</p><p>{q.why}</p></div></details>; })}</section>
     <div className="set" style={{ marginTop: 20 }}><button className="go" onClick={back}>Take another</button></div>

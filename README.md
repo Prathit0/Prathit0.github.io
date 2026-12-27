@@ -3,8 +3,8 @@
 | App | Folder | What it is for |
 |---|---|---|
 | **NEEV** | `source/neev` | Learning. A check that finds the gap a few classes back, five questions a day to fill it, 162 chapters, English pronunciation, worksheets for teachers, 23 games, 69 technologies explained |
-| **LifePad** | `source/lifepad` | Your day. One box that turns “chai 20” or “call the plumber tomorrow 5pm” into money or a task, and shows what is safe to spend today |
-| **UPSC Saathi** | `source/upsc-saathi` | The exam. The syllabus on one sheet, CSAT tests with UPSC marking, when a guess pays, and India in 13 world rankings |
+| **LifePad** | `source/lifepad` | Your day. One box that turns “chai 20” or “call the plumber tomorrow 5pm” into money or a task, shows what is safe to spend today, and starts a clock for “study for 45 minutes” |
+| **UPSC Saathi** | `source/upsc-saathi` | The exam. The syllabus on one sheet, GS and CSAT tests with UPSC marking, when a guess pays, and India in 13 world rankings |
 | **CrowdPing** | `source/crowdping` | Friends. Find them in a crowd, play 12 party games on one phone, split the bill with UPI codes |
 
 ## Put an app on Vercel
