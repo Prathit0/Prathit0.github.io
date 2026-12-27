@@ -1,14 +1,18 @@
 import Head from 'next/head'
+import Link from 'next/link'
 import { useEffect, useMemo, useState } from 'react'
 import SiteNav from '../components/SiteNav'
 import {
-  GROUPS, getGroup, buildChapterQuestions, chapterTopicNotes, QUESTIONS_PER_CHAPTER,
+  GROUPS, TOTAL_CHAPTERS, getGroup, buildChapterQuestions, chapterTopicNotes, QUESTIONS_PER_CHAPTER,
 } from '../lib/curriculum'
 import { loadLearn, saveLearn } from '../lib/store'
 
+// The wall is built from the ground up, so the youngest class is the lowest course.
+const COURSES = [...GROUPS].reverse()
+
 export default function LearnPage() {
   const [progress, setProgress] = useState({})
-  const [groupId, setGroupId] = useState('class6')
+  const [groupId, setGroupId] = useState(null) // null = the whole wall
   const [chapterIdx, setChapterIdx] = useState(null) // null = group view
   const [variant, setVariant] = useState(0)
   const [answers, setAnswers] = useState([])
@@ -20,12 +24,12 @@ export default function LearnPage() {
     // The address says what is open: #class8 is a path, #class8/3 is its third chapter. So Back works, and a brick can link here.
     const at = () => {
       const [gid, n] = window.location.hash.slice(1).split('/')
-      const g = GROUPS.find((x) => x.id === gid) || GROUPS.find((x) => x.id === loadLearn().lastGroup) || GROUPS[0]
+      const g = GROUPS.find((x) => x.id === gid)
       const i = Number(n) - 1
-      setGroupId(g.id)
+      setGroupId(g ? g.id : null)
       setVariant(0)
       setAnswers(new Array(QUESTIONS_PER_CHAPTER).fill(null))
-      setChapterIdx(Number.isInteger(i) && g.chapters[i] ? i : null)
+      setChapterIdx(g && Number.isInteger(i) && g.chapters[i] ? i : null)
       window.scrollTo(0, 0)
     }
     at()
@@ -35,7 +39,7 @@ export default function LearnPage() {
   }, [])
 
   const group = getGroup(groupId)
-  const chapter = chapterIdx !== null ? group.chapters[chapterIdx] : null
+  const chapter = group && chapterIdx !== null ? group.chapters[chapterIdx] : null
   const questions = useMemo(
     () => (chapter ? buildChapterQuestions(groupId, chapterIdx, variant) : []),
     [groupId, chapterIdx, variant, chapter]
@@ -47,6 +51,8 @@ export default function LearnPage() {
     return Object.keys(gp).filter((k) => gp[k] && gp[k].total).length
   }
 
+  const laid = (g, i) => Boolean(progress[g.id]?.[i]?.total)
+  const all = GROUPS.reduce((n, g) => n + g.chapters.filter((_, i) => laid(g, i)).length, 0)
   const pickGroup = (gid) => {
     window.location.hash = gid
     const next = { ...progress, lastGroup: gid }
@@ -91,12 +97,32 @@ export default function LearnPage() {
       <SiteNav active="learn" />
       <main>
 
-      {chapterIdx === null ? (
+      {!group ? (
+        <>
+          <section className="hero"><div className="hero-inner compact">
+            <h1 className="hero-title">{all ? `${all} of ${TOTAL_CHAPTERS} chapters done` : `${TOTAL_CHAPTERS} chapters, one brick each`}</h1>
+            <p className="hero-sub">Each brick is {QUESTIONS_PER_CHAPTER} questions, and every answer tells you why. Finish one and it turns orange. Tap a class to read its chapter names.</p>
+          </div></section>
+          <section className="wall" aria-label="All chapters">
+            <div className="wall-in">
+              {COURSES.map((g) => (
+                <div className="course" key={g.id}>
+                  <a href={`#${g.id}`} style={{ minHeight: 44, display: 'flex', alignItems: 'center' }}>{g.name}</a>
+                  <div className="bricks">{g.chapters.map((c, i) => <a key={i} href={`#${g.id}/${i + 1}`} title={c.title} className={`bk${laid(g, i) ? ' laid' : ''}`} aria-label={`${i + 1}, ${g.name}: ${c.title}${laid(g, i) ? ', done' : ''}`}>{i + 1}</a>)}</div>
+                </div>
+              ))}
+            </div>
+            <div className="ground" />
+          </section>
+          <section className="section tight"><p style={{ fontSize: '1.1rem' }}>Not sure where to start? <Link href="/" style={{ textDecoration: 'underline', fontWeight: 700 }}>Take the gap check</Link>. Teaching a class? <Link href="/sheets" style={{ textDecoration: 'underline', fontWeight: 700 }}>Make a worksheet</Link>.</p></section>
+        </>
+      ) : chapterIdx === null ? (
         <>
           <section className="hero">
             <div className="hero-inner compact fade-in">
-              <h1 className="hero-title">Pick your class, then a chapter</h1>
-              <p className="hero-sub">Each chapter is {QUESTIONS_PER_CHAPTER} questions. Every answer tells you why. There are no marks and no clock, and you can ask for a fresh set as often as you like.</p>
+              <a href="#" className="back-link">The whole wall</a>
+              <h1 className="hero-title">{group.name}</h1>
+              <p className="hero-sub">{group.tagline} There are no marks and no clock, and you can ask for a fresh set as often as you like.</p>
             </div>
           </section>
 
@@ -115,9 +141,8 @@ export default function LearnPage() {
               ))}
             </div>
 
-            <p className="group-tagline">{group.tagline}</p>
-            <div className="section-head" style={{ marginBottom: 18 }}>
-              <h2>{group.name}</h2>
+            <div className="section-head" style={{ margin: '18px 0' }}>
+              <h2>Chapters</h2>
               <span className="count">
                 {ready ? `${doneCount(groupId)}/${group.chapters.length} chapters done` : `${group.chapters.length} chapters`}
                 

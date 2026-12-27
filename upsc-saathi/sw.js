@@ -1,5 +1,5 @@
 // Lets the app open without internet. Pages come from the network first; built files never change, so they come from the phone.
-const B = '/upsc-saathi/', C = 'upsc-saathi-4';
+const B = new URL('./', self.location).pathname, C = 'upsc-saathi-5';
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(C).then((c) => c.addAll([B, B + 'icon-192.png']))); });
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x.startsWith('upsc-') && x !== C).map((x) => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {

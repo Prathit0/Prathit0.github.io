@@ -2,9 +2,11 @@ import '@fontsource/rozha-one/latin-400.css'
 import '@fontsource-variable/public-sans'
 import '../styles/globals.css'
 import '../styles/nav.css'
+import '../styles/today.css'
+import '../styles/sheets.css'
 import Head from 'next/head'
 
-const title = 'NEEV: build your foundation, one brick at a time'
+const title = 'NEEV: find the brick you are missing'
 export default function MyApp({ Component, pageProps }) {
   return (
     <>

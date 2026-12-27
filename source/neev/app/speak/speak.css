@@ -1,0 +1,2 @@
+:root{--wall:#1c4b9c;--paper:#dfeafa;--topbar-bg:#dfeafa;--card:#fff;--ink:#10264f;--ink-soft:#3d5279;--line:#b9cfee;--margin-red:#1c4b9c}
+.topbar a{text-decoration:none}@media(min-width:701px){.topbar-inner::after{content:"";width:76px}}

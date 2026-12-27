@@ -1,11 +1,9 @@
 # LifePad
 
-Your day on one page, in two rooms. The Mirror gives you three small things a day for your body, skin, style, mind and voice, and each one lights a bulb. Organise holds tasks, money, notes, habits, reminders, lists and holidays. It joins two older projects, GlowOS and LifePad.
+One box for tasks, money and notes. It joins two older projects, LifePad and GlowOS.
 
-Live at https://prathit0.github.io/lifepad/
-
-- `data/actions.js` holds every small action. Add new ones at the end of a list.
-- `lib/plan.js` picks the day's three. They always fit the minutes the person chose.
-- `components/Glow.js` is the Mirror, `components/Pad.js` is Organise.
-- The public holidays are a list near the top of `Pad.js`. They run to the end of 2027; add the next year when the government publishes it.
-- Everything is saved in the browser. Organise has a backup file that also opens backups from the old LifePad.
+- `lib/read.js` reads a line of English or Hinglish, or a bank message, and works out what it is. It never sends anything anywhere, and it refuses one-time codes, PINs and card numbers.
+- `lib/store.js` keeps the data, repeats, budget and backups. `lib/old.js` brings over what every earlier version saved.
+- `components/App.js` is the screen. `components/Tool.js` is the timer for the small daily things in `data/actions.js`.
+- `data/holidays.js` runs to the end of 2027. Add the next year when the government publishes it.
+- `public/sw.js` opens it without a signal, and catches text shared from other apps on Android once LifePad is installed.

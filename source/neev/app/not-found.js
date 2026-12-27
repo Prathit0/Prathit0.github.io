@@ -1,2 +1,1 @@
-import Link from 'next/link';
-export default function NotFound() { return <div className="phead"><h1>That page isn't here</h1><p className="sub"><a href="/neev/">See the wall</a><Link href="/tech#topics">See all technologies</Link></p></div>; }
+export default function NotFound() { return <main style={{ maxWidth: 560, margin: '0 auto', padding: '18vh 24px' }}><h1 style={{ fontFamily: "'Rozha One',serif", fontWeight: 400, fontSize: 44, lineHeight: 1.1 }}>That page isn't here</h1><p style={{ marginTop: 18, fontSize: 18 }}><a href={process.env.NEXT_PUBLIC_BASE + '/'} style={{ textDecoration: 'underline' }}>Go to today's five questions</a></p></main>; }

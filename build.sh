@@ -1,8 +1,9 @@
 #!/bin/bash
-# Builds the sites in source/ and puts the finished copy in the folder visitors see.
+# Builds the apps in source/ and puts the finished copies where GitHub Pages shows them.
+# CrowdPing sits at the top of the address; the others each have a folder.
 set -e; cd "$(dirname "$0")"
-for s in ${@:-neev lifepad house-party-fun ucharan-helper upsc-saathi india-index}; do
-  echo "== $s"; rm -rf "./$s"
-  if [ -f "source/$s/package.json" ]; then (cd "source/$s"; [ -d node_modules ] || npm ci --no-audit --no-fund; npx next build); cp -r "source/$s/out" "$s"
-  else mkdir "$s"; cp -r "source/$s/"* "$s/"; rm -f "$s/README.md"; fi
+for s in ${@:-crowdping neev lifepad upsc-saathi}; do
+  echo "== $s"; (cd "source/$s"; [ -d node_modules ] || npm ci --no-audit --no-fund; npm run build)
+  if [ "$s" = crowdping ]; then rm -rf _next play split index.html; rm -rf source/crowdping/out/404 source/crowdping/out/_not-found source/crowdping/out/404.html; cp -r source/crowdping/out/. .
+  else rm -rf "./$s"; cp -r "source/$s/out" "$s"; fi
 done

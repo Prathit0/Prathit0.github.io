@@ -4,7 +4,7 @@ import { HABITS } from '../data/syllabus';
 
 // Everything lives in this phone's browser, under the same names the old guest mode used, so old entries carry over.
 const PRE = 'upsc_guest_';
-const EMPTY = { timetable: [], prelims_log: [], mains_log: [], books: [], habits: HABITS, discipline_log: {}, streak: { count: 0, last_date: null }, syllabus: {}, optional_topics: [], revise: [], focus: [], focus_on: null, exam: null };
+const EMPTY = { timetable: [], prelims_log: [], mains_log: [], books: [], habits: HABITS, discipline_log: {}, streak: { count: 0, last_date: null }, syllabus: {}, optional_topics: [], revise: [], focus: [], focus_on: null, exam: null, test: null, tests: [], calib: [], seen: [], marks_log: {} };
 const read = (k) => { try { const v = localStorage.getItem(PRE + k); return v === null ? EMPTY[k] : JSON.parse(v) ?? EMPTY[k]; } catch { return EMPTY[k]; } };
 
 export function useStore() {
@@ -34,7 +34,7 @@ export const daysTo = (str) => Math.round((new Date(str + 'T00:00:00') - new Dat
 
 // A day counts if anything was ticked, logged or timed on it.
 export function streakOf(s) {
-  const on = new Set([...s.prelims_log, ...s.mains_log, ...s.focus].map((r) => r.date));
+  const on = new Set([...s.prelims_log, ...s.mains_log, ...s.focus, ...s.tests].map((r) => r.date));
   Object.entries(s.discipline_log).forEach(([d, v]) => { if (Object.values(v).some(Boolean)) on.add(d); });
   let d = day(), n = 0; if (!on.has(d)) d = shift(d, -1);
   while (on.has(d)) { n++; d = shift(d, -1); }
@@ -53,7 +53,7 @@ export function check(text) { // returns the backup, or null if this is not one 
     const o = JSON.parse(text); if (o.app !== 'upsc-saathi') return null;
     const ok = Object.keys(EMPTY).every((k) => o[k] === undefined || o[k] === null || (Array.isArray(EMPTY[k]) === Array.isArray(o[k]) && typeof o[k] === 'object'));
     const has = (list, ...keys) => (list || []).every((r) => r && keys.every((x) => typeof r[x] === 'string'));
-    const rows = has(o.timetable, 'id', 'day', 'subject', 'start_time') && has(o.revise, 'id', 'topic', 'due') && has(o.habits, 'id', 'label') && has(o.books, 'id', 'title') && has(o.prelims_log, 'id', 'date', 'subject') && has(o.mains_log, 'id', 'date', 'question') && has(o.focus, 'date');
+    const rows = has(o.timetable, 'id', 'day', 'subject', 'start_time') && has(o.revise, 'id', 'topic', 'due') && has(o.habits, 'id', 'label') && has(o.books, 'id', 'title') && has(o.prelims_log, 'id', 'date', 'subject') && has(o.mains_log, 'id', 'date', 'question') && has(o.focus, 'date') && has(o.tests, 'id', 'date', 'seed') && has(o.calib, 'id', 'date') && [...(o.tests || []), ...(o.calib || [])].every((r) => r.conf && ['sure', 'half', 'guess'].every((k) => Array.isArray(r.conf[k])));
     return ok && rows ? o : null;
   } catch { return null; }
 }
