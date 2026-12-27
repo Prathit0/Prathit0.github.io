@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CrowdPing</title>
 <meta name="claude:search" content="CrowdPing is a low-data friend finder for concerts and festivals. You join a crew with a short code, type where you are in one text box, and see everyone's latest check-in with how long ago it was sent. It falls back to SMS, turns your screen into a flashing colour beacon, and adds a GPS compass and Bluetooth signal meter when self-hosted. A dark plum phone app with bright per-person colours, like a find-my-friends or meetup locator.">
+<meta name="description" content="Find your friends at a concert when the network is jammed. Tiny check-ins, a live crew radar, SMS backup and a flashing screen beacon. Free, no sign-up.">
+<link rel="canonical" href="https://prathit0.github.io/">
+<meta property="og:type" content="website"><meta property="og:title" content="CrowdPing: find your crew when the network dies"><meta property="og:description" content="Tiny check-ins, a live radar and SMS backup for concerts and festivals. Free, no sign-up."><meta property="og:url" content="https://prathit0.github.io/"><meta property="og:image" content="https://prathit0.github.io/share.png"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#170c1f">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta name="crowdping-api" content="https://jekgwsbjmftertmxyzhs.supabase.co/functions/v1/crowdping">
@@ -70,7 +73,7 @@ legend{font-weight:650;margin-bottom:8px;padding:0}
 .sampleNote{font-size:13px;color:var(--mute);margin-bottom:8px}
 .board{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .m{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--pan);border:1px solid var(--line);border-radius:var(--r);padding:14px}
-.m.old{opacity:.6}
+.m.old{background:transparent;border-style:dashed}.m.old .av{opacity:.55}
 .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:18px;color:#1a0b14;background:var(--c)}
 .mt{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
 .nm{font-weight:750;font-size:17px}.tm{font-size:13px;color:var(--mute)}
@@ -119,6 +122,9 @@ legend{font-weight:650;margin-bottom:8px;padding:0}
 .prev{font-size:14px;color:var(--mute);background:#130a19;border-radius:10px;padding:8px 10px;overflow-wrap:anywhere}
 .acts{display:flex;flex-wrap:wrap;gap:8px}.acts .pri{flex:1 1 100%}.acts .btn:not(.pri){flex:1 1 0}
 .status{font-size:15px;min-height:22px}.status.warn{color:var(--warn)}
+.radarCard svg{width:100%;max-width:420px;height:auto;display:block;margin:0 auto;touch-action:manipulation}
+.radarCard .blip{cursor:pointer}.radarCard .blip:focus-visible{outline:none}.radarCard .blip:focus-visible .hit{stroke:#fff;stroke-width:2}
+@keyframes sweep{to{transform:rotate(360deg)}}.sweep{animation:sweep 5s linear infinite;transform-origin:0 0}
 .boardHd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.boardHd .hint{margin-inline-end:auto}
 .empty{color:var(--mute);padding:4px 2px}
 details>summary{cursor:pointer;font-weight:700;min-height:28px}
@@ -129,7 +135,8 @@ details>summary{cursor:pointer;font-weight:700;min-height:28px}
 <div class="card meet" id="meetBox">
 <div class="hd"><h2>If we get split up</h2><button class="btn" type="button" id="meetEdit">Change</button></div>
 <p class="meetTxt" id="meetTxt"></p>
-<form class="row" id="meetForm" hidden><input id="meetIn" maxlength="100" placeholder="e.g. Gate 4 chai stall, 10:30 pm" aria-label="Meeting point"><button class="btn" type="submit">Save</button></form>
+<form class="row" id="meetForm" hidden><input id="meetIn" maxlength="100" placeholder="e.g. Gate 4 chai stall, 10:30 pm" aria-label="Meeting point"><button class="btn" type="submit">Save</button><button class="btn" type="button" id="meetPin">Save and pin where I'm standing</button></form>
+<button class="btn" type="button" id="meetGo" hidden>Point me there</button>
 </div>
 <form class="card compose" id="cmp">
 <label class="q" for="cmpTxt">Where are you right now?</label>
@@ -148,6 +155,11 @@ details>summary{cursor:pointer;font-weight:700;min-height:28px}
 </form>
 </div>
 <div class="col">
+<div class="card radarCard">
+<div class="hd"><h2>Crew radar</h2><button class="btn" type="button" id="radarBtn">Turn on GPS</button></div>
+<svg id="radar" viewBox="-170 -170 340 340" role="img" aria-label="Radar with you in the middle"></svg>
+<p class="hint" id="radarHint" aria-live="polite"></p>
+</div>
 <div class="boardHd"><h2>Your crew</h2><span class="hint" id="boardSub"></span><button class="btn ghost" type="button" id="refreshBtn">Refresh</button></div>
 <ul class="board" id="board"></ul>
 <p class="empty" id="boardEmpty">No check-ins from friends yet. They show up here after their first update.</p>
@@ -202,6 +214,7 @@ details p{margin-top:8px}
 <style>
 .g2s{display:grid;gap:16px}
 @media (min-width:700px){.g2s{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+.qr{display:flex;gap:14px;align-items:center;font-weight:650}.qr svg{flex:0 0 148px;width:148px;height:148px;background:#fff;border-radius:12px;display:block}
 .code{font-size:42px;font-weight:800;letter-spacing:.06em;line-height:1}
 .check,.why{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 .check label{display:flex;gap:12px;align-items:flex-start;min-height:44px;cursor:pointer}
@@ -213,6 +226,7 @@ details p{margin-top:8px}
 <article class="card">
 <h2>Crew code</h2>
 <p class="code" id="setCode"></p>
+<div class="qr" id="qrBox" hidden><svg id="qr" role="img" aria-label="QR code that opens CrowdPing with this crew's code filled in"></svg><p>Friends point their camera here to join. No typing.</p></div>
 <p class="hint">Anyone with this code can read and post check-ins for this crew.</p>
 <div class="row"><button class="btn pri" type="button" id="inviteBtn">Copy invite</button><button class="btn ghost" type="button" id="leaveBtn">Leave crew</button></div>
 <p class="hint" id="syncMode"></p>
@@ -230,13 +244,14 @@ details p{margin-top:8px}
 <article class="card">
 <h2>Before you leave home</h2>
 <ul class="check" id="checklist"></ul>
+<button class="btn" type="button" id="instBtn" hidden>Add CrowdPing to my home screen</button>
 </article>
 <article class="card">
 <h2>When the network dies</h2>
 <ul class="why">
 <li>Each check-in is about 200 bytes, so it can slip through when bigger apps time out. The app keeps retrying on its own.</li>
 <li>If nothing gets through, tap Text crew. SMS often works when data doesn't, because networks carry it on a separate, higher-priority channel.</li>
-<li>GPS needs no internet. The compass only needs your friend's last position, which can arrive by SMS.</li>
+<li>GPS needs no internet. The radar and the compass only need your friend's last position, which can arrive by SMS.</li>
 <li>The screen beacon and Bluetooth finder need no network at all: use them for the last 20 metres.</li>
 </ul>
 <p class="hint" id="dataUsed"></p>
@@ -296,6 +311,7 @@ let ART = isArt();
 let S = null, db = null, pollT = 0, busy = false, fails = 0, nextTry = 0, toastT = 0, leaveT = 0, lastFocus = null;
 let geoW = null, myPos = null, geoErr = '', target = null, heading = null, oriOn = false, rot = 0, roseRot = 0;
 let bT = 0, wake = null, torchTr = null;
+let radarOn = false;
 let btDev = null, btAbort = null, btEma = null, btLast = 0, btIv = 0, btMode = '', btHist = [], btPresent = null, ac = null, beepT = 0;
 const Sync = { mode: 'pending', ro: false, err: null, live: false, last: 0, unsub: [] };
 const rowEls = new Map();
@@ -401,7 +417,7 @@ function renderBoard() {
     seen.add(p.id);
   }
   for (const [id, li] of rowEls) if (!seen.has(id)) { li.remove(); rowEls.delete(id); }
-  $('#boardEmpty').hidden = list.some(p => p.id !== S.me.id);
+  $('#boardEmpty').hidden = list.some(p => p.id !== S.me.id); radarSoon();
 }
 function renderSample() {
   const ul = $('#sampleBoard'); if (ul.childElementCount) return;
@@ -457,7 +473,8 @@ function cmpStatus() {
 }
 function renderMeet() {
   const has = S.meet && S.meet.text;
-  $('#meetTxt').textContent = has ? S.meet.text : 'Agree a spot and a time now, while you can still talk.';
+  $('#meetGo').hidden = ART || !spot(); radarSoon();
+  $('#meetTxt').textContent = has ? spotText(S.meet.text) : 'Agree a spot and a time now, while you can still talk.';
   $('#meetTxt').classList.toggle('none', !has);
   $('#meetEdit').textContent = has ? 'Change' : 'Set it';
 }
@@ -581,6 +598,79 @@ async function initHttp() {
   setNet(); cmpStatus(); renderSetup();
 }
 
+
+/* ---------- QR code (byte mode, level M, versions 1 to 5: up to 84 characters) ---------- */
+function qrMatrix(text) {
+  const data = [...new TextEncoder().encode(text)];
+  // version: [data codewords per block, blocks, error-correction codewords per block]
+  const V = [, [16, 1, 10], [28, 1, 16], [44, 1, 26], [32, 2, 18], [43, 2, 24]];
+  let v = 1; while (v < 6 && data.length + 2 > V[v][0] * V[v][1]) v++;
+  if (v > 5) return null;
+  const [per, blocks, ecn] = V[v], n = 17 + 4 * v, total = per * blocks;
+  let bits = '0100' + data.length.toString(2).padStart(8, '0') + data.map(b => b.toString(2).padStart(8, '0')).join('');
+  bits += '0'.repeat(Math.min(4, total * 8 - bits.length)); bits += '0'.repeat((8 - bits.length % 8) % 8);
+  const cw = bits.match(/.{8}/g).map(b => parseInt(b, 2)); for (let i = 0; cw.length < total; i++) cw.push(i % 2 ? 17 : 236);
+  const exp = [], log = []; for (let i = 0, x = 1; i < 255; i++) { exp[i] = x; log[x] = i; x <<= 1; if (x > 255) x ^= 285; }
+  const mul = (a, b) => a && b ? exp[(log[a] + log[b]) % 255] : 0;
+  let gen = [1]; for (let i = 0; i < ecn; i++) { const g = Array(gen.length + 1).fill(0); gen.forEach((c, j) => { g[j] ^= c; g[j + 1] ^= mul(c, exp[i]); }); gen = g; }
+  const bl = [], ec = [];
+  for (let b = 0; b < blocks; b++) { const d = cw.slice(b * per, (b + 1) * per), rem = d.concat(Array(ecn).fill(0)); for (let i = 0; i < d.length; i++) { const f = rem[i]; if (f) gen.forEach((c, j) => { rem[i + j] ^= mul(c, f); }); } bl.push(d); ec.push(rem.slice(d.length)); }
+  const out = []; for (let i = 0; i < per; i++) bl.forEach(d => out.push(d[i])); for (let i = 0; i < ecn; i++) ec.forEach(d => out.push(d[i]));
+  const stream = out.map(b => b.toString(2).padStart(8, '0')).join('') + '0'.repeat(7);
+  const M = Array.from({ length: n }, () => Array(n).fill(null)), put = (r, c, x) => { if (r >= 0 && c >= 0 && r < n && c < n) M[r][c] = x; };
+  const finder = (r, c) => { for (let i = -1; i < 8; i++) for (let j = -1; j < 8; j++) { const e = Math.max(Math.abs(i - 3), Math.abs(j - 3)); put(r + i, c + j, e !== 2 && e < 4 ? 1 : 0); } };
+  finder(0, 0); finder(0, n - 7); finder(n - 7, 0);
+  if (v > 1) for (let i = -2; i < 3; i++) for (let j = -2; j < 3; j++) put(n - 7 + i, n - 7 + j, Math.max(Math.abs(i), Math.abs(j)) !== 1 ? 1 : 0);
+  for (let i = 8; i < n - 8; i++) { M[6][i] = 1 - i % 2; M[i][6] = 1 - i % 2; }
+  const fmt = mask => { let d = mask, e = d << 10; for (let i = 14; i > 9; i--) if (e >> i & 1) e ^= 1335 << (i - 10); return ((d << 10) | e) ^ 21522; }; // level M = 00
+  const setFmt = (A, f) => { for (let i = 0; i < 15; i++) { const b = f >> i & 1; if (i < 6) A[i][8] = b; else if (i < 8) A[i + 1][8] = b; else A[n - 15 + i][8] = b; if (i < 8) A[8][n - 1 - i] = b; else if (i < 9) A[8][7] = b; else A[8][14 - i] = b; } A[n - 8][8] = 1; };
+  setFmt(M, 0); const free = M.map(r => r.map(x => x === null));
+  let k = 0, up = true; for (let c = n - 1; c > 0; c -= 2) { if (c === 6) c--; for (let i = 0; i < n; i++) { const r = up ? n - 1 - i : i; for (const cc of [c, c - 1]) if (free[r][cc]) M[r][cc] = +stream[k++] || 0; } up = !up; }
+  const F = [(r, c) => (r + c) % 2, r => r % 2, (r, c) => c % 3, (r, c) => (r + c) % 3, (r, c) => ((r >> 1) + Math.floor(c / 3)) % 2, (r, c) => r * c % 2 + r * c % 3, (r, c) => (r * c % 2 + r * c % 3) % 2, (r, c) => ((r + c) % 2 + r * c % 3) % 2];
+  let best = null, bs = 1e9;
+  F.forEach((f, m) => { const A = M.map((row, r) => row.map((x, c) => free[r][c] && !f(r, c) ? 1 - x : x)); setFmt(A, fmt(m)); let s = 0;
+    for (const L of [A, A[0].map((_, c) => A.map(r => r[c]))]) for (const row of L) { let run = 1; for (let i = 1; i <= n; i++) { if (i < n && row[i] === row[i - 1]) run++; else { if (run > 4) s += run - 2; run = 1; } } s += (row.join('').match(/(?=10111010000|00001011101)/g) || []).length * 40; }
+    for (let r = 1; r < n; r++) for (let c = 1; c < n; c++) if (A[r][c] === A[r - 1][c] && A[r][c] === A[r][c - 1] && A[r][c] === A[r - 1][c - 1]) s += 3;
+    if (s < bs) { bs = s; best = A; } });
+  return best;
+}
+function drawQr() {
+  const box = $('#qrBox'); if (ART || !S.crew) { box.hidden = true; return; }
+  if (box.dataset.c === S.crew) { box.hidden = false; return; }
+  const m = qrMatrix(location.origin + location.pathname + '?crew=' + S.crew); if (!m) { box.hidden = true; return; }
+  const n = m.length; let d = ''; m.forEach((row, r) => row.forEach((x, c) => { if (x) d += 'M' + (c + 4) + ' ' + (r + 4) + 'h1v1h-1z'; }));
+  $('#qr').setAttribute('viewBox', '0 0 ' + (n + 8) + ' ' + (n + 8)); $('#qr').innerHTML = '<path d="' + d + '" fill="#000" shape-rendering="crispEdges"/>';
+  box.dataset.c = S.crew; box.hidden = false;
+}
+
+/* ---------- crew radar ---------- */
+const spot = () => { const g = S.meet && S.meet.text && S.meet.text.match(/\((-?\d{1,2}\.\d{3,}),\s*(-?\d{1,3}\.\d{3,})\)\s*$/); return g ? { id: 'meet', name: 'Meeting spot', color: '#ffffff', lat: +g[1], lon: +g[2], acc: 10, ts: S.meet.ts } : null; };
+const spotText = t => String(t || '').replace(/\s*\(-?\d{1,2}\.\d{3,},\s*-?\d{1,3}\.\d{3,}\)\s*$/, '');
+let radarQ = 0;
+function radarSoon() { if (!radarQ) radarQ = requestAnimationFrame(() => { radarQ = 0; drawRadar(); }); }
+function drawRadar() {
+  const svg = $('#radar'); if (!S.me || !S.crew || $('#tab-crew').hidden) return;
+  const pts = Object.values(S.pings).filter(p => p.id !== S.me.id && p.lat != null && now() - p.ts < KEEP); const sp = spot(); if (sp) pts.push(sp);
+  const btn = $('#radarBtn'), hint = $('#radarHint'), away = myPos ? pts.map(p => ({ p, d: dist(myPos, p), b: bearing(myPos, p) })).sort((a, b) => a.d - b.d) : [];
+  const steps = [30, 60, 120, 240, 450, 900, 1800, 3600, 9000, 30000, 100000], far = away.length ? away[away.length - 1].d : 0, max = steps.find(s => s >= far * 1.05) || Math.max(far, 100000);
+  const h = heading == null ? 0 : heading, R = 132;
+  let o = '<circle r="150" fill="#130a19"/>' + (REDUCED || !myPos ? '' : '<g class="sweep"><path d="M0 0V-150A150 150 0 0 1 75 -129.9Z" fill="#ff4f8b" opacity=".12"/></g>');
+  for (const k of [1 / 3, 2 / 3, 1]) o += '<circle r="' + R * k + '" fill="none" stroke="#5b3a6e"/>' + (myPos ? '<text x="0" y="' + (R * k + 13) + '" text-anchor="middle" font-size="11" fill="#c9adcc">' + fmtDist(max * k) + '</text>' : '');
+  const nx = Math.sin(rad(-h)) * 158, ny = -Math.cos(rad(-h)) * 158; o += '<text x="' + nx + '" y="' + (ny + 4) + '" text-anchor="middle" font-size="13" font-weight="800" fill="#fdf2f8">N</text>';
+  const placed = [];
+  for (const { p, d, b } of away) {
+    const a = rad(b - h), rr = Math.max(16, d / max * R), x = Math.sin(a) * rr, y = -Math.cos(a) * rr, old = p.id !== 'meet' && now() - p.ts > 6e5;
+    let ly = y + 4; while (placed.some(q => Math.abs(q[1] - ly) < 14 && Math.abs(q[0] - x) < 80)) ly += 14; placed.push([x, ly]);
+    const left = x > 50; o += '<g class="blip" role="button" tabindex="0" data-compass="' + esc(p.id) + '" aria-label="' + esc(p.name + ', ' + fmtDist(d) + ' ' + cardinal(b) + '. Open compass') + '"><circle class="hit" cx="' + x + '" cy="' + y + '" r="22" fill="' + okColor(p.color) + '" opacity="' + (old ? .08 : .18) + '"/>' +
+      (p.id === 'meet' ? '<path d="M' + x + ' ' + (y + 8) + 'v-18l12 5-12 5" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>' : '<circle cx="' + x + '" cy="' + y + '" r="7" fill="' + (old ? 'none' : okColor(p.color)) + '" stroke="' + okColor(p.color) + '" stroke-width="2.5"/>') +
+      '<text x="' + (x + (left ? -14 : 14)) + '" y="' + ly + '" text-anchor="' + (left ? 'end' : 'start') + '" font-size="13" font-weight="700" fill="#fdf2f8" stroke="#130a19" stroke-width="3" paint-order="stroke">' + esc(p.name) + ' ' + fmtDist(d) + '</text></g>';
+  }
+  o += '<path d="M0 -9 6.5 7 0 3.5 -6.5 7Z" fill="#fdf2f8"/>'; svg.innerHTML = o;
+  const need = window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function';
+  btn.hidden = ART || (!!myPos && (oriOn || !need)); btn.textContent = !myPos ? (geoW != null ? 'Finding you…' : 'Turn on GPS') : 'Turn with my phone';
+  hint.textContent = ART ? 'The radar needs GPS, which is blocked inside this preview.' : !myPos ? (geoErr || 'Turn on GPS to see your crew around you. It works with no signal at all.') : !pts.length ? 'Nobody has shared a position yet. Friends appear when they check in with GPS on.' : 'Up is ' + (heading == null ? 'north' : 'where your phone points') + '. Hollow dots are over 10 minutes old. Tap a dot for the compass.';
+}
+
 /* ---------- GPS and compass (self-hosted only) ---------- */
 function gpsHintUpd() {
   const h = $('#gpsHint'), tog = $('#gpsTog');
@@ -593,8 +683,8 @@ function startGeo() {
   if (geoW != null || ART || !navigator.geolocation) return;
   geoW = navigator.geolocation.watchPosition(p => {
     geoErr = ''; myPos = { lat: +p.coords.latitude.toFixed(5), lon: +p.coords.longitude.toFixed(5), acc: Math.round(p.coords.accuracy) };
-    gpsHintUpd(); updDraft(); renderBoard(); drawCompass();
-  }, err => { geoErr = err.code === 1 ? 'Location is blocked. Allow it for this site in your browser settings.' : 'No GPS fix yet. Step out from under roofs if you can.'; gpsHintUpd(); drawCompass(); }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 60000 });
+    gpsHintUpd(); updDraft(); renderBoard(); drawCompass(); radarSoon();
+  }, err => { geoErr = err.code === 1 ? 'Location is blocked. Allow it for this site in your browser settings.' : 'No GPS fix yet. Step out from under roofs if you can.'; gpsHintUpd(); drawCompass(); radarSoon(); }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 60000 });
 }
 function stopGeo() { if (geoW != null) navigator.geolocation.clearWatch(geoW); geoW = null; }
 function waitFix(ms) { return new Promise(res => { const t0 = now(); (function chk() { if (myPos || now() - t0 > ms) return res(); setTimeout(chk, 250); })(); }); }
@@ -609,20 +699,20 @@ async function startOri() {
     if (hd == null) return;
     hd = (hd + ((screen.orientation && screen.orientation.angle) || 0) + 360) % 360;
     heading = heading == null ? hd : (turn(heading, hd) * 0.25 + heading * 0.75 + 360) % 360;
-    drawCompass();
+    drawCompass(); radarSoon();
   };
   addEventListener('ondeviceorientationabsolute' in window ? 'deviceorientationabsolute' : 'deviceorientation', onOri);
   oriOn = true;
 }
 async function openCompass(id) {
-  if (ART || !S.pings[id]) return;
-  target = id; $('#cName').textContent = 'To ' + S.pings[id].name;
+  const to = id === 'meet' ? spot() : S.pings[id]; if (ART || !to) return;
+  target = id; $('#cName').textContent = id === 'meet' ? 'To the meeting spot' : 'To ' + to.name;
   show('#compassOv'); startGeo(); drawCompass(); await startOri(); drawCompass();
 }
-function closeCompass() { hide('#compassOv'); target = null; if (!S.gps) stopGeo(); }
+function closeCompass() { hide('#compassOv'); target = null; if (!S.gps && !radarOn) stopGeo(); radarSoon(); }
 function drawCompass() {
   if ($('#compassOv').hidden || !target) return;
-  const p = S.pings[target], info = $('#cInfo'), big = $('#cDist');
+  const p = target === 'meet' ? spot() : S.pings[target], info = $('#cInfo'), big = $('#cDist');
   if (!p || p.lat == null) { big.textContent = '?'; info.textContent = 'This friend hasn\'t shared a GPS position.'; return; }
   if (!myPos) { big.textContent = '…'; info.textContent = geoErr || 'Finding your GPS position. Outdoors this can take up to a minute.'; return; }
   const d = dist(myPos, p), b = bearing(myPos, p);
@@ -631,7 +721,7 @@ function drawCompass() {
   $('#arw').style.transform = 'rotate(' + rot + 'deg)'; $('#rose').style.transform = 'rotate(' + roseRot + 'deg)';
   big.textContent = fmtDist(d);
   const close = d <= (p.acc || 15) + myPos.acc;
-  info.textContent = (close ? 'You\'re inside GPS accuracy: switch to the screen beacon or Bluetooth. ' : cardinal(b) + ' of you. ') + 'Their fix is from ' + ago(p.ts) + ' (±' + (p.acc || '?') + ' m), yours ±' + myPos.acc + ' m.' + (heading == null ? ' No compass reading on this device: the arrow assumes the top of your phone points north.' : '');
+  info.textContent = (close ? 'You\'re inside GPS accuracy: switch to the screen beacon or Bluetooth. ' : cardinal(b) + ' of you. ') + (target === 'meet' ? 'Pinned ' : 'Their fix is from ') + ago(p.ts) + ' (±' + (p.acc || '?') + ' m), yours ±' + myPos.acc + ' m.' + (heading == null ? ' No compass reading on this device: the arrow assumes the top of your phone points north.' : '');
 }
 
 /* ---------- screen beacon + flashlight ---------- */
@@ -747,7 +837,7 @@ function renderSetup() {
   if (document.activeElement !== $('#phones')) $('#phones').value = S.phones || '';
   $('#syncMode').textContent = ({ db: 'Live sync through this Claude page. Only the page owner and people they invite as editors can post; everyone else can read.', http: 'Live sync through your own server. Check-ins are tiny and retried automatically.', none: 'No live sync where this page is running. Check-ins travel by Text crew or Share, then get pasted in.', pending: 'Connecting…' })[Sync.mode] || '';
   $('#dataUsed').textContent = Sync.mode === 'http' ? 'Data used by CrowdPing on this phone so far: about ' + (S.bytes / 1024).toFixed(1) + ' KB.' : '';
-  renderChecklist();
+  renderChecklist(); drawQr();
 }
 function renderAll() { renderChips(); renderMeet(); updDraft(); gpsHintUpd(); renderBoard(); renderFriends(); renderSetup(); renderFind(); setNet(); cmpStatus(); }
 function go(tab) {
@@ -755,7 +845,7 @@ function go(tab) {
   S.tab = tab; save();
   ['crew', 'find', 'setup'].forEach(t => { $('#tab-' + t).hidden = t !== tab; });
   $$('#tabs button').forEach(b => { if (b.dataset.tab === tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
-  if (tab === 'find') renderFriends();
+  if (tab === 'find') renderFriends(); if (tab === 'crew') radarSoon();
   window.scrollTo(0, 0);
 }
 function showApp() { $('#onb').hidden = true; $('#app').hidden = false; $('#tabs').hidden = false; renderAll(); go(S.tab); }
@@ -775,7 +865,7 @@ function startCrew(code) {
 }
 
 /* ---------- events ---------- */
-$('#onbForm').addEventListener('submit', e => { e.preventDefault(); if (startCrew(newCode())) toast('Crew created. Copy the invite from Setup and send it to your friends.'); });
+$('#onbForm').addEventListener('submit', e => { e.preventDefault(); if (startCrew(newCode())) { go('setup'); toast('Crew created. Let friends scan the code, or copy the invite.'); } });
 $('#onbJoin').addEventListener('click', () => {
   const c = $('#onbCode').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
   if (!/^[A-Z0-9]{4,8}$/.test(c)) { $('#onbErr').textContent = 'Crew codes are 4 to 8 letters and numbers.'; $('#onbCode').focus(); return; }
@@ -812,14 +902,30 @@ $('#copyBtn').addEventListener('click', () => {
   const p = draft(); if (!p.text) { status('Type where you are first.', true); return; }
   S.smsAt = null; record(p); kick(); copy(msgFor(p), 'Copied. Paste it into an SMS or WhatsApp.');
 });
-$('#gpsTog').addEventListener('change', e => { S.gps = e.target.checked; save(); if (S.gps) startGeo(); else if ($('#compassOv').hidden) stopGeo(); gpsHintUpd(); updDraft(); });
-$('#meetEdit').addEventListener('click', () => { const f = $('#meetForm'); f.hidden = !f.hidden; if (!f.hidden) { $('#meetIn').value = S.meet ? S.meet.text : ''; $('#meetIn').focus(); } });
+$('#gpsTog').addEventListener('change', e => { S.gps = e.target.checked; save(); if (S.gps) startGeo(); else if ($('#compassOv').hidden && !radarOn) stopGeo(); gpsHintUpd(); updDraft(); });
+$('#meetEdit').addEventListener('click', () => { const f = $('#meetForm'); f.hidden = !f.hidden; if (!f.hidden) { $('#meetIn').value = S.meet ? spotText(S.meet.text) : ''; $('#meetIn').focus(); } });
 $('#meetForm').addEventListener('submit', e => {
-  e.preventDefault();
-  const t = $('#meetIn').value.replace(/\s+/g, ' ').trim().slice(0, 100); if (!t) return;
+  e.preventDefault(); saveMeet($('#meetIn').value.replace(/\s+/g, ' ').trim().slice(0, 100));
+});
+function saveMeet(t) {
+  if (!t) return;
   S.meet = { text: t, ts: now() }; S.queue.meet = S.meet; save(); renderMeet(); $('#meetForm').hidden = true;
   if (synced()) { fails = 0; tick(); toast('Meeting point saved for the crew.'); } else toast('Saved on this phone. Tell your crew with Text crew.');
+}
+$('#meetPin').hidden = isArt() || !navigator.geolocation;
+$('#meetPin').addEventListener('click', async e => {
+  const b = e.currentTarget, was = b.textContent; b.disabled = true; b.textContent = 'Getting a GPS fix…'; radarOn = true; startGeo(); await waitFix(15000); b.disabled = false; b.textContent = was;
+  if (!myPos) { toast(geoErr || 'No GPS fix yet. Try again under open sky.'); return; }
+  const t = $('#meetIn').value.replace(/\s+/g, ' ').trim().slice(0, 76) || 'Our spot';
+  saveMeet(t + ' (' + myPos.lat.toFixed(5) + ', ' + myPos.lon.toFixed(5) + ')');
 });
+$('#meetGo').addEventListener('click', () => openCompass('meet'));
+$('#radarBtn').addEventListener('click', async () => { radarOn = true; startGeo(); radarSoon(); await startOri(); radarSoon(); });
+$('#radar').addEventListener('click', e => { const b = e.target.closest('[data-compass]'); if (b) openCompass(b.dataset.compass); });
+$('#radar').addEventListener('keydown', e => { const b = e.target.closest('[data-compass]'); if (b && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openCompass(b.dataset.compass); } });
+let instEv = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); instEv = e; $('#instBtn').hidden = false; });
+$('#instBtn').addEventListener('click', async () => { if (!instEv) return; instEv.prompt(); try { await instEv.userChoice; } catch (e) {} instEv = null; $('#instBtn').hidden = true; });
 $('#refreshBtn').addEventListener('click', () => {
   if (Sync.mode === 'http') { fails = 0; tick(); toast('Checking for updates…'); }
   else if (Sync.mode === 'db') toast(Sync.live ? 'This crew updates live.' : 'Still connecting. Updates arrive on their own once it does.');
@@ -851,7 +957,7 @@ $('#checklist').addEventListener('change', e => { const i = e.target; if (i.type
 $('#inviteBtn').addEventListener('click', () => {
   let t = 'Join my CrowdPing crew. Code: ' + S.crew + '.';
   t += ART ? ' Open the CrowdPing page I shared and enter the code.' : ' Open ' + location.origin + location.pathname + '?crew=' + S.crew + ' before the gig and keep it open.';
-  if (S.meet && S.meet.text) t += ' If we get split up: ' + S.meet.text.replace(/[.\s]+$/, '') + '.';
+  if (S.meet && S.meet.text) t += ' If we get split up: ' + spotText(S.meet.text).replace(/[.\s]+$/, '') + '.';
   copy(t, 'Invite copied. Paste it into your group chat.');
 });
 $('#leaveBtn').addEventListener('click', e => {
@@ -879,7 +985,7 @@ load();
 swatches($('#onbColors'), 'oc'); swatches($('#setColors'), 'sc');
 { const c = (S.me && okColor(S.me.color)) || COLORS[Math.floor(Math.random() * COLORS.length)][1]; const r = document.querySelector('input[name=oc][value="' + c + '"]'); if (r) r.checked = true; }
 if (S.me) $('#onbName').value = S.me.name;
-{ const qc = new URLSearchParams(location.search).get('crew'); if (qc && /^[A-Za-z0-9]{4,8}$/.test(qc)) $('#onbCode').value = qc.toUpperCase(); }
+{ const qc = new URLSearchParams(location.search).get('crew'); if (qc && /^[A-Za-z0-9]{4,8}$/.test(qc)) { $('#onbCode').value = qc.toUpperCase(); $('#onbJoin').classList.add('pri'); $('#onbErr').textContent = 'You are joining crew ' + qc.toUpperCase() + '. Add your name, then tap Join.'; } }
 $('#shareBtn').hidden = ART || !navigator.share;
 if (S.me && S.crew) showApp(); else showOnb();
 if (ART) initDb();

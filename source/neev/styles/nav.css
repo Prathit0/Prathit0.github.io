@@ -1,0 +1,44 @@
+/* only the letters of नींव, 3 KB in place of a whole Devanagari font */
+@font-face{font-family:NeevName;src:url(./neev-name.woff2) format('woff2');font-display:swap}
+/* ---------- top nav ---------- */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:var(--topbar-bg);
+    border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:1120px;margin:0 auto;padding:10px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.brand{display:flex;align-items:baseline;gap:9px}
+.brand-name{font-family:'Rozha One',serif;font-size:1.35rem;letter-spacing:.01em;color:var(--ink)}
+.brand-dev{color:var(--margin-red);font-size:1rem;transform:translateY(-1px)}
+.nav-tabs{display:flex;gap:4px;align-items:center}
+.nav-tab{
+  font-size:1rem;font-weight:700;color:var(--ink-soft);
+  padding:7px 14px;border-radius:999px;border:1.5px solid transparent;
+  transition:all .15s ease;display:inline-flex;align-items:center;gap:6px;
+}
+.nav-tab:hover{color:var(--ink);background:var(--card);border-color:var(--line)}
+.nav-tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.nav-streak{
+  display:inline-flex;align-items:center;gap:6px;font-size:1rem;font-weight:700;
+  color:var(--ink-soft);background:var(--card);border:1px solid var(--line);
+  padding:6px 12px;border-radius:999px;white-space:nowrap;
+}
+@media (max-width:560px){
+  .brand-dev{display:none}
+  .nav-tab{padding:6px 10px;font-size:1rem}
+  .nav-streak{display:none}
+}
+
+/* ---------- navigation: a bar at the bottom on phones ---------- */
+.nav-tab{min-height:44px;font-size:1rem}
+.theme-btn{width:auto!important;height:auto!important;min-height:44px;padding:0 12px;border:0!important;background:none!important;color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:4px;box-shadow:none!important}
+@media (max-width:700px){
+  .nav-tabs{position:fixed;inset:auto 0 0;z-index:60;background:var(--wall);gap:0;padding-bottom:env(safe-area-inset-bottom);overflow:visible}
+  .nav-tab{flex:1;justify-content:center;min-height:56px;padding:0;border-radius:0;border:0;color:#fff}
+  .nav-tab:hover{background:none;color:#fff}.nav-tab.active{background:var(--paper);color:var(--ink)}
+  .brand-dev{display:inline!important}body{padding-bottom:64px}
+}
+.brand-dev{font-family:NeevName,serif;font-size:1.35rem;color:var(--margin-red)}
