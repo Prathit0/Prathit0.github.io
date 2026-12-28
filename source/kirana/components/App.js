@@ -47,7 +47,9 @@ export default function App() {
     if (msg) setToast({ msg, ...more, undo: () => { const here = cur.current; cur.current = was; setD(was); save(here, was); setToast(null); } });
   }, [t]);
   const go = (p) => { location.hash = p; scrollTo(0, 0); }, people = useMemo(() => (d ? khata(d) : []), [d]);
-  if (!d) return <main className="wait"><Board name="Smart Kirana" as="h1" /></main>;
+  // The first screen is in the page itself, so it shows at once. A shop that is already open sees only its board until the book is read.
+  useEffect(() => { if (!d) return; const el = document.documentElement; try { if (d.shop) localStorage.setItem('kirana_open', '1'); else localStorage.removeItem('kirana_open'); } catch { /* the start screen will just flash by */ } if (d.shop) el.dataset.open = '1'; else delete el.dataset.open; }, [d]);
+  if (!d) return <><div className="wait"><Board name="Smart Kirana" /></div><Start d={blank()} t={t} put={() => {}} /></>;
   const all = { d, now, put, t, go, people, tell: setToast, seed: (x) => { setSeed({ x, n: Date.now() }); go('aaj'); } }, top = page.split('/')[0];
   if (!d.shop) return <Start {...all} />;
   return <>
