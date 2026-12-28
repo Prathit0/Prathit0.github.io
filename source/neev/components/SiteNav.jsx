@@ -43,9 +43,10 @@ export default function SiteNav({ active, colours = true }) {
     setOpen(false);
   };
 
-  // Tech is built separately from the other rooms, so going between them is an ordinary page load.
-  const go = (href, key, props, inside) => ((active === 'tech') === (key === 'tech')
-    ? <Link href={href} {...props}>{inside}</Link> : <a href={`/neev${href === '/' ? '' : href}/`} {...props}>{inside}</a>);
+  // Tech and Speak each load their own styles, so going into or out of them is an ordinary page load.
+  const zone = (k) => (k === 'tech' || k === 'speak' ? k : 'rest');
+  const go = (href, key, props, inside) => (zone(active) === zone(key)
+    ? <Link href={href} {...props}>{inside}</Link> : <a href={`${process.env.NEXT_PUBLIC_BASE}${href === '/' ? '' : href}/`} {...props}>{inside}</a>);
   const tab = (href, key, label) => go(href, key, { 'aria-current': active === key ? 'page' : undefined, className: `nav-tab${active === key ? ' active' : ''}` }, label);
 
   return (
@@ -56,10 +57,10 @@ export default function SiteNav({ active, colours = true }) {
           <span className="brand-dev">नींव</span>
         </>)}
         <nav className="nav-tabs" aria-label="Main">
-          {tab('/', 'home', 'Wall')}
+          {tab('/', 'home', 'Today')}
           {tab('/learn', 'learn', 'Learn')}
-          {tab('/gym', 'gym', 'Gym')}
-          {tab('/games', 'games', 'Games')}
+          {tab('/speak', 'speak', 'Speak')}
+          {tab('/play', 'play', 'Play')}
           {tab('/tech', 'tech', 'Tech')}
         </nav>
         {colours && <div className="theme-wrap" ref={popRef}>

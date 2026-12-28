@@ -1,12 +1,11 @@
 # UPSC Saathi
 
-The whole UPSC syllabus on one sheet, like an OMR form. Darken a bubble when you have read a topic, made notes, or revised it. It also has a weekly timetable, habits, a study timer, MCQ and answer logs with negative marking, revision reminders and a book list.
+The syllabus on one sheet, with tests, revision and India's rankings. It takes in the older India Index.
 
-Live at https://prathit0.github.io/upsc-saathi/
-
-- `npm install`, then `npm run dev`. `npm run build` writes plain files to `out`. No environment variables are needed.
-- `data/syllabus.js` holds the topics, books and habits. Only add topics at the end of a list, because progress is saved by position.
-- `lib/store.js` saves everything in the browser under `upsc_guest_*`, the same names the old guest mode used.
-- `components/App.js` holds the five screens.
-
-Version 2 had sign-in through Supabase. That project stopped answering, so version 3 has no accounts and no server. Users can download a backup file and open it on another phone. If accounts are ever wanted again, the old code is in the git history before this version.
+- `data/syllabus.js` is the sheet. Progress is saved by position, so only add new topics at the end of a list.
+- `lib/csat.js` makes the CSAT tests from a seed, using `lib/generators.js` (shared with NEEV) and the passages in `data/passages.js`. The passages were written for this site.
+- `components/Test.js` is the test, the marks and the “guess or skip” report.
+- `data/india.js` holds the rankings. To update one, add the new edition at the end of `past`, then change `of`, `score`, `out` and `src`. The quiz follows by itself.
+- The exam dates are in `EXAMS` in `components/App.js`.
+- Everything is saved in the browser under `upsc_guest_*`, the names the first version used.
+- `public/.well-known/assetlinks.json` belongs to the Android app `com.upscsaathi.app`.

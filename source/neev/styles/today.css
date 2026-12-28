@@ -1,0 +1,32 @@
+/* Today: the check, the five, and the wall of skills */
+.who-h{font-size:1.15rem;margin:26px 0 10px}
+.who{display:flex;flex-wrap:wrap;gap:8px}
+.who button{min-height:48px;padding:0 18px;border:0;border-radius:6px;background:var(--wall);color:#fff;font-weight:700;font-size:1.05rem}
+.who button:hover{background:var(--marigold);color:#10264f}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}.acts span{font-weight:700;color:var(--ink-soft)}
+.sk{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 16px;align-items:center;padding:3px 0;color:#fff;font-weight:700}
+.sk:nth-child(odd) .bricks{margin:0 -1.2% 0 1.2%}
+.sk .bricks i{flex:1;height:40px;border-radius:2px;background:var(--wall2);font-style:normal}
+.sk .bricks i.in{background:var(--marigold)}.sk .bricks i.hole{background:none;box-shadow:inset 0 0 0 2px var(--marigold-soft)}
+.sk-head .bricks i{background:none;height:auto;text-align:center;font-size:1rem;overflow:hidden}
+a.sk:hover span,a.sk:focus-visible span{text-decoration:underline;text-underline-offset:4px}a.sk:hover .hole:first-of-type{background:var(--marigold-soft)}
+@media(max-width:700px){.sk{grid-template-columns:1fr;padding:6px 0;gap:3px}.sk .bricks,.sk:nth-child(odd) .bricks{margin:0}.sk .bricks i{height:26px}.sk-head span{display:none}.sk-head .bricks i{height:auto}}
+.stage{max-width:720px;margin:0 auto;padding:clamp(20px,5vh,56px) 20px 60px;min-height:74vh}.stage-note{margin-top:22px;color:var(--ink-soft);max-width:56ch}
+.ask-top{display:flex;align-items:center;gap:14px;font-weight:700}.ask-top i{flex:1;height:8px;background:var(--brick);border-radius:2px;overflow:hidden}.ask-top b{display:block;height:100%;background:var(--marigold);transition:width .25s}.ask-top button{min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:4px;background:none;border:0;color:var(--ink)}
+.ask-note{margin-top:14px;color:var(--ink-soft)}
+.ask-q{font-size:clamp(1.35rem,4.4vw,1.9rem);line-height:1.3;font-weight:700;margin:14px 0 20px;outline:0;white-space:pre-line}
+.ask .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}.ask .opt{min-height:56px;font-size:1.1rem}
+.ask-no{margin-top:16px;min-height:44px;padding:0 4px;background:none;border:0;color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.ask-why{margin-top:18px}.ask-why strong{font-size:1.2rem}.ask-why p{margin:6px 0 16px;max-width:60ch;white-space:pre-line}
+.fix h2{font-family:'Rozha One',serif;font-weight:400;font-size:2rem;margin-bottom:12px}
+.fix>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:10px}
+.fix>div a{background:var(--card);border-radius:6px;padding:16px 18px;display:grid;gap:4px;align-content:start}.fix>div a:hover b{text-decoration:underline;text-underline-offset:4px}.fix>div b{font-size:1.15rem}.fix>div span{color:var(--ink-soft)}
+.fix details{margin-top:26px}.fix summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer}.fix details div{border-top:1px solid var(--line);padding:12px 0;max-width:70ch}.fix details p{color:var(--ink-soft)}
+.redo{margin-top:22px}.redo button{min-height:44px;background:none;border:0;padding:0;color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+/* Play */
+.shelf{margin-top:30px}.shelf h2{font-size:1.2rem;color:#fff;margin-bottom:10px}
+.shelf>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:4px}
+.shelf a{background:var(--wall2);color:#fff;border-radius:2px;padding:14px 16px;min-height:76px;display:grid;gap:2px;align-content:center;grid-template-columns:minmax(0,1fr) auto}
+.shelf a:hover,.shelf a:focus-visible{background:#fff;color:#10264f}.shelf b{font-size:1.15rem}.shelf span{grid-column:1/-1}.shelf em{font-style:normal;font-weight:700;color:#ffd9ab}.shelf a:hover em,.shelf a:focus-visible em{color:inherit}
+.play-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.play-top h1{font-family:'Rozha One',serif;font-weight:400;font-size:2rem;color:#fff}
+.play-end{text-align:center;color:#fff;padding:8vh 0;font-size:1.15rem}.play-n{font-family:'Rozha One',serif;font-size:6rem;line-height:1;color:var(--marigold)}.play-end div{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}

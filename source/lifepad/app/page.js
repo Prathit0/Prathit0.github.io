@@ -1,2 +1,2 @@
-import Glow from '../components/Glow';
-export default function Page() { return <Glow />; }
+import App from '../components/App';
+export default function Page() { return <App />; }

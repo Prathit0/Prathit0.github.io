@@ -1,4 +1,4 @@
-:HL["/lifepad/_next/static/chunks/2npg-190jvv4p.css","style"]
+:HL["/lifepad/_next/static/chunks/2errqa8-tncfs.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"8aPUnQl6K_w0lSmRh_p9n","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"2RmTcMyyKxybmzD0ELAn7","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

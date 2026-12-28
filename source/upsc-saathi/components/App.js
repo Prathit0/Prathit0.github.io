@@ -1,15 +1,19 @@
 'use client';
+import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState } from 'react';
 import { useStore, add, drop, patch, id, day, shift, nice, daysTo, streakOf, backup, check, restore } from '../lib/store';
+import { Bubble, Exam, Guess } from './Test';
 import { PAPERS, TOTAL, MARKS, DAYS, SUBJECTS, MAINS, BOOKS } from '../data/syllabus';
 
-const TABS = [['today', 'Today'], ['sheet', 'Syllabus'], ['practice', 'Practice'], ['revise', 'Revise'], ['more', 'More']];
+const India = dynamic(() => import('./India'), { ssr: false, loading: () => <p role="status" style={{ paddingTop: 28 }}>Opening…</p> });
+const TABS = [['today', 'Today'], ['sheet', 'Syllabus'], ['test', 'Test'], ['india', 'India'], ['more', 'More']];
+const INNER = { revise: 'today', practice: 'test' }; // old addresses that still open
+const EXAMS = [['Prelims 2027', '2027-05-23'], ['Mains 2027', '2027-08-20']]; // from the UPSC calendar of 20 May 2026
 const GAP = [1, 3, 7, 21, 60];
 const num = (v) => Math.max(0, Math.round(Number(v) || 0));
 const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
 // UPSC marking: a wrong answer costs a third of the marks for a right one. GS gives 2 marks, CSAT 2.5.
 const marks = (sub, ok, all) => { const m = sub === 'CSAT' ? 2.5 : 2; return Math.round((ok * m - ((all - ok) * m) / 3) * 100) / 100; };
-const Bubble = ({ on, mark, label, onClick }) => <button className="b" aria-pressed={!!on} aria-label={label} onClick={onClick}><span aria-hidden="true">{mark}</span></button>;
 const weekday = (d) => DAYS[(new Date(d + 'T00:00:00').getDay() + 6) % 7];
 
 export default function App() {
@@ -19,18 +23,18 @@ export default function App() {
   const tell = (text, undo) => { clearTimeout(wait.current); setSay({ text, undo }); wait.current = setTimeout(() => setSay(null), 6000); };
   const go = (t) => { location.hash = t; };
   useEffect(() => {
-    const at = () => { const h = location.hash.slice(1); setTab(TABS.some((t) => t[0] === h) ? h : 'today'); scrollTo(0, 0); };
+    const at = () => { const h = location.hash.slice(1); setTab(TABS.some((t) => t[0] === h) || INNER[h] ? h : 'today'); scrollTo(0, 0); };
     at(); addEventListener('hashchange', at); setDark(document.documentElement.dataset.theme === 'dark');
-    if ('serviceWorker' in navigator && location.hostname !== 'localhost') navigator.serviceWorker.register('/upsc-saathi/sw.js').catch(() => {});
+    if ('serviceWorker' in navigator && location.hostname !== 'localhost') navigator.serviceWorker.register(`${process.env.NEXT_PUBLIC_BASE}/sw.js`).catch(() => {});
     navigator.storage?.persist?.().catch(() => {});
     return () => removeEventListener('hashchange', at);
   }, []);
   const night = () => { const d = !dark; setDark(d); document.documentElement.dataset.theme = d ? 'dark' : ''; try { localStorage.setItem('upsc_dark_mode', d); } catch {} };
   const due = ready ? s.revise.filter((r) => r.due <= day()) : [];
-  const View = { today: Today, sheet: Sheet, practice: Practice, revise: Revise, more: More }[tab];
+  const View = { today: Today, sheet: Sheet, test: Practice, practice: Practice, india: India, revise: Revise, more: More }[tab];
   return <>
     <header className="bar"><b>UPSC Saathi</b><button onClick={night}>{dark ? 'Day' : 'Night'}</button></header>
-    <nav className="nav" aria-label="Main">{TABS.map(([k, n]) => <button key={k} aria-current={tab === k ? 'page' : undefined} onClick={() => go(k)}><i aria-hidden="true" />{n}{k === 'revise' && due.length > 0 ? ` ${due.length}` : ''}</button>)}</nav>
+    <nav className="nav" aria-label="Main">{TABS.map(([k, n]) => <button key={k} aria-current={(INNER[tab] || tab) === k ? 'page' : undefined} onClick={() => go(k)}><i aria-hidden="true" />{n}</button>)}</nav>
     <main className="wrap">
       {full && <p className="none" role="alert" style={{ marginTop: 16 }}><b>Not saved.</b> This browser has no room left or blocks saving. Download a backup from More, then free some space.</p>}
       <View {...{ s, set, ready, tell, go, due }} />
@@ -41,7 +45,7 @@ export default function App() {
 
 const darkened = (s) => Object.values(s.syllabus).reduce((n, v) => n + [0, 1, 2, 3].filter((b) => v & (1 << b)).length, 0);
 
-function Today({ s, set, ready, go, due }) {
+function Today({ s, set, ready, go, due, tell }) {
   const [d, setD] = useState(null); const now = d || (ready ? day() : null), today = ready && now === day();
   const [edit, setEdit] = useState(false);
   const log = (now && s.discipline_log[now]) || {};
@@ -56,9 +60,11 @@ function Today({ s, set, ready, go, due }) {
     <section>
       {left !== null && !edit ? <><h1 className="big">{left > 0 ? `${left} day${left === 1 ? '' : 's'} to ${s.exam.name}` : left === 0 ? `${s.exam.name} is today` : `${s.exam.name} is over`}</h1>
         <p className="soft" style={{ marginTop: 8 }}>{nice(s.exam.date, { day: 'numeric', month: 'long', year: 'numeric' })}. <button style={{ textDecoration: 'underline', minHeight: 44 }} onClick={() => setEdit(true)}>Change</button></p></>
-        : <><h1 className="big">The whole UPSC syllabus on one sheet</h1><p style={{ marginTop: 10, maxWidth: '58ch' }}>Darken a bubble when you have read a topic, made notes or revised it. Your timetable, practice and revision live here too. There is no account, and everything stays on this phone.</p>
-          <form onSubmit={setExam}><label>Exam<input name="name" defaultValue={s.exam?.name || 'Prelims'} /></label><label>Date<input name="date" type="date" required defaultValue={s.exam?.date} /></label><button className="go">Start the countdown</button></form></>}
+        : <><h1 className="big">The whole UPSC syllabus on one sheet</h1><p style={{ marginTop: 10, maxWidth: '58ch' }}>Darken a bubble when you have read a topic, made notes or revised it. Take GS and CSAT tests with UPSC marking, find out when a guess pays, and learn where India stands. There is no account, and everything stays on this phone.</p>
+          <div className="set" style={{ margin: '16px 0 4px' }}>{EXAMS.map(([n, x]) => <button key={n} type="button" className="go" onClick={() => { set('exam', { name: n, date: x }); setEdit(false); }}>{n}, {nice(x, { day: 'numeric', month: 'long' })}</button>)}</div><form onSubmit={setExam}><label>Exam<input name="name" defaultValue={s.exam?.name || 'Prelims'} /></label><label>Date<input name="date" type="date" required defaultValue={s.exam?.date} /></label><button className="alt">Use this date</button></form></>}
     </section>
+    {left > 0 && !edit && <Pace {...{ s, left, go }} />}
+    {due.length > 0 && <Due {...{ s, set, due, tell }} />}
     <Timer {...{ s, set, ready }} />
     <section><div className="head"><h2>{!now || today ? 'Today' : nice(now, { weekday: 'long', day: 'numeric', month: 'short' })}</h2><span className="soft">{streak > 0 ? `${streak} day${streak === 1 ? '' : 's'} in a row` : 'Nothing marked yet'}</span></div>
       <div className="week">{week.map((x) => <button key={x} onClick={() => setD(x)} aria-pressed={x === now} aria-label={`${nice(x, { weekday: 'long', day: 'numeric', month: 'long' })}, ${share(x)}% done`} style={{ textAlign: 'center', minHeight: 60, fontWeight: x === now ? 800 : 500 }}>{nice(x, { weekday: 'short' })}<i style={{ '--h': share(x) + '%' }} /></button>)}</div></section>
@@ -68,10 +74,18 @@ function Today({ s, set, ready, go, due }) {
       <section><div className="head"><h3>Habits</h3></div><ul>{s.habits.map((h) => <li className="row" key={h.id}><div>{h.label}</div><Bubble on={log['habit_' + h.id]} mark="✓" label={`${h.label}, done`} onClick={() => now && flip('habit_' + h.id)} /></li>)}</ul></section>
     </div>
     <section className="two"><div><p className="sum">{mcq} of 20 MCQs</p><div className="meter"><i style={{ width: Math.min(100, mcq * 5) + '%' }} /></div></div><div><p className="sum">{ans} of 5 answers</p><div className="meter"><i style={{ width: Math.min(100, ans * 20) + '%' }} /></div></div></section>
-    <section className="set"><button className="go" onClick={() => go('practice')}>Log practice</button>{due.length > 0 && <button className="alt" onClick={() => go('revise')}>Revise {due.length} topic{due.length === 1 ? '' : 's'}</button>}<button className="alt" onClick={() => go('sheet')}>{pct(darkened(s), TOTAL * 4)}% of the sheet is dark</button></section>
+    <section className="set"><button className="go" onClick={() => go('test')}>Take a test</button><button className="alt" onClick={() => go('revise')}>All revision</button><button className="alt" onClick={() => go('sheet')}>{pct(darkened(s), TOTAL * 4)}% of the sheet is dark</button></section>
   </>;
 }
 
+// How fast the sheet has to darken to be done in time, and the next three topics nobody has read yet.
+function Pace({ s, left, go }) {
+  const mains = /main/i.test(s.exam?.name || ''), papers = PAPERS.filter((p) => mains || p.id === 'p1' || p.id === 'p2'), all = papers.flatMap((p) => p.topics.map((n, i) => [p.id + '.' + i, n]));
+  const dark = all.reduce((n, [k]) => n + [0, 1, 2, 3].filter((b) => (s.syllabus[k] || 0) & (1 << b)).length, 0), rest = all.length * 4 - dark, weeks = Math.max(1, Math.floor(left / 7)), need = Math.ceil(rest / weeks);
+  const week = Array.from({ length: 7 }, (_, i) => shift(day(), -i)).reduce((n, d) => n + (Number(s.marks_log[d]) || 0), 0), next = all.filter(([k]) => !((s.syllabus[k] || 0) & 1)).slice(0, 3);
+  if (!rest) return <section><p className="sum">Every bubble for {s.exam.name} is dark. Keep revising and testing.</p></section>;
+  return <section><div className="head"><h2>{need} bubble{need === 1 ? '' : 's'} a week gets you there</h2><span className="soft">{week} in the last seven days</span></div><div className="meter"><i style={{ width: Math.min(100, (week / need) * 100) + '%' }} /></div>{next.length > 0 && <p style={{ marginTop: 10 }}>Not read yet: {next.map(([, n]) => n).join('; ')}. <button style={{ textDecoration: 'underline', minHeight: 44, fontWeight: 700 }} onClick={() => go('sheet')}>Open the sheet</button></p>}</section>;
+}
 function Timer({ s, set, ready }) {
   const [, tick] = useState(0), on = s.focus_on, [sub, setSub] = useState('');
   useEffect(() => { if (!on) return; const t = setInterval(() => tick((n) => n + 1), 1000); return () => clearInterval(t); }, [on]);
@@ -90,7 +104,7 @@ function Sheet({ s, set, tell }) {
   const papers = [...PAPERS, { id: 'opt', name: 'Optional', topics: s.optional_topics }], cur = papers.find((x) => x.id === p);
   const count = (x) => x.topics.reduce((n, _, i) => n + [0, 1, 2, 3].filter((b) => (s.syllabus[x.id + '.' + i] || 0) & (1 << b)).length, 0);
   const flip = (k, b, name) => {
-    const was = (s.syllabus[k] || 0) & (1 << b); set('syllabus', (o) => ({ ...o, [k]: (o[k] || 0) ^ (1 << b) }));
+    const was = (s.syllabus[k] || 0) & (1 << b), now = day(); set('marks_log', (o) => ({ ...o, [now]: Math.max(0, (Number(o[now]) || 0) + (was ? -1 : 1)) })); set('syllabus', (o) => ({ ...o, [k]: (o[k] || 0) ^ (1 << b) }));
     if (b === 0 && !was && !s.revise.some((r) => r.sid === k)) { const row = { id: id(), sid: k, topic: name, step: 0, due: shift(day(), 1) }; set('revise', (l) => [...l, row]); tell('It comes back in Revise tomorrow.', () => set('revise', drop(row.id))); }
   };
   return <section><div className="head"><h1 className="big" style={{ fontSize: 'clamp(32px,5vw,50px)' }}>{darkened(s)} of {(TOTAL + s.optional_topics.length) * 4} bubbles dark</h1></div>
@@ -103,8 +117,8 @@ function Sheet({ s, set, tell }) {
 }
 
 function Practice({ s, set, tell }) {
-  const [m, setM] = useState('pre');
-  return <section><div className="tabs" role="group" aria-label="Exam stage"><button className="alt" aria-pressed={m === 'pre'} onClick={() => setM('pre')}>Prelims MCQs</button><button className="alt" aria-pressed={m === 'mains'} onClick={() => setM('mains')}>Mains answers</button></div>{m === 'pre' ? <Pre {...{ s, set, tell }} /> : <Main {...{ s, set, tell }} />}</section>;
+  const [m, setM] = useState('csat'), Room = { csat: Exam, guess: Guess, pre: Pre, mains: Main }[m];
+  return <section>{!s.test && <div className="tabs" role="group" aria-label="What to practise" style={{ flexWrap: 'wrap', paddingBottom: 20 }}>{[['csat', 'Take a test'], ['guess', 'Guess or skip'], ['mains', 'Mains answers'], ['pre', 'Log MCQs']].map(([k, n]) => <button key={k} className="alt" aria-pressed={m === k} onClick={() => setM(k)}>{n}</button>)}</div>}{s.test ? <Exam {...{ s, set, tell }} /> : <Room {...{ s, set, tell }} />}</section>;
 }
 function Pre({ s, set, tell }) {
   const [f, setF] = useState({ subject: SUBJECTS[0], total: 20, correct: '', year: '', notes: '' }), up = (k) => (e) => setF({ ...f, [k]: e.target.value });
@@ -134,15 +148,21 @@ function Main({ s, set, tell }) {
 }
 const Del = ({ what, go }) => <button className="x" aria-label={`Delete ${what}`} onClick={go}>✕</button>;
 
-function Revise({ s, set, due, tell }) {
-  const [t, setT] = useState('');
-  const later = s.revise.filter((r) => !due.includes(r)).sort((a, b) => a.due.localeCompare(b.due));
-  const did = (r, ok) => {
+const reviser = ({ s, set, tell }) => (r, ok) => {
     const step = ok ? r.step + 1 : 0, out = step > GAP.length, old = s.syllabus;
     if (ok && r.sid && r.step < 2) set('syllabus', (o) => ({ ...o, [r.sid]: (o[r.sid] || 0) | (1 << (r.step + 2)) }));
     set('revise', out ? drop(r.id) : patch(r.id, { step, due: shift(day(), ok ? GAP[Math.min(step, GAP.length - 1)] : 1) }));
     tell(out ? 'Finished. You know this one.' : ok ? `Back in ${GAP[Math.min(step, GAP.length - 1)]} days.` : 'Back tomorrow.', () => { set('syllabus', old); set('revise', (l) => [...l.filter((x) => x.id !== r.id), r]); });
   };
+// What is due shows on Today, so revising is one tap away.
+function Due({ s, set, due, tell }) {
+  const did = reviser({ s, set, tell });
+  return <section><h2 style={{ marginBottom: 8 }}>Revise today: {due.length}</h2><ul>{due.slice(0, 5).map((r) => <li className="row" key={r.id} style={{ flexWrap: 'wrap', paddingBlock: 8 }}><div style={{ flexBasis: 200 }}>{r.topic}</div><div className="set" style={{ flex: 'none' }}><button className="alt" onClick={() => did(r, true)}>Remembered</button><button className="alt" onClick={() => did(r, false)}>Forgot</button></div></li>)}</ul></section>;
+}
+function Revise({ s, set, due, tell }) {
+  const [t, setT] = useState('');
+  const later = s.revise.filter((r) => !due.includes(r)).sort((a, b) => a.due.localeCompare(b.due));
+  const did = reviser({ s, set, tell });
   return <section><h1 className="big" style={{ fontSize: 'clamp(32px,5vw,50px)' }}>{due.length ? `${due.length} topic${due.length === 1 ? '' : 's'} to revise today` : 'Nothing to revise today'}</h1><p className="soft" style={{ margin: '8px 0 14px', maxWidth: '62ch' }}>Each topic comes back after 1, 3, 7, 21 and 60 days. Try to recall it before you open the book, then say honestly how it went.</p>
     <ul>{due.map((r) => <li className="row" key={r.id} style={{ flexWrap: 'wrap', paddingBlock: 10 }}><div style={{ flexBasis: 200 }}>{r.topic}</div><div className="set" style={{ flex: 'none' }}><button className="alt" onClick={() => did(r, true)}>Remembered</button><button className="alt" onClick={() => did(r, false)}>Forgot</button></div></li>)}</ul>
     <form onSubmit={(e) => { e.preventDefault(); if (!t.trim()) return; set('revise', (l) => [...l, { id: id(), topic: t.trim(), step: 0, due: shift(day(), 1) }]); setT(''); tell('Added. It comes back tomorrow.'); }}><label className="w">Add something you read today<input value={t} onChange={(e) => setT(e.target.value)} placeholder="Article 356 and the Bommai case" /></label><button className="go">Remind me</button></form>

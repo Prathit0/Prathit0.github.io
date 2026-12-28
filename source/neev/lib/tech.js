@@ -1,7 +1,7 @@
 import { TOPICS } from '../data/topics';
 import { CATEGORIES } from '../data/categories';
 
-export const SITE = 'https://prathit0.github.io/neev';
+export const SITE = process.env.NEXT_PUBLIC_SITE;
 
 export const short = t => t.replace(/^How (the )?/, '').replace(/ Works?$/, '').replace(/^./, c => c.toUpperCase());
 export const minutes = t => parseInt(t.readTime, 10) || 15;
