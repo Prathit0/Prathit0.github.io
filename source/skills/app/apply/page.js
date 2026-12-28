@@ -1,6 +1,7 @@
 import Check from '../../components/Check';
-import { Out, base } from '../../components/Bits';
+import { Out } from '../../components/Bits';
 import { PLACES } from '../../data/places';
+const base = process.env.NEXT_PUBLIC_BASE;
 export const metadata = { title: 'Is this job offer real? And where to apply', description: 'Paste a job message and see the signs of fraud. Then find where to apply, get paid while you learn and sell your own work in India.', alternates: { canonical: `${process.env.NEXT_PUBLIC_SITE}/apply/` } };
 export default function Page() {
   return <main className="one"><header className="bar"><a className="logo" href={`${base}/`}>Skill to Work</a></header>

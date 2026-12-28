@@ -2,9 +2,10 @@ import fs from 'fs';
 import path from 'path';
 import all from '../../data/index.json';
 import { AI, LANES, long } from '../../lib/match';
-import { Bib, Jobs, Out, Videos, base } from '../../components/Bits';
+import { Bib, Jobs, Out, Videos } from '../../components/Bits';
 import Begin from '../../components/Begin';
 
+const base = process.env.NEXT_PUBLIC_BASE;
 const SITE = process.env.NEXT_PUBLIC_SITE, full = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data/skills.json'), 'utf8'));
 export const dynamicParams = false;
 export const generateStaticParams = () => all.map((s) => ({ skill: s.k }));

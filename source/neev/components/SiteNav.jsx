@@ -52,7 +52,7 @@ export default function SiteNav({ active, colours = true }) {
   return (
     <header className="topbar">
       <div className="topbar-inner">
-        {go('/', 'home', { className: 'brand', 'aria-label': 'NEEV home' }, <>
+        {go('/', 'home', { className: 'brand', 'aria-label': 'NEEV नींव, home' }, <>
           <span className="brand-name">NEEV</span>
           <span className="brand-dev">नींव</span>
         </>)}
