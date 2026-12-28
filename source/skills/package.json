@@ -3,7 +3,11 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "scripts": { "dev": "next dev", "build": "next build", "start": "npx serve out" },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && node tools/preload.mjs teko-latin-700-normal hind-latin-400-normal",
+    "start": "npx serve out"
+  },
   "dependencies": {
     "@fontsource/hind": "^6.0.0",
     "@fontsource/teko": "^6.0.0",

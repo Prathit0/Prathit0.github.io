@@ -1,5 +1,6 @@
-// The same code runs in two places: at prathit0.github.io/kirana/ and at the top of its own address on Vercel.
-const vercel = process.env.VERCEL;
-const base = vercel ? '' : '/kirana';
-const site = vercel ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL || 'prathit0.github.io/kirana'}` : `https://prathit0.github.io${base}`;
+// This app's home is https://mysmartkirana.vercel.app. A domain you add to it in Vercel takes over by itself.
+const own = process.env.VERCEL_PROJECT_PRODUCTION_URL || '';
+const site = `https://${own && !own.endsWith('.vercel.app') ? own : 'mysmartkirana.vercel.app'}`;
+// On Vercel it sits at the top of the address. Anywhere else it expects to be in a folder called kirana.
+const base = process.env.VERCEL ? '' : '/kirana';
 export default { output: 'export', basePath: base, trailingSlash: true, env: { NEXT_PUBLIC_BASE: base, NEXT_PUBLIC_SITE: site } };

@@ -42,15 +42,17 @@ function Inspector({ list, place, close }) {
 
 export default function App() {
   const [o, setO] = useState(null), [see, setSee] = useState(''), [told, setTold] = useState(''), [now, setNow] = useState(''), [add, setAdd] = useState(''), file = useRef(null);
-  useEffect(() => { setNow(today()); load().then(setO); if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register(`${process.env.NEXT_PUBLIC_BASE}/sw.js`).catch(() => {}); }, []);
+  useEffect(() => { setNow(today()); load().then((x) => setO((c) => c || x)); if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register(`${process.env.NEXT_PUBLIC_BASE}/sw.js`).catch(() => {}); }, []);
+  // The questions are in the page itself, so they show at once. A phone that already has a wall doesn't see them flash by.
+  useEffect(() => { if (!o) return; const d = document.documentElement; try { if (o.place) localStorage.setItem('licencestack_open', '1'); else localStorage.removeItem('licencestack_open'); } catch { /* the questions will flash by */ } if (o.place) d.dataset.open = '1'; else delete d.dataset.open; }, [o]);
   const list = useMemo(() => o?.place && now ? order(wall({ ...START, ...o.place.a }, o.mine, now)) : [], [o, now]);
-  const setPaper = (id, m) => { setO({ ...o, mine: { ...o.mine, [id]: m } }); put(id, m).then((ok) => { if (!ok) setTold('This phone has no space left, so that change is not saved.'); }); }, keep = (place) => { setO({ ...o, place }); put('place', place); setSee(''); };
+  const setPaper = (id, m) => { setO({ ...o, mine: { ...o.mine, [id]: m } }); put(id, m).then((ok) => { if (!ok) setTold('This phone has no space left, so that change is not saved.'); }); }, keep = (place) => { setO({ mine: {}, ...o, place }); put('place', place); setSee(''); };
   const p = list.find((x) => x.id === see), have = list.filter((x) => x.m.have).length, due = list.filter((x) => x.state === 'late' || x.state === 'soon'), gaps = list.filter((x) => x.state === 'gap' && !x.ask).length, name = o?.place?.name;
   const share = async () => { const t = note(list, name); try { if (navigator.share) await navigator.share({ text: t }); else window.open(`https://wa.me/?text=${encodeURIComponent(t)}`, '_blank', 'noopener'); } catch { /* closed */ } };
   return <main>
     <header className="sign"><h1>{name || 'LicenceStack'}</h1><p>{o?.place ? (due.length ? `${due.length} ${due.length === 1 ? 'paper needs' : 'papers need'} you now.` : gaps ? `${have} on the wall, ${gaps} still to get.` : 'Every paper is on the wall.') : 'Every paper your kitchen in Mumbai needs, on one wall.'}</p></header>
     <div className="room">
-      {o && !o.place && <Place done={keep} />}
+      {!o?.place && <div className="first"><Place done={keep} /></div>}
       {o?.place && <><div className="acts"><button className="btn red" onClick={() => setSee('inspector')}>An inspector is here</button><button className="btn thin" onClick={() => setSee('place')}>About your place</button></div>
         <ul className="wall">{list.map((x) => <Frame key={x.id} p={x} open={() => setSee(x.id)} />)}<li className="new"><button onClick={() => setSee('new')}><span className="patch"><b>Add another paper</b></span></button></li></ul></>}
       {told && <p className="card" role="status">{told}</p>}

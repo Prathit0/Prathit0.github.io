@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://neevlearn.vercel.app/sitemap.xml

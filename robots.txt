@@ -1,4 +1,4 @@
-User-agent: *
+User-Agent: *
 Allow: /
-Sitemap: https://prathit0.github.io/sitemap.xml
-Sitemap: https://prathit0.github.io/neev/sitemap.xml
+
+Sitemap: https://crowdping.vercel.app/sitemap.xml

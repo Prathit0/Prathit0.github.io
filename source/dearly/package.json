@@ -3,7 +3,11 @@
   "version": "3.0.0",
   "private": true,
   "type": "module",
-  "scripts": { "dev": "next dev", "build": "next build", "start": "npx serve out" },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && node tools/preload.mjs kalam-latin-400-normal tiro-devanagari-hindi-latin-400-normal",
+    "start": "npx serve out"
+  },
   "dependencies": {
     "@fontsource/kalam": "^6.0.0",
     "@fontsource/tiro-devanagari-hindi": "^6.0.0",

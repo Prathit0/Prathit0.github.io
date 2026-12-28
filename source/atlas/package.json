@@ -3,7 +3,11 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "scripts": { "dev": "next dev", "build": "next build", "start": "npx serve out" },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && node tools/preload.mjs overpass-latin-900-normal overpass-latin-400-normal overpass-latin-700-normal",
+    "start": "npx serve out"
+  },
   "dependencies": {
     "@fontsource/overpass": "^6.0.0",
     "next": "^16.5.3",

@@ -3,7 +3,11 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "scripts": { "dev": "next dev", "build": "next build", "start": "npx serve out" },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && node tools/preload.mjs limelight-latin-400-normal jost-latin-wght-normal",
+    "start": "npx serve out"
+  },
   "dependencies": {
     "@fontsource-variable/jost": "^6.0.0",
     "@fontsource/limelight": "^6.0.0",
