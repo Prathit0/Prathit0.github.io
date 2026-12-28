@@ -1,0 +1,10 @@
+'use client';
+import { useEffect, useRef, useState } from 'react';
+// A line in lemon ink. Rub it with a finger and it shows.
+export default function Rub({ text }) {
+  const box = useRef(null), cv = useRef(null), [open, setOpen] = useState(false);
+  useEffect(() => { if (open) return; const c = cv.current, r = box.current.getBoundingClientRect(), k = Math.min(2, devicePixelRatio || 1); c.width = r.width * k; c.height = r.height * k; const x = c.getContext('2d'), cs = getComputedStyle(box.current); x.scale(k, k); x.fillStyle = cs.getPropertyValue('--wax') || '#e6d27a'; x.fillRect(0, 0, r.width, r.height); x.fillStyle = 'rgba(255,255,255,.35)'; for (let i = 0; i < 260; i++) x.fillRect(Math.random() * r.width, Math.random() * r.height, Math.random() * 3 + 1, 1); x.fillStyle = cs.getPropertyValue('--waxtext') || '#5b4a10'; x.font = "19px Kalam, cursive"; x.textAlign = 'center'; x.fillText('rub here', r.width / 2, r.height / 2 + 6); }, [open]);
+  const draw = (e) => { if (e.type === 'pointermove' && !e.buttons && e.pointerType === 'mouse') return; const c = cv.current; if (!c) return; const r = c.getBoundingClientRect(), x = c.getContext('2d'); x.globalCompositeOperation = 'destination-out'; x.lineWidth = 38; x.lineCap = 'round'; x.beginPath(); const p = [e.clientX - r.left, e.clientY - r.top]; x.moveTo(...(c.last || p)); x.lineTo(p[0] + 0.01, p[1]); x.stroke(); c.last = p; };
+  const check = () => { const c = cv.current; if (!c) return; c.last = null; const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let gone = 0, n = 0; for (let i = 3; i < d.length; i += 160) { n++; if (d[i] < 60) gone++; } if (gone / n > 0.42) setOpen(true); };
+  return <div className={`rub${open ? ' open' : ''}`} ref={box}><p aria-hidden={!open}>{text}</p>{!open && <><canvas ref={cv} aria-hidden="true" onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); draw(e); }} onPointerMove={draw} onPointerUp={check} onPointerCancel={check} /><button onClick={() => setOpen(true)}>Show the hidden line</button></>}</div>;
+}
