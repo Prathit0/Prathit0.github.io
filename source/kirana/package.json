@@ -1,0 +1,18 @@
+{
+  "name": "smart-kirana",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && node tools/preload.mjs mukta-devanagari-500-normal yatra-one-devanagari-400-normal",
+    "start": "npx serve out"
+  },
+  "dependencies": {
+    "@fontsource/mukta": "^6.0.0",
+    "@fontsource/yatra-one": "^6.0.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

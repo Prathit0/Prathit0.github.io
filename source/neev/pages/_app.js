@@ -7,13 +7,14 @@ import '../styles/sheets.css'
 import Head from 'next/head'
 
 const title = 'NEEV: find the brick you are missing'
-export default function MyApp({ Component, pageProps }) {
+export default function MyApp({ Component, pageProps, router }) {
   return (
     <>
       <Head>
         <title key="t">{title}</title>
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <meta property="og:title" content={title} />
+        <link key="home" rel="canonical" href={process.env.NEXT_PUBLIC_SITE + (router.pathname === '/' ? '/' : `${router.pathname}/`)} />
       </Head>
       <Component {...pageProps} />
     </>

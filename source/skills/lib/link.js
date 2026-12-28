@@ -1,0 +1,13 @@
+// Carries a small page inside a link. What follows the # never leaves the phone that opens it.
+const to = (u) => { let s = ''; u.forEach((b) => { s += String.fromCharCode(b); }); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const from = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+const pipe = async (u, S) => new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new S('deflate-raw'))).arrayBuffer());
+export async function pack(o) { const raw = new TextEncoder().encode(JSON.stringify(o)); try { const z = await pipe(raw, CompressionStream); if (z.length < raw.length) return 'z' + to(z); } catch { /* an older phone sends it as it is */ } return 'p' + to(raw); }
+export async function unpack(s) { try { const u = from(s.slice(1)); return JSON.parse(new TextDecoder().decode(s[0] === 'z' ? await pipe(u, DecompressionStream) : u)); } catch { return null; } }
+export const UPI = /^[a-z0-9._-]{2,}@[a-z][a-z0-9.-]+$/i;
+// UPI apps expect the name in English letters, and a short name keeps the code easy to scan.
+const CONS = { क: 'k', ख: 'kh', ग: 'g', घ: 'gh', ङ: 'n', च: 'ch', छ: 'chh', ज: 'j', झ: 'jh', ञ: 'n', ट: 't', ठ: 'th', ड: 'd', ढ: 'dh', ण: 'n', त: 't', थ: 'th', द: 'd', ध: 'dh', न: 'n', प: 'p', फ: 'ph', ब: 'b', भ: 'bh', म: 'm', य: 'y', र: 'r', ल: 'l', ळ: 'l', व: 'v', श: 'sh', ष: 'sh', स: 's', ह: 'h' }, SIGN = { 'ा': 'a', 'ि': 'i', 'ी': 'i', 'ु': 'u', 'ू': 'u', 'े': 'e', 'ै': 'ai', 'ो': 'o', 'ौ': 'au', 'ृ': 'ri', 'ॉ': 'o', '्': '' }, SOLO = { अ: 'a', आ: 'a', इ: 'i', ई: 'i', उ: 'u', ऊ: 'u', ए: 'e', ऐ: 'ai', ओ: 'o', औ: 'au', ऋ: 'ri', 'ं': 'n', 'ँ': 'n' };
+export const latin = (s) => String(s).normalize('NFD').replace(/\u093c/g, '').split(/\s+/).map((w) => { let out = ''; const c = [...w]; c.forEach((x, i) => { if (CONS[x]) out += CONS[x] + (c[i + 1] === undefined || SIGN[c[i + 1]] !== undefined ? '' : 'a'); else out += SIGN[x] ?? SOLO[x] ?? x; }); return /[\u0900-\u097f]/.test(w) ? out.charAt(0).toUpperCase() + out.slice(1) : w; }).join(' ');
+export const upiLink = ({ upi, name, amt, note }) => `upi://pay?pa=${upi}&pn=${encodeURIComponent(latin(name).slice(0, 40))}${amt ? `&am=${(+amt).toFixed(2)}` : ''}&cu=INR${note ? `&tn=${encodeURIComponent(note.slice(0, 40))}` : ''}`;
+export const wa = (phone, text) => { const p = String(phone || '').replace(/\D/g, '').replace(/^0+/, ''); return `https://wa.me/${p ? (p.length === 10 ? '91' + p : p) : ''}?text=${encodeURIComponent(text)}`; };
+export const mobile = (p) => /^(91)?[6-9]\d{9}$/.test(String(p || '').replace(/\D/g, '').replace(/^0+/, ''));

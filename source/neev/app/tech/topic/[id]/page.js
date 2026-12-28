@@ -7,7 +7,7 @@ export const dynamicParams = false;
 export const generateStaticParams = () => TOPICS.map(t => ({ id: t.id }));
 export async function generateMetadata({ params }) {
   const t = topic((await params).id), description = t.summary.length > 155 ? t.summary.slice(0, 155).replace(/\s\S*$/, '') + '…' : t.summary;
-  return { title: t.title, description, alternates: { canonical: `/tech/topic/${t.id}/` }, openGraph: { type: 'article', title: t.title, description, images: ['https://prathit0.github.io/neev/share.png'] } };
+  return { title: t.title, description, alternates: { canonical: `/tech/topic/${t.id}/` }, openGraph: { type: 'article', title: t.title, description, images: [`${process.env.NEXT_PUBLIC_SITE}/share.png`] } };
 }
 
 const Text = ({ children }) => blocks(children).map((b, i) => b.h ? <h3 key={i}>{b.h}</h3> : <p key={i}>{b.b && <strong>{b.b}: </strong>}{b.p}</p>);

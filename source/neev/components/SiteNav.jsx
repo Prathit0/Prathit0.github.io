@@ -29,6 +29,8 @@ export default function SiteNav({ active, colours = true }) {
     applyTheme(saved);
   }, []);
 
+  useEffect(() => { if ('serviceWorker' in navigator && window.location.protocol === 'https:') navigator.serviceWorker.register(`${process.env.NEXT_PUBLIC_BASE}/sw.js`).catch(() => {}); }, []);
+
   useEffect(() => {
     if (!open) return undefined;
     const close = (e) => { if (popRef.current && !popRef.current.contains(e.target)) setOpen(false); };
@@ -52,7 +54,7 @@ export default function SiteNav({ active, colours = true }) {
   return (
     <header className="topbar">
       <div className="topbar-inner">
-        {go('/', 'home', { className: 'brand', 'aria-label': 'NEEV home' }, <>
+        {go('/', 'home', { className: 'brand', 'aria-label': 'NEEV नींव, home' }, <>
           <span className="brand-name">NEEV</span>
           <span className="brand-dev">नींव</span>
         </>)}
