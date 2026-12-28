@@ -9,6 +9,8 @@ const DUE = set('उधार उधारी udhaar udhar udhari udhaari credit
 const GAVE = set('दिए दिये दिया दी दे diye diya di de paid pay दिए। चुकता'), GOODS = set('माल maal mal खरीद खरीदा ख़रीदा खरीदी kharid kharida kharidi purchase purchased bought stock स्टॉक');
 const HOME = set('घर ghar home घरखर्च'), BACK = set('वापसी wapsi vapsi return returned वापस wapas'), OLD = set('पुराना पुरानी purana purani पिछला pichla');
 const COST = [['rent', set('किराया kiraya rent भाड़ा bhada')], ['power', set('बिजली bijli light electricity लाइट')], ['staff', set('मज़दूरी mazdoori majduri तनख्वाह तनख़्वाह tankhwah पगार pagar salary सैलरी स्टाफ staff कर्मचारी')], ['travel', set('ट्रांसपोर्ट transport ऑटो auto टेम्पो tempo पेट्रोल petrol डीज़ल diesel ढुलाई')], ['other', set('खर्च खर्चा kharch kharcha expense चाय-पानी रिचार्ज recharge मरम्मत repair सफाई safai पैकिंग packing कैरीबैग फोटोकॉपी चंदा chanda टैक्स tax लाइसेंस licence license')]];
+// Goods every kirana sells. In "रमेश आटा 420 उधार" the name is रमेश, and आटा is what he took.
+const THING = set('आटा atta aata maida मैदा सूजी sooji suji रवा rava बेसन besan चावल chawal chaval rice दाल daal dal चना chana राजमा rajma छोले chole मूंग moong उड़द urad अरहर arhar तुअर toor मसूर masoor चीनी chini cheeni sugar शक्कर shakkar गुड़ gud नमक namak salt तेल tel oil घी ghee दूध doodh dudh milk दही dahi curd पनीर paneer मक्खन makhan butter चाय chai tea चायपत्ती chaipatti कॉफी coffee बिस्कुट biscuit biscuits biskut ब्रेड bread अंडा अंडे anda ande egg eggs मैगी maggi नूडल नूडल्स noodles चिप्स chips कुरकुरे kurkure नमकीन namkeen साबुन sabun soap सर्फ surf शैंपू shampoo मंजन manjan टूथपेस्ट toothpaste कोल्डड्रिंक कोला cola pepsi coke पानी pani water माचिस machis अगरबत्ती agarbatti मसाला masala हल्दी haldi मिर्च mirch धनिया dhaniya जीरा jeera zeera आलू aloo aalu potato प्याज pyaz pyaaz onion टमाटर tamatar tomato सब्जी sabzi sabji vegetables फल fruit fruits सिगरेट cigarette बीड़ी beedi bidi गुटखा gutkha पान paan चॉकलेट chocolate टॉफी toffee आइसक्रीम icecream झाड़ू jhadu jhaadu बल्ब bulb पेन pen कॉपी राशन rashan ration गेहूं gehu gehun wheat बाजरा bajra पोहा poha साबूदाना sabudana काजू kaju बादाम badam किशमिश kishmish मूंगफली moongfali अचार achar पापड़ papad डिटर्जेंट detergent');
 const FROM = set('से se from'), TO = set('को ko to'), BY = set('ने ne by'), OF = set('का के की ka ke ki of'), WALA = /^(वाला|वाले|वाली|wala|wale|wali|vala|vale)$/;
 const TRADE = /(ट्रेडर|ट्रेडिंग|एजेंसी|एजेन्सी|सप्लायर|होलसेल|डिस्ट्रीब्यूटर|कंपनी|कम्पनी|एंटरप्राइज|मंडी|डेयरी|trader|trading|agenc|supplier|wholesale|distribut|company|enterprise|mandi|dairy)/;
 const FILL = set('लिखो लिख लो likho likh lo है hai हैं था थे गया गए गई ले le gaya gaye gayi सामान saman samaan item कुल kul total बिक्री bikri sale sold बेचा becha में mein me पर par हुआ hua हुई और aur and जी ji खाता khata नाम भाई का। उसने usne आज aaj today की। रुपे');
@@ -47,10 +49,11 @@ function part(t, people) {
     else { const c = COST.find(([, s]) => s.has(w)); if (c) { f.cost = c[0]; if (c[0] !== 'other' || !/^(खर्च|खर्चा|kharch|kharcha|expense)$/.test(w)) f.costWord = tok[i]; } else left.push([tok[i], i]); }
   }
   // the words before "ne", "ko" or "se" are the name; without one, the words before the first amount
-  const words = left.filter((x) => !x[2]), cut = mark >= 0 ? mark : f.ofAt ?? amts[0]?.[1] ?? 99, nameish = (x) => !/\d/.test(x[0]);
+  const words = left.filter((x) => !x[2]), cut = mark >= 0 ? mark : f.ofAt ?? amts[0]?.[1] ?? 99, thing = (x) => THING.has(canon(x[0])) && !WALA.test(canon(tok[x[1] + 1] || '')), nameish = (x) => !/\d/.test(x[0]) && !thing(x);
   const name = known ? known.name : words.filter((x) => x[1] < cut && nameish(x)).map((x) => x[0]).join(' ') || (mark < 0 ? words.filter((x) => x[1] > cut && nameish(x)).map((x) => x[0]).join(' ') : '');
   const what = (known ? words : words.filter((x) => !(x[1] < cut && nameish(x)))).map((x) => x[0]).join(' ');
-  return { f, amts, name, what, all: words.map((x) => x[0]).join(' '), known, tok };
+  const took = words.filter((x) => !nameish(x)).map((x) => x[0]).join(' ');
+  return { f, amts, name, what, took, all: words.map((x) => x[0]).join(' '), known, tok };
 }
 
 // k: sale, got (someone paid us), paid (we paid someone), buy, cost, home, old (an old balance)
@@ -72,7 +75,7 @@ export function read(text, { people = [], now = new Date(), as = '', how = '', w
   }
   return out;
 
-  function make({ f, name, what, all = '', known, tok = [] }, amt) {
+  function make({ f, name, what, took = '', all = '', known, tok = [] }, amt) {
     const pay = how || (f.upi ? 'upi' : 'cash'), date = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (f.ago || 0)), e = { k: 'sale', amt, c: 0, u: 0, d: 0, who: '', what: '', on: day(date), sure: true };
     const owe = known ? known.bal || 0 : 0, trade = TRADE.test(canon(name)) || tok.some((w) => WALA.test(canon(w))), person = who || name;
     let k = as;
@@ -80,9 +83,9 @@ export function read(text, { people = [], now = new Date(), as = '', how = '', w
       if (f.home && !f.due) k = 'home'; else if (f.cost && !(f.due && known)) k = 'cost'; else if (f.old && person) k = 'old'; else if (f.goods && !f.by) k = f.from || f.gave || f.due || f.of || !known ? 'buy' : 'sale';
       else if (f.by && (f.gave || f.in || f.cash || f.upi)) k = 'got'; else if (f.to && f.due) k = 'due'; else if (f.to && (f.gave || f.cash || f.upi)) k = known ? (owe < 0 || known.sup ? 'paid' : 'lend') : trade ? 'buy' : 'due';
       else if (f.in && (person || f.from)) k = 'got'; else if (f.from && f.gave) k = 'got'; else if (f.from && (f.cash || f.upi)) k = 'got'; else if (f.due) k = person ? (trade && !known && f.from ? 'buy' : 'due') : 'due'; else if (f.back) k = 'back';
-      else if (known && f.gave) k = 'got'; else if (known && !f.of && !f.cash && !f.upi) { k = known.sup ? 'paid' : 'due'; e.sure = false; } else if (trade && f.gave) k = 'buy'; else if (f.gave && name) { k = 'got'; e.sure = false; } else k = 'sale';
+      else if (known && f.gave) k = 'got'; else if (known && !f.of && !f.cash && !f.upi) { k = known.sup ? 'paid' : 'due'; e.sure = false; } else if (trade && f.gave) k = 'buy'; else if (f.gave && name) { k = 'got'; e.sure = false; } else if (f.gave && took && !f.by) { k = 'buy'; e.sure = false; } else k = 'sale';
     }
-    if (k === 'due') { e.k = 'sale'; e.who = person; e.what = known || f.to || f.by ? what : ''; e.d = amt; e.need = !person; }
+    if (k === 'due') { e.k = 'sale'; e.who = person; e.what = known || f.to || f.by ? what : took; e.d = amt; e.need = !person; }
     else if (k === 'sale' || k === 'back') { e.k = 'sale'; e.what = all; if (k === 'back') { e.amt = -amt; e.back = true; } if (how === 'khata' || (who && !how)) { e.who = person; e.d = e.amt; e.what = known ? what : who ? all : ''; } else settle(e, e.amt, pay); }
     else if (k === 'got') { e.k = 'got'; e.who = person; settle(e, amt, pay); e.d = 0; e.need = !person; }
     else if (k === 'paid' || k === 'lend') { e.k = 'paid'; e.who = person; settle(e, amt, pay); e.d = 0; e.need = !person; }

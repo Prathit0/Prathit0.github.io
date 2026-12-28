@@ -11,7 +11,7 @@
         },
         {
           "key": "Permissions-Policy",
-          "value": "camera=(), geolocation=(), payment=(), usb=(), microphone=(self)"
+          "value": "camera=(), geolocation=(), payment=(), usb=(), microphone=()"
         },
         {
           "key": "X-Content-Type-Options",
