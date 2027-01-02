@@ -1,0 +1,30 @@
+{
+  "id": "/app",
+  "name": "Iron House PT",
+  "short_name": "Iron House",
+  "description": "Training log, schedule and session count for trainers and trainees at Iron House, Worli.",
+  "lang": "en-IN",
+  "start_url": "/app",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#1d1e21",
+  "theme_color": "#1d1e21",
+  "categories": ["health", "fitness", "sports"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-mask-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icon-mask-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Schedule", "url": "/app#/schedule", "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Food today", "url": "/app#/food", "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Notifications", "url": "/app#/notices", "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ],
+  "screenshots": [
+    { "src": "/shots/log.webp", "sizes": "585x1266", "type": "image/webp", "form_factor": "narrow", "label": "Save each set while you train" },
+    { "src": "/shots/home.webp", "sizes": "585x1266", "type": "image/webp", "form_factor": "narrow", "label": "Your next session and how many are left" },
+    { "src": "/shots/schedule.webp", "sizes": "585x1266", "type": "image/webp", "form_factor": "narrow", "label": "The trainer’s week" },
+    { "src": "/shots/gym.webp", "sizes": "1224x774", "type": "image/webp", "form_factor": "wide", "label": "Every trainer on one page" }
+  ]
+}
